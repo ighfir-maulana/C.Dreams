@@ -29,6 +29,8 @@ class UserController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8',
+            'phone'    => 'nullable|string|max:30',
+            'role_id'  => 'required|integer|exists:roles,id',
         ]);
 
         $user = User::create($data);
@@ -47,6 +49,8 @@ class UserController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => 'nullable|string|min:8',
+            'phone'    => 'nullable|string|max:30',
+            'role_id'  => 'required|integer|exists:roles,id',
         ]);
 
         // Kalau password dikosongkan, jangan diubah

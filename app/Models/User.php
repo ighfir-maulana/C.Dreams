@@ -13,7 +13,7 @@ class User extends Authenticatable implements JWTSubject
 {
     use HasFactory, Notifiable, HasUuids;
 
-    protected $fillable = ['role_id','phone', 'name', 'email', 'password'];
+    protected $fillable = ['role_id', 'phone', 'locale', 'name', 'email', 'password'];
 
     // id numerik tidak ikut dikirim ke frontend, yang dipakai hanya uuid
     protected $hidden = ['id', 'password', 'remember_token'];

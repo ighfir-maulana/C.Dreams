@@ -21,7 +21,7 @@
     /* Path Aliases & Resolution */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./resources/js/*"]
     },
 
     /* Linting */
@@ -33,5 +33,5 @@
     "noUncheckedSideEffectImports": true
   },
   // "include": ["src", "**/*.ts"]
-  "include": ["resource/js", "**/*.ts"]
+  "include": ["resources/js"]
 }

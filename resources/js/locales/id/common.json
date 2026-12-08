@@ -1,0 +1,139 @@
+{
+  "common": {
+    "home": "Beranda",
+    "edit": "Ubah",
+    "close": "Tutup",
+    "saveChanges": "Simpan Perubahan",
+    "viewMore": "Lihat Selengkapnya",
+    "delete": "Hapus",
+    "filter": "Filter",
+    "seeAll": "Lihat semua"
+  },
+  "sidebar": {
+    "groups": {
+      "menu": "Menu",
+      "support": "Bantuan",
+      "others": "Lainnya"
+    },
+    "badges": {
+      "new": "baru",
+      "pro": "pro"
+    },
+    "items": {
+      "dashboard": "Dasbor",
+      "ecommerceHome": "E-commerce",
+      "userProfile": "Profil Pengguna",
+      "users": "Pengguna",
+      "locations": "Lokasi",
+      "province": "Provinsi",
+      "city": "Kota/Kabupaten",
+      "district": "Kecamatan",
+      "products": "Produk",
+      "orders": "Pesanan",
+      "categories": "Kategori",
+      "vouchers": "Voucher",
+      "settings": "Pengaturan",
+      "signIn": "Masuk",
+      "signUp": "Daftar"
+    },
+    "widget": {
+      "title": "C.Dreams Admin",
+      "description": "Panel pengelolaan toko C.Dreams.",
+      "purchasePlan": "Lihat Dokumentasi"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Cari atau ketik perintah...",
+    "toggleSidebar": "Buka/Tutup Sidebar",
+    "notifications": {
+      "title": "Notifikasi",
+      "requestsPermission": "meminta izin untuk mengubah",
+      "project": "Proyek",
+      "minAgo": "{count} mnt lalu",
+      "hrAgo": "{count} jam lalu",
+      "viewAll": "Lihat Semua Notifikasi"
+    }
+  },
+  "userDropdown": {
+    "editProfile": "Ubah profil",
+    "accountSettings": "Pengaturan akun",
+    "support": "Bantuan",
+    "language": "Bahasa",
+    "signOut": "Keluar"
+  },
+  "notFound": {
+    "error": "ERROR",
+    "message": "Halaman yang Anda cari tidak ditemukan!",
+    "backHome": "Kembali ke Beranda"
+  },
+  "ecommerce": {
+    "title": "Dasbor E-commerce",
+    "metrics": {
+      "customers": "Pelanggan",
+      "orders": "Pesanan"
+    },
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "Mei",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Agu",
+      "sep": "Sep",
+      "oct": "Okt",
+      "nov": "Nov",
+      "dec": "Des"
+    },
+    "monthlySales": {
+      "title": "Penjualan Bulanan",
+      "series": "Penjualan"
+    },
+    "monthlyTarget": {
+      "title": "Target Bulanan",
+      "subtitle": "Target yang Anda tetapkan tiap bulan",
+      "earned": "Anda memperoleh {amount} hari ini, lebih tinggi dari bulan lalu. Pertahankan!",
+      "target": "Target",
+      "revenue": "Pendapatan",
+      "today": "Hari ini"
+    },
+    "statistics": {
+      "title": "Statistik",
+      "subtitle": "Target yang Anda tetapkan tiap bulan",
+      "sales": "Penjualan",
+      "revenue": "Pendapatan",
+      "monthly": "Bulanan",
+      "quarterly": "Kuartalan",
+      "annually": "Tahunan",
+      "selectDateRange": "Pilih rentang tanggal"
+    },
+    "recentOrders": {
+      "title": "Pesanan Terbaru",
+      "products": "Produk",
+      "category": "Kategori",
+      "price": "Harga",
+      "status": "Status",
+      "variants": "{count} Varian",
+      "categories": {
+        "laptop": "Laptop",
+        "watch": "Jam",
+        "smartphone": "Ponsel",
+        "electronics": "Elektronik",
+        "accessories": "Aksesori"
+      },
+      "statuses": {
+        "delivered": "Terkirim",
+        "pending": "Menunggu",
+        "canceled": "Dibatalkan"
+      }
+    },
+    "demographic": {
+      "title": "Demografi Pelanggan",
+      "subtitle": "Jumlah pelanggan berdasarkan negara",
+      "customers": "{count} Pelanggan",
+      "usa": "AS",
+      "france": "Prancis"
+    }
+  }
+}

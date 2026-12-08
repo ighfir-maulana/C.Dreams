@@ -18,6 +18,7 @@ class ProductVariant extends Model
         'sku',
         'size',
         'color_name',
+        'color_code',
         'color_hex',
         'stock',
         'price_override',

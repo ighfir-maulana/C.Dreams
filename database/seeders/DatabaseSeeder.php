@@ -10,7 +10,15 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([RoleSeeder::class, UserSeeder::class]);
+        $this->call([
+            RoleSeeder::class,
+            UserSeeder::class,
+            SettingSeeder::class,
+            SizeChartSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
+            VoucherFaqSeeder::class,
+        ]);
 
         // Data dummy agar datatable (search, sort, pagination) bisa dicoba
         if (app()->environment('local')) {

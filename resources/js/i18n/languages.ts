@@ -1,9 +1,9 @@
-import { UsFlagIcon } from "@/icons";
+import { IdFlagIcon, UsFlagIcon } from "@/icons";
 import type React from "react";
 
-export const locales = ["en"] as const;
+export const locales = ["en", "id"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = "id";
 
 export interface Language {
   id: Locale;
@@ -21,6 +21,13 @@ export const languages: Language[] = [
     shortName: "English",
     dir: "ltr",
     FlagIcon: UsFlagIcon,
+  },
+  {
+    id: "id",
+    name: "Bahasa Indonesia",
+    shortName: "Indonesia",
+    dir: "ltr",
+    FlagIcon: IdFlagIcon,
   },
   // {
   //   id: "ar",
