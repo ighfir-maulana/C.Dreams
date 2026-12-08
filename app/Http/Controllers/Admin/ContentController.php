@@ -189,6 +189,8 @@ class ContentController extends Controller
         $data = $request->validate([
             'question' => 'required|string|max:255',
             'answer' => 'required|string|max:5000',
+            'question_en' => 'nullable|string|max:255',
+            'answer_en' => 'nullable|string|max:5000',
             'sort_order' => 'nullable|integer|min:0|max:9999',
             'is_active' => 'boolean',
         ]);

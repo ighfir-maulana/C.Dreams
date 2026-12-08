@@ -162,4 +162,22 @@ class AdminPanelTest extends TestCase
             ->assertJsonCount(7, 'data.daily');
         $this->assertSame(1, $d->json('data.status_counts.paid'));
     }
+
+    public function test_extra_analytics_and_csv_exports(): void
+    {
+        $this->paidOrder(2);
+        $d = $this->actingAs($this->admin, 'api')->getJson('/api/admin/dashboard/summary?days=7')->assertOk();
+        $this->assertSame(360000, $d->json('data.average_order'));
+        $this->assertSame(360000, $d->json('data.by_category.0.revenue'));
+
+        $sales = $this->actingAs($this->admin, 'api')->get('/api/admin/dashboard/export?days=7')->assertOk();
+        $this->assertStringContainsString('text/csv', $sales->headers->get('content-type'));
+        $this->assertStringContainsString('Gravity Acid-Washed Panel Hoodie', $sales->streamedContent());
+
+        $orders = $this->actingAs($this->admin, 'api')->get('/api/admin/orders/export')->assertOk();
+        $this->assertStringContainsString('Invoice', $orders->streamedContent());
+
+        $buyer = User::factory()->create(['role_id' => Role::where('slug', 'pembeli')->value('id')]);
+        $this->actingAs($buyer, 'api')->getJson('/api/admin/orders/export')->assertForbidden();
+    }
 }

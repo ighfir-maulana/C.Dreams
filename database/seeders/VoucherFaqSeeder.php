@@ -23,12 +23,12 @@ class VoucherFaqSeeder extends Seeder
         ]);
 
         $faqs = [
-            ['Bagaimana cara membayar?', 'Pembayaran memakai Virtual Account. Selesaikan sebelum batas waktu yang tertera.'],
-            ['Berapa lama batas pembayaran?', 'Pesanan kedaluwarsa otomatis jika belum dibayar dalam batas waktu yang ditentukan.'],
-            ['Bagaimana melacak pesanan?', 'Buka menu Track Orders dan masukkan nomor invoice Anda.'],
+            ['Bagaimana cara membayar?', 'Pembayaran memakai Virtual Account. Selesaikan sebelum batas waktu yang tertera.', 'How do I pay?', 'Payment uses a Virtual Account. Complete it before the deadline shown.'],
+            ['Berapa lama batas pembayaran?', 'Pesanan kedaluwarsa otomatis jika belum dibayar dalam batas waktu yang ditentukan.', 'How long do I have to pay?', 'Orders expire automatically if not paid within the set time limit.'],
+            ['Bagaimana melacak pesanan?', 'Buka menu Track Orders dan masukkan nomor invoice Anda.', 'How do I track my order?', 'Open Track Orders and enter your invoice number.'],
         ];
-        foreach ($faqs as $i => [$q, $a]) {
-            Faq::updateOrCreate(['question' => $q], ['answer' => $a, 'sort_order' => $i, 'is_active' => true]);
+        foreach ($faqs as $i => [$q, $a, $qe, $ae]) {
+            Faq::updateOrCreate(['question' => $q], ['answer' => $a, 'question_en' => $qe, 'answer_en' => $ae, 'sort_order' => $i, 'is_active' => true]);
         }
     }
 }

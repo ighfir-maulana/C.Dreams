@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
 import DataTable, { type Column } from "@/components/datatable/DataTable";
-import { inputClass, StatusPill } from "@/components/admin/ui";
+import { downloadCsv, ghostBtn, inputClass, StatusPill } from "@/components/admin/ui";
 import useDataTable from "@/hooks/useDataTable";
 import { rupiah } from "@/store/format";
 
@@ -77,6 +77,8 @@ export default function Orders() {
         onPageChange={table.setPage}
         onPerPageChange={table.setPerPage}
         toolbar={
+          <div className="flex flex-wrap gap-2">
+          <button type="button" className={ghostBtn} onClick={() => void downloadCsv("/admin/orders/export", "pesanan.csv", { status: status || undefined, search: table.searchInput || undefined })}>{t("common.exportCsv")}</button>
           <select aria-label={t("common.status")} className={`${inputClass} !h-10 w-44`} value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">{t("orders.allStatus")}</option>
             {STATUSES.map((s) => (
@@ -85,6 +87,7 @@ export default function Orders() {
               </option>
             ))}
           </select>
+          </div>
         }
       />
     </>

@@ -52,3 +52,15 @@ export function apiError(err: unknown, fallback = "Error"): string {
 export function validationErrors(err: unknown): Record<string, string[]> {
   return (err as { response?: { data?: { errors?: Record<string, string[]> } } })?.response?.data?.errors ?? {};
 }
+
+/** Unduh CSV dari endpoint admin (butuh header JWT, jadi lewat axios lalu blob). */
+export async function downloadCsv(path: string, filename: string, params?: Record<string, unknown>): Promise<void> {
+  const { default: api } = await import("@/lib/api");
+  const res = await api.get(path, { params, responseType: "blob" });
+  const url = URL.createObjectURL(res.data as Blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}

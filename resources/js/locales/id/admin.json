@@ -43,7 +43,8 @@
     "cover": "Gambar sampul",
     "imageHint": "JPG, PNG atau WebP, maks 2 MB",
     "created": "Dibuat",
-    "loading": "Memuat data…"
+    "loading": "Memuat data…",
+    "exportCsv": "Ekspor CSV"
   },
   "table": {
     "show": "Tampilkan",
@@ -118,7 +119,10 @@
     "title": "FAQ",
     "search": "Cari pertanyaan…",
     "question": "Pertanyaan",
-    "answer": "Jawaban"
+    "answer": "Jawaban",
+    "questionEn": "Pertanyaan (Inggris)",
+    "answerEn": "Jawaban (Inggris)",
+    "enHint": "Kosongkan agar pengunjung English melihat teks Indonesia"
   },
   "districts": {
     "title": "Kecamatan",
@@ -240,7 +244,10 @@
     "recent": "Pesanan terbaru",
     "noOrders": "Belum ada pesanan.",
     "lowStock": "Stok menipis (≤ 5)",
-    "stockOk": "Semua varian stoknya aman."
+    "stockOk": "Semua varian stoknya aman.",
+    "aov": "Rata-rata pesanan",
+    "newCustomers": "Pelanggan baru",
+    "byCategory": "Penjualan per kategori"
   },
   "products": {
     "title": "Produk",
@@ -290,5 +297,24 @@
     "uploadHint": "jpg, png atau webp, maks 2 MB per file.",
     "save": "Simpan produk",
     "back": "Kembali"
+  },
+  "auth": {
+    "title": "Masuk admin",
+    "subtitle": "Kelola produk, pesanan, dan konten.",
+    "email": "Email",
+    "password": "Password",
+    "remember": "Ingat saya",
+    "submit": "Masuk",
+    "submitting": "Memproses…",
+    "show": "Tampilkan password",
+    "hide": "Sembunyikan password",
+    "backToStore": "← Kembali ke toko",
+    "tagline": "Tren cepat berlalu, budaya abadi",
+    "error": "Email atau password salah"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Halaman yang kamu cari tidak ada.",
+    "back": "Kembali ke toko"
   }
 }

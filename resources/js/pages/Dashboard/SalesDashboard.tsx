@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
-import { Card, inputClass, StatusPill } from "@/components/admin/ui";
+import { Card, downloadCsv, ghostBtn, inputClass, StatusPill } from "@/components/admin/ui";
 import api from "@/lib/api";
 import { rupiah } from "@/store/format";
 
@@ -15,6 +15,9 @@ interface Summary {
   status_counts: Record<string, number>;
   top_products: { name: string; units: number; revenue: number; profit: number }[];
   daily: { date: string; revenue: number; orders: number }[];
+  average_order: number;
+  new_customers: number;
+  by_category: { name: string; units: number; revenue: number }[];
   recent_orders: { invoice: string; uuid: string; customer: string; status: string; grand_total: number }[];
   low_stock: { product: string; size: string | null; color: string | null; stock: number }[];
 }
@@ -47,23 +50,28 @@ export default function SalesDashboard() {
       <PageMeta title={`${t("nav.dashboard")} | C.Dreams`} description={t("dashboard.title")} />
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">{t("dashboard.title")}</h1>
+        <div className="flex flex-wrap gap-2">
+        <button type="button" className={ghostBtn} onClick={() => void downloadCsv("/admin/dashboard/export", `laporan-penjualan-${days}-hari.csv`, { days })}>{t("common.exportCsv")}</button>
         <select aria-label={t("dashboard.period")} className={`${inputClass} !h-10 w-40`} value={days} onChange={(e) => setDays(Number(e.target.value))}>
           <option value={7}>{t("dashboard.days7")}</option>
           <option value={30}>{t("dashboard.days30")}</option>
           <option value={90}>{t("dashboard.days90")}</option>
           <option value={365}>{t("dashboard.months12")}</option>
         </select>
+        </div>
       </div>
 
       {!data ? (
         <div className="h-64 animate-pulse rounded-2xl bg-gray-100 dark:bg-white/5" />
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <Stat label={t("dashboard.revenue")} value={rupiah(data.revenue)} hint={t("dashboard.revenueHint")} />
             <Stat label={t("dashboard.profit")} value={rupiah(data.profit)} hint={t("dashboard.margin", { value: margin })} />
             <Stat label={t("orders.title")} value={String(data.orders)} hint={t("dashboard.ordersHint")} />
             <Stat label={t("dashboard.unitsSold")} value={String(data.units_sold)} />
+            <Stat label={t("dashboard.aov")} value={rupiah(data.average_order)} />
+            <Stat label={t("dashboard.newCustomers")} value={String(data.new_customers)} />
           </div>
 
           <Card title={t("dashboard.daily")}>
@@ -105,6 +113,21 @@ export default function SalesDashboard() {
                     </tbody>
                   </table>
                 </div>
+              )}
+            </Card>
+
+            <Card title={t("dashboard.byCategory")}>
+              {data.by_category.length === 0 ? (
+                <p className="text-sm text-gray-500">{t("dashboard.noSales")}</p>
+              ) : (
+                <ul className="space-y-3 text-sm">
+                  {data.by_category.map((c) => (
+                    <li key={c.name}>
+                      <div className="mb-1 flex justify-between"><span>{c.name} · {c.units}</span><span className="font-semibold">{rupiah(c.revenue)}</span></div>
+                      <div className="h-2 rounded bg-gray-100 dark:bg-white/10"><div className="h-2 rounded bg-brand-500" style={{ width: `${Math.max((c.revenue / Math.max(1, data.by_category[0].revenue)) * 100, 2)}%` }} /></div>
+                    </li>
+                  ))}
+                </ul>
               )}
             </Card>
 

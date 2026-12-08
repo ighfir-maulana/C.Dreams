@@ -135,6 +135,8 @@ Bisa dikerjakan paralel sejak Fase 0 selesai; pola halaman sudah ada (lihat CRUD
 
 ## Fase 6 — Setelah MVP
 
+> Update 2: reset password (`/forgot-password`, `/reset-password`, email via `MAIL_MAILER`), email status pesanan (`OrderStatusNotification`), ekspor CSV (pesanan + laporan penjualan), analitik per kategori/rata-rata pesanan/pelanggan baru, menu Beranda + dropdown bahasa, foto produk & hero dari Figma (`database/seeders/images`, `public/images`), dan perbaikan overflow mobile sudah selesai.
+
 > Update: admin Voucher/Size Chart/FAQ/District/Village/Collections/Style Hits/Settings, halaman storefront Collections + Style Hits, dan i18n admin (sebagian) sudah selesai.
 
 Voucher (admin + pakai di checkout; halaman *Voucher* di footer), Collections & *Styles Hits* (outfit items), About, Privacy Policy, FAQ, tampilan **mobile/responsif** (belum didesain), i18n EN/ID penuh (toggle EN sudah di navbar), reset password & email notifikasi, size chart, ekspor CSV, grafik analitik tambahan.

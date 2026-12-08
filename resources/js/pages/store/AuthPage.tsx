@@ -85,6 +85,12 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
             </Field>
           )}
 
+          {isLogin && (
+            <p className="text-right text-xs">
+              <Link to="/forgot-password" className="underline">{t("auth.forgot")}</Link>
+            </p>
+          )}
+
           {message && Object.keys(errors).length === 0 && (
             <p role="alert" className="text-xs text-cd-accent">
               {message}

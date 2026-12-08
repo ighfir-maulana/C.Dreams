@@ -4,12 +4,12 @@ import PageMeta from "@/components/common/PageMeta";
 import api from "@/lib/api";
 
 export default function Faq() {
-  const { t } = useTranslation("store");
+  const { t, i18n } = useTranslation("store");
   const [rows, setRows] = useState<{ question: string; answer: string }[] | null>(null);
 
   useEffect(() => {
-    api.get<{ data: { question: string; answer: string }[] }>("/faqs").then((r) => setRows(r.data.data));
-  }, []);
+    api.get<{ data: { question: string; answer: string }[] }>("/faqs", { params: { lang: i18n.language } }).then((r) => setRows(r.data.data));
+  }, [i18n.language]);
 
   return (
     <>

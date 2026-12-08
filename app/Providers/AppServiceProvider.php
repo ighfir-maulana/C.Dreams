@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Tautan reset password mengarah ke halaman SPA, bukan route web.
+        \Illuminate\Auth\Notifications\ResetPassword::createUrlUsing(fn ($user, string $token) => url('/reset-password').'?token='.$token.'&email='.urlencode($user->getEmailForPasswordReset()));
     }
 }

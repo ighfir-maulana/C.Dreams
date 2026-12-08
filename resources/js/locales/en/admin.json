@@ -43,7 +43,8 @@
     "cover": "Cover image",
     "imageHint": "JPG, PNG or WebP, max 2 MB",
     "created": "Created",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "exportCsv": "Export CSV"
   },
   "table": {
     "show": "Show",
@@ -118,7 +119,10 @@
     "title": "FAQ",
     "search": "Search questions…",
     "question": "Question",
-    "answer": "Answer"
+    "answer": "Answer",
+    "questionEn": "Question (English)",
+    "answerEn": "Answer (English)",
+    "enHint": "Leave blank to show the Indonesian text to English visitors"
   },
   "districts": {
     "title": "Districts",
@@ -240,7 +244,10 @@
     "recent": "Recent orders",
     "noOrders": "No orders yet.",
     "lowStock": "Low stock (≤ 5)",
-    "stockOk": "All variants are well stocked."
+    "stockOk": "All variants are well stocked.",
+    "aov": "Average order",
+    "newCustomers": "New customers",
+    "byCategory": "Sales by category"
   },
   "products": {
     "title": "Products",
@@ -290,5 +297,24 @@
     "uploadHint": "jpg, png or webp, max 2 MB each.",
     "save": "Save product",
     "back": "Back"
+  },
+  "auth": {
+    "title": "Admin sign in",
+    "subtitle": "Manage products, orders and content.",
+    "email": "Email",
+    "password": "Password",
+    "remember": "Remember me",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "show": "Show password",
+    "hide": "Hide password",
+    "backToStore": "← Back to store",
+    "tagline": "Trends are fleeting but culture is timeless",
+    "error": "Email or password is incorrect"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "We can't find the page you are looking for.",
+    "back": "Back to store"
   }
 }

@@ -9,7 +9,9 @@
     "register": "Register",
     "search": "Search",
     "likes": "My Likes",
-    "wishlist": "Wishlist"
+    "wishlist": "Wishlist",
+    "home": "Home",
+    "language": "Language"
   },
   "footer": {
     "help": "Help",
@@ -117,7 +119,17 @@
     "registerNow": "Register Now",
     "name": "Name",
     "haveAccount": "Already have an account?",
-    "genericError": "Something went wrong, please try again."
+    "genericError": "Something went wrong, please try again.",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Forgot password",
+    "forgotText": "Enter your email and we will send a reset link.",
+    "forgotSent": "If the email is registered, a reset link has been sent. Check your inbox.",
+    "sendLink": "Send reset link",
+    "resetTitle": "Reset password",
+    "resetText": "Choose a new password for your account.",
+    "resetDone": "Password changed. You can log in now.",
+    "resetSubmit": "Change password",
+    "newPassword": "New password"
   },
   "common": {
     "comingSoon": "Coming soon",

@@ -38,7 +38,7 @@ Ganti password superadmin dan matikan simulasi bayar (`PAYMENT_SIMULATION=false`
 
 | Perintah | Fungsi |
 |---|---|
-| `php artisan test` | 56 feature test (auth, katalog, cart, checkout, voucher, expiry, admin) |
+| `php artisan test` | 59 feature test (auth, katalog, cart, checkout, voucher, expiry, admin) |
 | `npx tsc --noEmit -p tsconfig.app.json` | cek tipe frontend |
 | `php artisan migrate:fresh --seed` | reset DB + data contoh (10 produk Figma, gambar placeholder) |
 | `php artisan orders:expire` | kedaluwarsakan pesanan belum dibayar (dijadwalkan tiap 5 menit) |

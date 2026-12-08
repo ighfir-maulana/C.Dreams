@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, useLocation } from "react-router";
 import { useLanguage } from "@/context/LanguageContext";
@@ -22,9 +22,29 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
-  useEffect(() => setOpen(false), [pathname]);
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setOpen(false);
+    setLangOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !langRef.current?.contains(e.target as Node)) setLangOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [langOpen]);
 
   const links = [
+    { to: "/", label: t("nav.home"), end: true },
     { to: "/shop", label: t("nav.shop") },
     { to: "/about", label: t("nav.about") },
     { to: "/collections", label: t("nav.collections") },
@@ -45,21 +65,47 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-10 md:flex">
           {links.map((l) => (
-            <NavLink key={l.to} to={l.to} className={linkClass}>
+            <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
               {l.label}
             </NavLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={() => setLanguage(language === "id" ? "en" : "id")}
-            className="min-h-11 min-w-11 text-xs font-semibold uppercase"
-            aria-label="Change language"
-          >
-            {language === "id" ? "ID" : "EN"}
-          </button>
+          <div ref={langRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setLangOpen((v) => !v)}
+              className="flex min-h-11 min-w-11 items-center justify-center gap-1 text-xs font-semibold uppercase"
+              aria-label={t("nav.language")}
+              aria-haspopup="listbox"
+              aria-expanded={langOpen}
+            >
+              {language === "id" ? "ID" : "EN"}
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            {langOpen && (
+              <ul role="listbox" className="absolute right-0 top-full z-50 mt-1 w-36 border border-black/10 bg-white py-1 shadow-lg">
+                {([["id", "Indonesia"], ["en", "English"]] as const).map(([code, name]) => (
+                  <li key={code} role="option" aria-selected={language === code}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLanguage(code);
+                        setLangOpen(false);
+                      }}
+                      className={cn("flex min-h-11 w-full items-center justify-between px-4 text-left text-xs font-semibold uppercase hover:bg-black/5", language === code && "bg-black/5")}
+                    >
+                      {name}
+                      {language === code && <span aria-hidden>✓</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <Link
             to="/cart"
             className="flex min-h-11 items-center text-xs font-semibold uppercase"
@@ -101,6 +147,7 @@ export default function Navbar() {
             <NavLink
               key={l.to}
               to={l.to}
+              end={l.end}
               className={(s) => cn(linkClass(s), "flex min-h-11 items-center")}
             >
               {l.label}

@@ -15,7 +15,9 @@ use Database\Seeders\RoleSeeder;
 use Database\Seeders\SettingSeeder;
 use Database\Seeders\SizeChartSeeder;
 use Database\Seeders\VoucherFaqSeeder;
+use App\Notifications\OrderStatusNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class CheckoutOrderTest extends TestCase
@@ -188,5 +190,14 @@ class CheckoutOrderTest extends TestCase
 
         $this->getJson('/api/vouchers/public')->assertOk()->assertJsonCount(2, 'data');
         $this->getJson('/api/faqs')->assertOk()->assertJsonCount(3, 'data');
+    }
+
+    public function test_paying_sends_status_email(): void
+    {
+        Notification::fake();
+        $this->addToCart($this->variant());
+        $invoice = $this->actingAs($this->user, 'api')->postJson('/api/checkout', ['address_uuid' => $this->address->uuid])->json('data.uuid');
+        $this->actingAs($this->user, 'api')->postJson("/api/orders/{$invoice}/pay-simulate", ['outcome' => 'paid'])->assertOk();
+        Notification::assertSentTo($this->user, OrderStatusNotification::class);
     }
 }

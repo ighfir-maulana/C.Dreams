@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use PHPOpenSourceSaver\JWTAuth\JWTGuard;
 
 class AuthController extends Controller
@@ -32,6 +35,35 @@ class AuthController extends Controller
         ]);
 
         return $this->respondWithToken($this->guard()->login($user), 201);
+    }
+
+    /** Kirim tautan reset password. Respons selalu sama agar email tidak bisa ditebak. */
+    public function forgotPassword(Request $request)
+    {
+        $data = $request->validate(['email' => 'required|email']);
+        Password::sendResetLink($data);
+
+        return response()->json(['message' => 'Jika email terdaftar, tautan reset password sudah dikirim.']);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $data = $request->validate([
+            'token' => 'required|string',
+            'email' => 'required|email',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $status = Password::reset($data, function (User $user, string $password) {
+            $user->forceFill(['password' => $password, 'remember_token' => Str::random(60)])->save();
+            event(new PasswordReset($user));
+        });
+
+        if ($status !== Password::PASSWORD_RESET) {
+            return response()->json(['message' => 'Tautan reset tidak valid atau sudah kedaluwarsa.', 'errors' => ['email' => ['Tautan reset tidak valid atau sudah kedaluwarsa.']]], 422);
+        }
+
+        return response()->json(['message' => 'Password berhasil diubah. Silakan login.']);
     }
 
     public function login(Request $request)

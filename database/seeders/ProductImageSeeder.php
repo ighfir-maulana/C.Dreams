@@ -7,13 +7,32 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Gambar PLACEHOLDER (SVG) agar demo terlihat hidup. Ganti dengan foto asli lewat halaman admin Produk.
+ * Foto produk dari desain Figma (database/seeders/images/{slug}-{n}.jpg). Produk tanpa foto mendapat placeholder SVG.
+ * Placeholder lama diganti otomatis bila fotonya tersedia; foto yang diunggah admin tidak ditimpa.
  */
 class ProductImageSeeder extends Seeder
 {
     public function run(): void
     {
         foreach (Product::with(['variants', 'images'])->get() as $product) {
+            $photos = glob(database_path("seeders/images/{$product->slug}-*.jpg")) ?: [];
+            sort($photos);
+            $onlyPlaceholders = $product->images->every(fn ($i) => str_ends_with($i->path, '.svg'));
+
+            if ($photos && $onlyPlaceholders) {
+                foreach ($product->images as $old) {
+                    Storage::disk('public')->delete($old->path);
+                    $old->delete();
+                }
+                foreach ($photos as $n => $file) {
+                    $path = 'products/'.basename($file);
+                    Storage::disk('public')->put($path, file_get_contents($file));
+                    $product->images()->create(['path' => $path, 'alt' => $product->name, 'sort_order' => $n + 1, 'is_primary' => $n === 0]);
+                }
+
+                continue;
+            }
+
             if ($product->images->isNotEmpty()) {
                 continue; // jangan timpa gambar yang sudah ada/diunggah admin
             }

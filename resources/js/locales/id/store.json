@@ -9,7 +9,9 @@
     "register": "Daftar",
     "search": "Cari",
     "likes": "Favorit Saya",
-    "wishlist": "Wishlist"
+    "wishlist": "Wishlist",
+    "home": "Beranda",
+    "language": "Bahasa"
   },
   "footer": {
     "help": "Bantuan",
@@ -117,7 +119,17 @@
     "registerNow": "Daftar Sekarang",
     "name": "Nama",
     "haveAccount": "Sudah punya akun?",
-    "genericError": "Terjadi kesalahan, silakan coba lagi."
+    "genericError": "Terjadi kesalahan, silakan coba lagi.",
+    "forgot": "Lupa password?",
+    "forgotTitle": "Lupa password",
+    "forgotText": "Masukkan email, kami kirim tautan untuk reset.",
+    "forgotSent": "Jika email terdaftar, tautan reset sudah dikirim. Cek kotak masuk.",
+    "sendLink": "Kirim tautan reset",
+    "resetTitle": "Atur ulang password",
+    "resetText": "Pilih password baru untuk akunmu.",
+    "resetDone": "Password berhasil diubah. Silakan login.",
+    "resetSubmit": "Ubah password",
+    "newPassword": "Password baru"
   },
   "common": {
     "comingSoon": "Segera hadir",

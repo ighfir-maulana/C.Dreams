@@ -7,7 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\ProductVariant;
+use App\Models\Product;
+use App\Models\User;
+use App\Support\Csv;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DashboardController extends Controller
 {
@@ -51,6 +55,18 @@ class DashboardController extends Controller
             }
         }
 
+        // Penjualan per kategori
+        $byCategory = [];
+        $items = $orders->flatMap->items;
+        $catNames = Product::with('category:id,name')->whereIn('id', $items->pluck('product_id')->filter())->get()
+            ->mapWithKeys(fn ($p) => [$p->id => $p->category?->name ?? '-']);
+        foreach ($items as $i) {
+            $k = $catNames[$i->product_id] ?? '-';
+            $byCategory[$k] ??= ['name' => $k, 'units' => 0, 'revenue' => 0];
+            $byCategory[$k]['units'] += $i->quantity;
+            $byCategory[$k]['revenue'] += $i->line_total;
+        }
+
         $statusCounts = Order::selectRaw('status, count(*) as c')->groupBy('status')->pluck('c', 'status');
 
         return response()->json(['data' => [
@@ -58,6 +74,9 @@ class DashboardController extends Controller
             'revenue' => $revenue,
             'profit' => $revenue - $cost,
             'orders' => $orders->count(),
+            'average_order' => $orders->count() ? (int) round($revenue / $orders->count()) : 0,
+            'new_customers' => User::whereHas('role', fn ($q) => $q->where('slug', 'pembeli'))->where('created_at', '>=', $from)->count(),
+            'by_category' => collect($byCategory)->sortByDesc('revenue')->values(),
             'units_sold' => $orders->sum(fn ($o) => $o->items->sum('quantity')),
             'status_counts' => collect(OrderStatus::cases())->mapWithKeys(fn ($s) => [$s->value => (int) ($statusCounts[$s->value] ?? 0)]),
             'top_products' => $top,
@@ -72,5 +91,25 @@ class DashboardController extends Controller
                     'product' => $v->product->name, 'size' => $v->size, 'color' => $v->color_name, 'stock' => $v->stock,
                 ]),
         ]]);
+    }
+
+    /** Laporan penjualan per baris item (CSV) untuk periode `days`. */
+    public function export(Request $request): StreamedResponse
+    {
+        $days = min(max($request->integer('days', 30), 1), 365);
+        $from = now()->subDays($days - 1)->startOfDay();
+        $sold = array_map(fn ($s) => $s->value, self::SOLD);
+        $orders = Order::whereIn('status', $sold)->where('paid_at', '>=', $from)->with('items')->get();
+
+        $rows = [];
+        foreach ($orders as $o) {
+            foreach ($o->items as $i) {
+                $rows[] = [$o->paid_at->toDateString(), $o->order_number, $i->product_name, $i->size, $i->color, $i->quantity,
+                    $i->unit_price, $i->unit_cost, $i->line_total, ($i->unit_price - $i->unit_cost) * $i->quantity];
+            }
+        }
+
+        return Csv::download("laporan-penjualan-{$days}-hari.csv",
+            ['Tanggal bayar', 'Invoice', 'Produk', 'Ukuran', 'Warna', 'Qty', 'Harga satuan', 'Modal satuan', 'Total', 'Laba'], $rows);
     }
 }

@@ -129,5 +129,20 @@ class Order extends Model
                 'created_by' => $actor?->id,
             ]);
         });
+
+        $this->notifyStatus();
+    }
+
+    /** Kirim email status ke pembeli; kegagalan email tidak boleh menggagalkan pesanan. */
+    private function notifyStatus(): void
+    {
+        if (! in_array($this->status, [OrderStatus::Paid, OrderStatus::Processing, OrderStatus::Shipped, OrderStatus::Completed, OrderStatus::Cancelled, OrderStatus::Expired], true)) {
+            return;
+        }
+        try {
+            $this->user?->notify(new \App\Notifications\OrderStatusNotification($this));
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }

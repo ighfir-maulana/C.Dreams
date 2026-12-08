@@ -1,3 +1,4 @@
+import PasswordReset from "./pages/store/PasswordReset";
 import { lazy, Suspense } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router";
 import { ScrollToTop } from "./components/common/ScrollToTop";
@@ -8,7 +9,6 @@ const AppLayout = lazy(() => import("./layout/AppLayout"));
 const ProtectedRoute = lazy(() => import("./components/auth/ProtectedRoute"));
 // Dynamic Imports (Lazy Loading) - Mengunduh halaman hanya saat rute diakses
 const SignIn = lazy(() => import("./pages/AuthPages/SignIn"));
-const SignUp = lazy(() => import("./pages/AuthPages/SignUp"));
 const Home = lazy(() => import("./pages/Dashboard/SalesDashboard"));
 const SizeCharts = lazy(() => import("./pages/Catalog/SizeCharts"));
 const AdminVouchers = lazy(() => import("./pages/Marketing/Vouchers"));
@@ -76,6 +76,8 @@ export default function App() {
             <Route path="/collections/:slug" element={<CollectionDetail />} />
             <Route path="/login" element={<AuthPage mode="login" />} />
             <Route path="/register" element={<AuthPage mode="register" />} />
+            <Route path="/forgot-password" element={<PasswordReset mode="forgot" />} />
+            <Route path="/reset-password" element={<PasswordReset mode="reset" />} />
             <Route element={<RequireAuth />}>
               <Route path="/cart" element={<Cart />} />
               <Route path="/checkout" element={<Checkout />} />
@@ -131,7 +133,6 @@ export default function App() {
 
           {/* Auth Layout */}
           <Route path="/signin" element={<SignIn />} />
-          <Route path="/signup" element={<SignUp />} />
 
           {/* Fallback Route */}
           <Route path="*" element={<NotFound />} />

@@ -6,6 +6,7 @@ use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
+use App\Support\Csv;
 use App\Services\CheckoutService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -38,6 +39,21 @@ class OrderController extends Controller
         ]);
 
         return response()->json($rows);
+    }
+
+    /** Ekspor pesanan (CSV) dengan filter status/pencarian yang sama seperti daftar. */
+    public function export(Request $request)
+    {
+        $orders = Order::query()->with('user:id,name,email')
+            ->when($request->status, fn ($q, $s) => $q->where('status', $s))
+            ->when($request->search, fn ($q, $s) => $q->where(fn ($x) => $x
+                ->where('order_number', 'like', "%{$s}%")->orWhere('recipient_name', 'like', "%{$s}%")))
+            ->latest('id')->limit(5000)->get();
+
+        return Csv::download('pesanan.csv',
+            ['Invoice', 'Tanggal', 'Status', 'Penerima', 'Email', 'Subtotal', 'Diskon', 'Ongkir', 'Total', 'Resi'],
+            $orders->map(fn (Order $o) => [$o->order_number, $o->created_at->format('Y-m-d H:i'), $o->status->value, $o->recipient_name,
+                $o->user?->email, $o->subtotal, $o->discount_total, $o->shipping_cost, $o->grand_total, $o->tracking_number])->all());
     }
 
     public function show(string $uuid)

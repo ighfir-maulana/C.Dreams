@@ -151,7 +151,7 @@ export default function ProductFormPage() {
       <PageBreadCrumb pageTitle={title} />
 
       <form onSubmit={submit} className="grid gap-6 xl:grid-cols-[1fr_380px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card title={t("pf.general")}>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -245,7 +245,7 @@ export default function ProductFormPage() {
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card title={t("pf.pricing")}>
             <div className="space-y-4">
               <div>

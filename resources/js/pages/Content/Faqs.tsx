@@ -5,6 +5,8 @@ interface Row {
   uuid: string;
   question: string;
   answer: string;
+  question_en: string | null;
+  answer_en: string | null;
   sort_order: number;
   is_active: boolean;
 }
@@ -20,7 +22,7 @@ export default function Faqs() {
       defaultSort="sort_order"
       defaultDir="asc"
       deleteLabel={(r) => r.question}
-      blank={{ question: "", answer: "", sort_order: 0, is_active: true }}
+      blank={{ question: "", answer: "", question_en: "", answer_en: "", sort_order: 0, is_active: true }}
       columns={[
         { key: "question", header: t("faqs.question"), render: (r) => <span className="font-medium text-gray-800 dark:text-white/90">{r.question}</span> },
         { key: "sort", header: t("common.order"), className: "w-24", render: (r) => r.sort_order },
@@ -29,6 +31,8 @@ export default function Faqs() {
       fields={[
         { name: "question", label: t("faqs.question"), type: "text", required: true },
         { name: "answer", label: t("faqs.answer"), type: "textarea", required: true },
+        { name: "question_en", label: t("faqs.questionEn"), type: "text", hint: t("faqs.enHint") },
+        { name: "answer_en", label: t("faqs.answerEn"), type: "textarea" },
         { name: "sort_order", label: t("common.order"), type: "number", className: "sm:col-span-1" },
         { name: "is_active", label: t("common.active"), type: "checkbox", className: "sm:col-span-1 self-end pb-3" },
       ]}
