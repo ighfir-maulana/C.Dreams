@@ -11,7 +11,7 @@ Fase 0  Bersih-bersih & fondasi        (±2 hari)
 Fase 1  Katalog publik                 (±1 minggu)   ← modul 2,3,4 laporan
 Fase 2  Akun pembeli + keranjang  ✅ selesai   ← modul 1 + wishlist/cart
 Fase 3  Checkout & pesanan             (±1 minggu)
-Fase 4  Admin: produk, pesanan, dashboard (paralel dgn 1–3)  ← modul 5
+Fase 4  Admin: produk, pesanan, dashboard  ✅ selesai  ← modul 5
 Fase 5  Integrasi, testing, dokumentasi (minggu 11–16 timeline)
 Fase 6  Nilai tambah (setelah MVP)
 ```
@@ -103,18 +103,20 @@ Fase 6  Nilai tambah (setelah MVP)
 | 3.6 ✅ | UI: tombol *Check Out* di Cart → halaman **Payment With A Virtual Account** (invoice, data pembeli, rincian, kode VA, nominal, batas waktu merah) → **Payment-Success / Failed**. Letak pilih alamat/voucher menunggu keputusan 0.10 | L | Ighfir |
 | 3.7 ✅ | Riwayat pesanan & **Track Orders** (status, timeline dari `OrderStatusLog`, resi); layar belum didesain | M | Niko |
 
-## Fase 4 — Admin (Modul 5 + F-13/F-14/F-20)
+## Fase 4 — Admin (Modul 5 + F-13/F-14/F-20) ✅ SELESAI
+
+> Selesai 9 Des 2026. Keputusan laba: kolom `products.cost_price` + snapshot `order_items.unit_cost` (migrasi `2026_12_09_000000`). Pesanan lama (sebelum migrasi) bermodal 0, jadi labanya tampak 100%. 4.5 dibuat sederhana: menu admin masih ditulis di `AppSidebar.tsx`, belum dari tabel `menus`. Belum dikerjakan: admin Size Chart, Voucher, FAQ, District/Village, Settings (ongkir). 48 tes lulus.
 
 Bisa dikerjakan paralel sejak Fase 0 selesai; pola halaman sudah ada (lihat CRUD Province/City & Users).
 
 | ID | Tugas | Ukuran | PIC |
 |---|---|:-:|---|
-| 4.1 | CRUD Kategori (API + halaman) | S | Andy / Niko |
-| 4.2 | CRUD Produk + varian (size, warna, stok, SKU) + upload banyak gambar + set gambar utama + soft delete | L | Andy / Niko |
-| 4.3 | Kelola Pesanan: daftar + filter status, detail, ubah status via `Order::transitionTo()` (paid → processing → shipped + input resi → completed / cancel) | L | Liel / Niko |
-| 4.4 | **Dashboard admin** (inti Modul 5): total penjualan, jumlah terjual **per item**, **laporan keuntungan** per produk/periode, produk terlaris, pesanan terbaru — ganti data dummy `Dashboard/Ecommerce` | L | Andy / Niko |
-| 4.6 | Karena **tidak ada desain admin di Figma**, buat wireframe singkat untuk Dashboard, Produk, Pesanan sebelum coding (boleh langsung memakai komponen TailAdmin) | S | Niko |
-| 4.5 | Menu sidebar dari tabel `menus` sesuai role (seeder menu admin baru) | S | Ighfir |
+| 4.1 ✅ | CRUD Kategori (API + halaman) | S | Andy / Niko |
+| 4.2 ✅ | CRUD Produk + varian (size, warna, stok, SKU) + upload banyak gambar + set gambar utama + soft delete | L | Andy / Niko |
+| 4.3 ✅ | Kelola Pesanan: daftar + filter status, detail, ubah status via `Order::transitionTo()` (paid → processing → shipped + input resi → completed / cancel) | L | Liel / Niko |
+| 4.4 ✅ | **Dashboard admin** (inti Modul 5): total penjualan, jumlah terjual **per item**, **laporan keuntungan** per produk/periode, produk terlaris, pesanan terbaru — ganti data dummy `Dashboard/Ecommerce` | L | Andy / Niko |
+| 4.6 ✅ | Karena **tidak ada desain admin di Figma**, buat wireframe singkat untuk Dashboard, Produk, Pesanan sebelum coding (boleh langsung memakai komponen TailAdmin) | S | Niko |
+| 4.5 ✅ | Menu sidebar dari tabel `menus` sesuai role (seeder menu admin baru) | S | Ighfir |
 
 > **Keputusan yang harus diambil untuk laporan keuntungan:** skema sekarang hanya menyimpan `price`/`unit_price` (harga jual). Untuk *keuntungan* perlu **harga modal**. Tambahkan kolom `cost_price` di `products` (atau `product_variants`) dan snapshot `unit_cost` di `order_items`. Tanpa ini, dashboard hanya bisa menampilkan *omzet*, bukan *keuntungan*. Putuskan sebelum membuat migrasi order_items final.
 

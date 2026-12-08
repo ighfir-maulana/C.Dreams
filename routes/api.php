@@ -82,5 +82,22 @@ Route::middleware('auth:api')->group(function () {
         Route::apiResource('users', UserController::class);
         Route::apiResource('provinces', ProvinceController::class);
         Route::apiResource('cities', CityController::class);
+
+        Route::prefix('admin')->name('admin.')->group(function () {
+            Route::get('/dashboard/summary', [\App\Http\Controllers\Admin\DashboardController::class, 'summary']);
+
+            Route::get('/categories/options', [\App\Http\Controllers\Admin\CategoryController::class, 'options']);
+            Route::apiResource('categories', \App\Http\Controllers\Admin\CategoryController::class)->except('show');
+
+            Route::get('/products/options', [\App\Http\Controllers\Admin\ProductController::class, 'options']);
+            Route::apiResource('products', \App\Http\Controllers\Admin\ProductController::class);
+            Route::post('/products/{product}/images', [\App\Http\Controllers\Admin\ProductController::class, 'uploadImages']);
+            Route::post('/products/{product}/images/{image}/primary', [\App\Http\Controllers\Admin\ProductController::class, 'setPrimaryImage']);
+            Route::delete('/products/{product}/images/{image}', [\App\Http\Controllers\Admin\ProductController::class, 'deleteImage']);
+
+            Route::get('/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index']);
+            Route::get('/orders/{uuid}', [\App\Http\Controllers\Admin\OrderController::class, 'show']);
+            Route::post('/orders/{uuid}/transition', [\App\Http\Controllers\Admin\OrderController::class, 'transition']);
+        });
     });
 });

@@ -18,6 +18,7 @@ class OrderItem extends Model
         'color',
         'image_path',
         'unit_price',
+        'unit_cost',
         'quantity',
         'line_total',
     ];
@@ -26,6 +27,7 @@ class OrderItem extends Model
     {
         return [
             'unit_price' => 'integer',
+            'unit_cost' => 'integer',
             'quantity' => 'integer',
             'line_total' => 'integer',
         ];

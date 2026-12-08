@@ -1,9 +1,10 @@
-import { useSidebar } from "@/context/SidebarContext";
+﻿import { useSidebar } from "@/context/SidebarContext";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 import {
   ChevronDownIcon,
+  BoxCubeIcon,
   GridIcon,
   HorizontaLDots,
   ListIcon,
@@ -34,8 +35,11 @@ const navItems: NavItem[] = [
     icon: <GridIcon fontSize={24} />,
     name: "Dashboard",
     key: "dashboard",
-    subItems: [{ name: "Ecommerce", key: "ecommerceHome", path: "/admin" }],
+    subItems: [{ name: "Sales Overview", key: "ecommerceHome", path: "/admin" }],
   },
+  { icon: <BoxCubeIcon fontSize={24} />, name: "Orders", path: "/admin/orders" },
+  { icon: <ListIcon fontSize={24} />, name: "Products", path: "/admin/products" },
+  { icon: <ListIcon fontSize={24} />, name: "Categories", path: "/admin/categories" },
     {
     icon: <UserCircleIcon fontSize={24} />,
     name: "Users",

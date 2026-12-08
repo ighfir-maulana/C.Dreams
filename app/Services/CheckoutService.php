@@ -141,6 +141,7 @@ class CheckoutService
                     'color' => trim(($v->color_code ? $v->color_code.' ' : '').$v->color_name),
                     'image_path' => $image?->path,
                     'unit_price' => $v->unitPrice(),
+                    'unit_cost' => $v->product->cost_price,
                     'quantity' => $l['qty'],
                     'line_total' => $v->unitPrice() * $l['qty'],
                 ]);

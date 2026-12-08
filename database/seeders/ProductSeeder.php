@@ -50,6 +50,7 @@ class ProductSeeder extends Seeder
                 'description' => "Contoh deskripsi untuk {$name}. Ganti dengan deskripsi asli.",
                 'details' => ['Material' => 'Heavyweight cotton', 'Fit' => 'Oversized'],
                 'price' => $price,
+                'cost_price' => (int) round($price * 0.55, -3),
                 'sale_price' => $sale,
                 'is_active' => true,
                 'is_featured' => $featured,

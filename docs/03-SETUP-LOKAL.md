@@ -82,7 +82,8 @@ Buka `http://localhost:8000` → diarahkan ke `/signin`.
 | `php artisan test` | Jalankan tes |
 | `vendor/bin/pint` | Format kode PHP |
 | `npm run build` | Build produksi (wajib sebelum tes yang merender `/`) |
-| `php artisan storage:link` | Diperlukan saat upload gambar produk dibuat |
+| `php artisan storage:link` | **Wajib** agar gambar produk yang diunggah admin tampil |
+| `php artisan schedule:work` | Menjalankan scheduler lokal (`orders:expire` tiap 5 menit) |
 
 ## Alur kerja Git tim
 

@@ -83,6 +83,17 @@ Status pesanan (`OrderStatus`): `pending_payment → paid → processing → shi
 
 Perintah terjadwal: `php artisan orders:expire` (tiap 5 menit via scheduler; di lokal jalankan `php artisan schedule:work`).
 
+### Admin (sudah ada, Fase 4) — `auth:api` + role `superadmin`/`admin`
+
+| Method | Path | Catatan |
+|---|---|---|
+| GET | `/api/admin/dashboard/summary?days=` | omzet (item − diskon, tanpa ongkir), laba (omzet − modal), jumlah pesanan, unit terjual, per produk, seri harian, status, pesanan terbaru, stok menipis (≤5) |
+| CRUD | `/api/admin/categories` · GET `/categories/options` | slug otomatis; hapus ditolak bila masih ada produk/sub-kategori |
+| CRUD | `/api/admin/products` · GET `/products/options` | form memuat `variants[]` (uuid ada=ubah, baru=buat, hilang=hapus atau nonaktif bila sudah dipakai cart/order/wishlist); SKU otomatis; `cost_price ≤ price`; soft delete |
+| POST/DELETE | `/api/admin/products/{uuid}/images[/{image}]` · POST `/images/{image}/primary` | upload `images[]` (jpg/png/webp ≤2 MB); perlu `php artisan storage:link` |
+| GET | `/api/admin/orders?status=&search=` · `/orders/{uuid}` | detail memuat `next_statuses` |
+| POST | `/api/admin/orders/{uuid}/transition` `{status, tracking_number?, note?}` | `processing`/`shipped` (resi wajib)/`completed`/`cancelled` (stok & voucher dikembalikan) sesuai `Order::canTransitionTo()` |
+
 Rute frontend: storefront `/`, `/shop`, `/product/:slug`, `/cart`, …; admin `/admin/*` (Dashboard, users, location, profile).
 
 ## 4. Endpoint yang perlu dibuat (usulan kontrak)

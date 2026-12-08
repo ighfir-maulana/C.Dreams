@@ -9,7 +9,12 @@ const ProtectedRoute = lazy(() => import("./components/auth/ProtectedRoute"));
 // Dynamic Imports (Lazy Loading) - Mengunduh halaman hanya saat rute diakses
 const SignIn = lazy(() => import("./pages/AuthPages/SignIn"));
 const SignUp = lazy(() => import("./pages/AuthPages/SignUp"));
-const Home = lazy(() => import("./pages/Dashboard/Ecommerce"));
+const Home = lazy(() => import("./pages/Dashboard/SalesDashboard"));
+const Categories = lazy(() => import("./pages/Catalog/Categories"));
+const Products = lazy(() => import("./pages/Catalog/Products"));
+const ProductFormPage = lazy(() => import("./pages/Catalog/Products/form"));
+const Orders = lazy(() => import("./pages/Sales/Orders"));
+const OrderDetail = lazy(() => import("./pages/Sales/Orders/detail"));
 const Province = lazy(() => import("./pages/Locations/Province/index"));
 const ProvinceForm = lazy(() => import("./pages/Locations/Province/form"));
 const City = lazy(() => import("./pages/Locations/City/index"));
@@ -85,6 +90,12 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route index element={<Home />} />
 
+              <Route path="categories" element={<Categories />} />
+              <Route path="products" element={<Products />} />
+              <Route path="products/create" element={<ProductFormPage />} />
+              <Route path="products/:uuid/edit" element={<ProductFormPage />} />
+              <Route path="orders" element={<Orders />} />
+              <Route path="orders/:uuid" element={<OrderDetail />} />
               <Route path="profile" element={<UserProfiles />} />
               <Route path="users" element={<Users />} />
 

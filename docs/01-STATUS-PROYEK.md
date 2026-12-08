@@ -80,7 +80,7 @@ Urut dari yang paling perlu diputuskan/diperbaiki.
 Timeline laporan: W1–2 persiapan & DB, W3–6 UI/Figma + form, W5–10 kode, W11–14 integrasi/testing, W15–16 perbaikan & presentasi.
 
 - ✅ **Selesai/hampir:** 1 (persiapan), 2 (DB: ERD + migrasi + model), UI Figma (POV Customer lengkap dan sudah diuji ke 23 responden menurut laporan; file ada di Figma, ditautkan di [05-DESAIN-FIGMA.md](05-DESAIN-FIGMA.md)).
-- 🟡 **Tertinggal:** Fase 0–3 selesai (katalog, akun, keranjang, likes, wishlist, checkout + voucher + ongkir, pembayaran VA simulasi, riwayat & Track Orders). Masih kurang: admin produk/pesanan/dashboard, upload gambar, halaman statis (About, Collections, Privacy); 4b–4f (kode backend) baru sebagian kecil login saja; seeder produk & kategori (2d) belum ada.
+- 🟡 **Tertinggal:** Fase 0–4 selesai (katalog, akun, keranjang, likes, wishlist, checkout, pembayaran VA simulasi, Track Orders, admin kategori/produk/gambar/pesanan/dashboard laba). Masih kurang: Fase 5 (integrasi, testing, dokumentasi), admin Size Chart/Voucher/FAQ/Settings, halaman statis (About, Collections, Privacy), foto produk asli; 4b–4f (kode backend) baru sebagian kecil login saja; seeder produk & kategori (2d) belum ada.
 - ⬜ **Belum dimulai:** 5a–5c (integrasi, testing, dokumentasi).
 
 > Catatan: tanggal sistem hari ini 8 Des 2026; jika minggu 15–16 sudah dekat, gunakan **jalur MVP** di [02-ROADMAP.md](02-ROADMAP.md) §Prioritas.
