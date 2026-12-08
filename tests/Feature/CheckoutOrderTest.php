@@ -147,6 +147,17 @@ class CheckoutOrderTest extends TestCase
         $this->assertSame(0, Voucher::where('code', 'WELCOME10')->value('used_count'));
     }
 
+    public function test_payment_simulation_can_be_disabled_for_production(): void
+    {
+        $this->addToCart($this->variant());
+        $uuid = $this->actingAs($this->user, 'api')->postJson('/api/checkout', ['address_uuid' => $this->address->uuid])
+            ->assertJsonPath('data.payment.simulation_enabled', true)->json('data.uuid');
+
+        config(['shop.payment_simulation' => false]);
+        $this->actingAs($this->user, 'api')->postJson("/api/orders/{$uuid}/pay-simulate", ['outcome' => 'paid'])->assertNotFound();
+        $this->actingAs($this->user, 'api')->postJson("/api/orders/{$uuid}/cancel")->assertOk(); // batal tetap bisa
+    }
+
     public function test_buyer_cancel_and_expiry_command(): void
     {
         $v = $this->variant();

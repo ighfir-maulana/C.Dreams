@@ -122,14 +122,16 @@ Bisa dikerjakan paralel sejak Fase 0 selesai; pola halaman sudah ada (lihat CRUD
 
 ## Fase 5 — Integrasi, testing, dokumentasi (5a–5c)
 
+> Status 9 Des 2026: **5.1, 5.2, 5.4 selesai** (49 tes hijau, `ExampleTest` unit bawaan tetap lulus, README + ERD + class mapping di [07](07-ERD-DEPLOYMENT-PENGUJIAN.md)). **5.3** daftar uji manual sudah ditulis dan alur utama sudah dicoba lewat browser, uji usability responden menunggu tim. **5.5** langkah deployment didokumentasikan dan `migrate:fresh --seed` + `schedule:list` diverifikasi, hosting sungguhan belum dilakukan. **5.6** seeder gambar placeholder SVG (`ProductImageSeeder`) siap; foto produk asli belum ada.
+
 | ID | Tugas | Ukuran |
 |---|---|:-:|
-| 5.1 | Feature test backend (PHPUnit, `RefreshDatabase`): auth, katalog filter, cart stok, checkout (stok berkurang, voucher), expire, hak akses admin vs pembeli | L |
-| 5.2 | Perbaiki/hapus `ExampleTest` bawaan (route `/` merender SPA) | S |
-| 5.3 | Uji manual alur lengkap + ulang uji usability (target seperti 23 responden sebelumnya) | M |
-| 5.4 | Dokumentasi: update README (setup + akun demo), diagram class sesuai implementasi, ERD final | M |
-| 5.5 | Deployment (Liel): hosting/VPS atau demo lokal; `npm run build`, `php artisan optimize`, scheduler/cron | M |
-| 5.6 | Persiapan presentasi + data demo yang meyakinkan (seeder produk bergambar) | M |
+| 5.1 ✅ | Feature test backend (PHPUnit, `RefreshDatabase`): auth, katalog filter, cart stok, checkout (stok berkurang, voucher), expire, hak akses admin vs pembeli | L |
+| 5.2 ✅ | Perbaiki/hapus `ExampleTest` bawaan (route `/` merender SPA) | S |
+| 5.3 🟡 | Uji manual alur lengkap + ulang uji usability (target seperti 23 responden sebelumnya) | M |
+| 5.4 ✅ | Dokumentasi: update README (setup + akun demo), diagram class sesuai implementasi, ERD final | M |
+| 5.5 🟡 | Deployment (Liel): hosting/VPS atau demo lokal; `npm run build`, `php artisan optimize`, scheduler/cron | M |
+| 5.6 🟡 | Persiapan presentasi + data demo yang meyakinkan (seeder produk bergambar) | M |
 
 ## Fase 6 — Setelah MVP
 

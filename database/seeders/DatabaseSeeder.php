@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             SizeChartSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
+            ProductImageSeeder::class,
             VoucherFaqSeeder::class,
         ]);
 

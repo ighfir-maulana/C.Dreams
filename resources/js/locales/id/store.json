@@ -213,5 +213,69 @@
   },
   "faq": {
     "more": "Masih ada pertanyaan? Hubungi kami lewat footer."
+  },
+  "pages": {
+    "about": {
+      "title": "Tentang Kami",
+      "intro": "C.Dreams adalah label streetwear dengan satu pegangan: tren itu sementara, budaya itu abadi.",
+      "sections": [
+        {
+          "title": "Yang kami buat",
+          "body": "Pakaian dan aksesori bernuansa gelap dan berlapis: hoodie, kaos, celana, jaket, kalung, dan cincin."
+        },
+        {
+          "title": "Cara kerja kami",
+          "body": "Rilis kecil, ukuran jujur, harga jelas. Setiap halaman produk punya panduan ukuran agar Anda memilih yang pas."
+        },
+        {
+          "title": "Kontak",
+          "body": "partnership@c.dreams.co.id · +62 888-3699-500"
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi",
+      "intro": "Draf untuk proyek kuliah. Ganti dengan kebijakan final sebelum peluncuran sungguhan.",
+      "sections": [
+        {
+          "title": "Data yang kami kumpulkan",
+          "body": "Nama, email, nomor telepon, alamat pengiriman, dan riwayat pesanan yang Anda berikan saat mendaftar dan checkout."
+        },
+        {
+          "title": "Penggunaan data",
+          "body": "Hanya untuk membuat akun, memproses dan mengirim pesanan, serta melacaknya. Kami tidak menjual data Anda."
+        },
+        {
+          "title": "Keamanan",
+          "body": "Password disimpan terenkripsi (hash) dan login memakai token yang kedaluwarsa. Data pembayaran tidak disimpan pada demo ini."
+        },
+        {
+          "title": "Pilihan Anda",
+          "body": "Anda dapat mengubah profil dan alamat kapan saja lewat halaman akun."
+        }
+      ]
+    },
+    "payment": {
+      "title": "Pembayaran",
+      "intro": "Cara membayar pesanan di C.Dreams.",
+      "sections": [
+        {
+          "title": "Virtual Account",
+          "body": "Setelah checkout Anda mendapat nomor Virtual Account 13 digit dan nominal yang harus dibayar."
+        },
+        {
+          "title": "Batas waktu",
+          "body": "Bayar sebelum batas waktu di halaman pembayaran. Pesanan yang tidak dibayar kedaluwarsa otomatis dan stok dikembalikan."
+        },
+        {
+          "title": "Voucher dan ongkir",
+          "body": "Masukkan kode voucher saat checkout. Ongkir flat dan gratis di atas minimal belanja yang tertera saat checkout."
+        },
+        {
+          "title": "Setelah bayar",
+          "body": "Pakai Track Orders dengan nomor invoice untuk memantau proses, pengiriman, dan nomor resi."
+        }
+      ]
+    }
   }
 }

@@ -145,7 +145,7 @@ export default function Payment() {
           </section>
         </div>
 
-        {pending && (
+        {pending && p?.simulation_enabled && (
           <div className="mt-8 border border-dashed border-black/40 p-4">
             <p className="mb-1 text-xs font-semibold uppercase">{t("payment.demoTitle")}</p>
             <p className="mb-3 text-xs text-cd-gray">{t("payment.demoText")}</p>
@@ -156,10 +156,15 @@ export default function Payment() {
               <button disabled={busy} className="min-h-11 border border-black px-6 text-xs font-semibold uppercase disabled:opacity-50" onClick={() => act("pay-simulate", { outcome: "failed" })}>
                 {t("payment.simulateFailed")}
               </button>
-              <button disabled={busy} className="min-h-11 px-3 text-xs text-cd-accent underline disabled:opacity-50" onClick={() => window.confirm(t("order.confirmCancel")) && act("cancel")}>
+            </div>
+          </div>
+        )}
+
+        {pending && (
+          <div className="mt-4">
+            <button disabled={busy} className="min-h-11 px-3 text-xs text-cd-accent underline disabled:opacity-50" onClick={() => window.confirm(t("order.confirmCancel")) && act("cancel")}>
                 {t("order.cancel")}
               </button>
-            </div>
           </div>
         )}
 

@@ -50,6 +50,7 @@ class OrderController extends Controller
 
     public function simulate(Request $request, string $uuid)
     {
+        abort_unless(config('shop.payment_simulation'), 404);
         $data = $request->validate(['outcome' => 'required|in:paid,failed']);
         $order = $this->owned($request, $uuid);
         $this->checkout->simulatePayment($order, $data['outcome'] === 'paid');

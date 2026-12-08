@@ -213,5 +213,69 @@
   },
   "faq": {
     "more": "Still have questions? Contact us via the footer."
+  },
+  "pages": {
+    "about": {
+      "title": "About",
+      "intro": "C.Dreams is a streetwear label built on one idea: trends are fleeting, but culture is timeless.",
+      "sections": [
+        {
+          "title": "What we make",
+          "body": "Apparel and accessories with a dark, layered look: hoodies, tees, pants, jackets, chains and rings."
+        },
+        {
+          "title": "How we work",
+          "body": "Small drops, honest sizing and clear prices. Every product page has a size chart so you can pick the right fit."
+        },
+        {
+          "title": "Contact",
+          "body": "partnership@c.dreams.co.id · +62 888-3699-500"
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "Draft for the course project. Replace with the final policy before a real launch.",
+      "sections": [
+        {
+          "title": "Data we collect",
+          "body": "Name, email, phone number, shipping addresses and order history that you provide when you register and check out."
+        },
+        {
+          "title": "How we use it",
+          "body": "Only to create your account, process and ship your orders, and let you track them. We do not sell your data."
+        },
+        {
+          "title": "Security",
+          "body": "Passwords are stored hashed and sign-in uses expiring tokens. Payment details are never stored in this demo."
+        },
+        {
+          "title": "Your choices",
+          "body": "You can update your profile and addresses at any time from your account page."
+        }
+      ]
+    },
+    "payment": {
+      "title": "Payment",
+      "intro": "How paying for an order works at C.Dreams.",
+      "sections": [
+        {
+          "title": "Virtual Account",
+          "body": "After checkout you receive a 13-digit Virtual Account number and the exact amount to pay."
+        },
+        {
+          "title": "Payment limit",
+          "body": "Pay before the time limit shown on the payment page. Unpaid orders expire automatically and the items return to stock."
+        },
+        {
+          "title": "Vouchers and shipping",
+          "body": "Enter a voucher code at checkout. Shipping is a flat rate and free above the minimum spend shown at checkout."
+        },
+        {
+          "title": "After payment",
+          "body": "Use Track Orders with your invoice number to follow processing, shipping and the tracking number."
+        }
+      ]
+    }
   }
 }

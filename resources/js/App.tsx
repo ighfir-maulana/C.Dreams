@@ -29,6 +29,7 @@ const Checkout = lazy(() => import("./pages/store/Checkout"));
 const Payment = lazy(() => import("./pages/store/Payment"));
 const TrackOrder = lazy(() => import("./pages/store/TrackOrder"));
 const Vouchers = lazy(() => import("./pages/store/Vouchers"));
+const StaticPage = lazy(() => import("./pages/store/StaticPage"));
 const Faq = lazy(() => import("./pages/store/Faq"));
 const AccountOrders = lazy(() => import("./pages/store/account/Orders"));
 const RequireAuth = lazy(() => import("./components/store/RequireAuth"));
@@ -61,7 +62,7 @@ export default function App() {
             <Route path="/" element={<StoreHome />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/about" element={<ComingSoon title="About" />} />
+            <Route path="/about" element={<StaticPage page="about" />} />
             <Route path="/collections" element={<ComingSoon title="Collections" />} />
             <Route path="/login" element={<AuthPage mode="login" />} />
             <Route path="/register" element={<AuthPage mode="register" />} />
@@ -79,8 +80,8 @@ export default function App() {
               </Route>
             </Route>
             <Route path="/faq" element={<Faq />} />
-            <Route path="/help/payment" element={<ComingSoon title="Payment" />} />
-            <Route path="/privacy-policy" element={<ComingSoon title="Privacy Policy" />} />
+            <Route path="/help/payment" element={<StaticPage page="payment" />} />
+            <Route path="/privacy-policy" element={<StaticPage page="privacy" />} />
             <Route path="/vouchers" element={<Vouchers />} />
             <Route path="/track-order" element={<TrackOrder />} />
           </Route>

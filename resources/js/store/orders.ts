@@ -16,6 +16,7 @@ export interface OrderPayment {
   expires_at: string | null;
   paid_at: string | null;
   failure_reason: string | null;
+  simulation_enabled?: boolean;
 }
 
 export type OrderStatus = "pending_payment" | "paid" | "processing" | "shipped" | "completed" | "cancelled" | "expired";

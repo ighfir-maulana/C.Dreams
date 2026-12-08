@@ -39,7 +39,7 @@ class OrderResource extends JsonResource
                 'unit_price' => $i->unit_price,
                 'quantity' => $i->quantity,
                 'line_total' => $i->line_total,
-                'image_url' => $i->image_path ? Storage::disk('public')->url($i->image_path) : null,
+                'image_url' => $i->image_path ? \App\Models\ProductImage::publicUrl($i->image_path) : null,
             ])->values(),
             'timeline' => $o->statusLogs->sortBy('id')->map(fn ($l) => [
                 'status' => $l->status->value,
@@ -63,6 +63,7 @@ class OrderResource extends JsonResource
                     'expires_at' => $p->expires_at?->toIso8601String(),
                     'paid_at' => $p->paid_at?->toIso8601String(),
                     'failure_reason' => $p->failure_reason,
+                    'simulation_enabled' => (bool) config('shop.payment_simulation'),
                 ] : null,
             ];
         }
