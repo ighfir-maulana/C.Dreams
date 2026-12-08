@@ -123,8 +123,8 @@ export default function Products() {
         onPageChange={table.setPage}
         onPerPageChange={table.setPerPage}
         toolbar={
-          <div className="flex flex-wrap gap-2">
-            <select aria-label={t("products.category")} className={`${inputClass} !h-10 w-40`} value={category} onChange={(e) => setCategory(e.target.value)}>
+          <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-wrap lg:items-center">
+            <select aria-label={t("products.category")} className={`${inputClass} !h-10 w-full lg:w-40`} value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">{t("products.allCategories")}</option>
               {categories.map((c) => (
                 <option key={c.uuid} value={c.uuid}>
@@ -132,12 +132,12 @@ export default function Products() {
                 </option>
               ))}
             </select>
-            <select aria-label={t("common.status")} className={`${inputClass} !h-10 w-32`} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <select aria-label={t("common.status")} className={`${inputClass} !h-10 w-full lg:w-32`} value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">{t("orders.allStatus")}</option>
               <option value="active">{t("common.active")}</option>
               <option value="inactive">{t("products.hidden")}</option>
             </select>
-            <Link to="/admin/products/create" className={primaryBtn}>
+            <Link to="/admin/products/create" className={`${primaryBtn} col-span-2 justify-center whitespace-nowrap lg:col-span-1`}>
               <PlusIcon className="size-4" /> {t("products.add")}
             </Link>
           </div>
