@@ -1147,3 +1147,15 @@ pre[class*="language-"].line-numbers {
   --color-cd-gray: #808080;
   --color-cd-gray-light: #a1a1a1;
 }
+
+/* Teks bergerak di Home (storefront) */
+@keyframes cd-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.cd-marquee {
+  animation: cd-marquee 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-marquee { animation: none; }
+}

@@ -14,6 +14,26 @@ const Province = lazy(() => import("./pages/Locations/Province/index"));
 const ProvinceForm = lazy(() => import("./pages/Locations/Province/form"));
 const City = lazy(() => import("./pages/Locations/City/index"));
 const CityForm = lazy(() => import("./pages/Locations/City/form"));
+const StoreLayout = lazy(() => import("./layout/store/StoreLayout"));
+const StoreHome = lazy(() => import("./pages/store/Home"));
+const Shop = lazy(() => import("./pages/store/Shop"));
+const ProductDetail = lazy(() => import("./pages/store/ProductDetail"));
+const AuthPage = lazy(() => import("./pages/store/AuthPage"));
+const Cart = lazy(() => import("./pages/store/Cart"));
+const Checkout = lazy(() => import("./pages/store/Checkout"));
+const Payment = lazy(() => import("./pages/store/Payment"));
+const TrackOrder = lazy(() => import("./pages/store/TrackOrder"));
+const Vouchers = lazy(() => import("./pages/store/Vouchers"));
+const Faq = lazy(() => import("./pages/store/Faq"));
+const AccountOrders = lazy(() => import("./pages/store/account/Orders"));
+const RequireAuth = lazy(() => import("./components/store/RequireAuth"));
+const AccountLayout = lazy(() => import("./pages/store/account/AccountLayout"));
+const AccountProfile = lazy(() => import("./pages/store/account/Profile"));
+const AccountPassword = lazy(() => import("./pages/store/account/Password"));
+const AccountAddresses = lazy(() => import("./pages/store/account/Addresses"));
+const AccountLikes = lazy(() => import("./pages/store/account/Likes"));
+const AccountWishlist = lazy(() => import("./pages/store/account/Wishlist"));
+const ComingSoon = lazy(() => import("./pages/store/ComingSoon"));
 const NotFound = lazy(() => import("./pages/OtherPage/NotFound"));
 const Users = lazy(() => import("./pages/Users/UserList"));
 const UserProfiles = lazy(() => import("./pages/UserProfiles"));
@@ -31,22 +51,51 @@ export default function App() {
       <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          {/* Dashboard Layout */}
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppLayout />}>
-              <Route index path="/" element={<Home />} />
+          {/* Storefront (pembeli) */}
+          <Route element={<StoreLayout />}>
+            <Route path="/" element={<StoreHome />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/product/:slug" element={<ProductDetail />} />
+            <Route path="/about" element={<ComingSoon title="About" />} />
+            <Route path="/collections" element={<ComingSoon title="Collections" />} />
+            <Route path="/login" element={<AuthPage mode="login" />} />
+            <Route path="/register" element={<AuthPage mode="register" />} />
+            <Route element={<RequireAuth />}>
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/payment/:invoice" element={<Payment />} />
+              <Route path="/account" element={<AccountLayout />}>
+                <Route index element={<AccountProfile />} />
+                <Route path="password" element={<AccountPassword />} />
+                <Route path="addresses" element={<AccountAddresses />} />
+                <Route path="likes" element={<AccountLikes />} />
+                <Route path="wishlist" element={<AccountWishlist />} />
+                <Route path="orders" element={<AccountOrders />} />
+              </Route>
+            </Route>
+            <Route path="/faq" element={<Faq />} />
+            <Route path="/help/payment" element={<ComingSoon title="Payment" />} />
+            <Route path="/privacy-policy" element={<ComingSoon title="Privacy Policy" />} />
+            <Route path="/vouchers" element={<Vouchers />} />
+            <Route path="/track-order" element={<TrackOrder />} />
+          </Route>
 
-              <Route path="/profile" element={<UserProfiles />} />
-              <Route path="/users" element={<Users />} />
+          {/* Admin */}
+          <Route path="/admin" element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route index element={<Home />} />
+
+              <Route path="profile" element={<UserProfiles />} />
+              <Route path="users" element={<Users />} />
 
               {/* Locations */}
-              <Route path="/location/province" element={<Province />} />
-              <Route path="/location/province/create" element={<ProvinceForm />} />
-              <Route path="/location/province/:uuid/edit" element={<ProvinceForm />} />
+              <Route path="location/province" element={<Province />} />
+              <Route path="location/province/create" element={<ProvinceForm />} />
+              <Route path="location/province/:uuid/edit" element={<ProvinceForm />} />
 
-              <Route path="/location/city" element={<City />} />
-              <Route path="/location/city/create" element={<CityForm />} />
-              <Route path="/location/city/:uuid/edit" element={<CityForm />} />
+              <Route path="location/city" element={<City />} />
+              <Route path="location/city/create" element={<CityForm />} />
+              <Route path="location/city/:uuid/edit" element={<CityForm />} />
             </Route>
           </Route>
 

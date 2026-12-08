@@ -3,63 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    /** Pohon kategori + jumlah produk aktif (untuk filter Category). */
     public function index()
     {
-        //
-    }
+        $categories = Category::query()
+            ->whereNull('parent_id')
+            ->with(['children' => fn ($q) => $q->withCount(['products' => fn ($p) => $p->where('is_active', true)])->orderBy('sort_order')])
+            ->withCount(['products' => fn ($p) => $p->where('is_active', true)])
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn ($c) => [
+                'uuid' => $c->uuid, 'name' => $c->name, 'slug' => $c->slug,
+                'products_count' => $c->products_count,
+                'children' => $c->children->map(fn ($k) => [
+                    'uuid' => $k->uuid, 'name' => $k->name, 'slug' => $k->slug, 'products_count' => $k->products_count,
+                ])->values(),
+            ]);
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Category $category)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Category $category)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Category $category)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Category $category)
-    {
-        //
+        return response()->json(['data' => $categories]);
     }
 }

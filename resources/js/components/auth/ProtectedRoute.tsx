@@ -1,37 +1,27 @@
-import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router";
-import { getToken, getTokenExpiry, isTokenValid, logout } from "@/lib/auth";
-import useTokenRefresh from "@/hooks/useTokenRefresh";
+import { getToken, isTokenValid } from "@/lib/auth";
+import { useAuth } from "@/store/auth";
 
+/** Penjaga area admin: harus login dan berperan admin/superadmin. */
 export default function ProtectedRoute() {
-  const [token, setTokenState] = useState(getToken());
-
-  useTokenRefresh();
-
-  // Sinkronkan state saat token diperbarui oleh hook refresh
-  useEffect(() => {
-  const sync = () => setTokenState(getToken());
-  window.addEventListener("token-changed", sync);
-  window.addEventListener("storage", sync);
-  return () => {
-    window.removeEventListener("token-changed", sync);
-    window.removeEventListener("storage", sync);
-  };
-}, []);
-
-  // Logout otomatis tepat saat token habis (dijadwalkan ulang tiap token baru)
-  useEffect(() => {
-    if (!token) return;
-    const exp = getTokenExpiry(token);
-    if (!exp) return;
-    const timer = setTimeout(logout, Math.max(exp - Date.now(), 0));
-    return () => clearTimeout(timer);
-  }, [token]);
+  const { user, loading, isAdmin } = useAuth();
+  const token = getToken();
 
   if (!isTokenValid(token)) {
     localStorage.removeItem("token");
     return <Navigate to="/signin" replace />;
   }
+
+  if (loading || !user) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+      </div>
+    );
+  }
+
+  // Pembeli yang membuka /admin dikembalikan ke toko.
+  if (!isAdmin) return <Navigate to="/" replace />;
 
   return <Outlet />;
 }

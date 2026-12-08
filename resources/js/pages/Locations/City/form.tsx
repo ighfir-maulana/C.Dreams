@@ -65,7 +65,7 @@ export default function CityForm() {
       })
       .catch((err: any) => {
         alert(err.response?.data?.message ?? "Gagal memuat data kota/kabupaten");
-        navigate("/Location/City");
+        navigate("/admin/location/city");
       })
       .finally(() => setLoading(false));
   }, [uuid, navigate]);
@@ -86,7 +86,7 @@ export default function CityForm() {
       } else {
         await api.post("/cities", form);
       }
-      navigate("/location/city");
+      navigate("/admin/location/city");
     } catch (err: any) {
       if (err.response?.status === 422) {
         setErrors(err.response.data.errors);
@@ -181,7 +181,7 @@ export default function CityForm() {
 
             <div className="flex justify-end gap-3 pt-2">
               <Link
-                to="/location/city"
+                to="/admin/location/city"
                 className="inline-flex h-11 items-center rounded-lg border border-gray-300 px-5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/[0.05]"
               >
                 Batal

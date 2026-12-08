@@ -13,12 +13,12 @@ class VoucherFaqSeeder extends Seeder
     {
         Voucher::updateOrCreate(['code' => 'WELCOME10'], [
             'description' => 'Diskon 10% pembelian pertama (maks. Rp 30.000)',
-            'type' => VoucherType::PERCENT, 'value' => 10,
+            'type' => VoucherType::Percent, 'value' => 10,
             'min_subtotal' => 100000, 'max_discount' => 30000, 'quota' => 100, 'is_active' => true,
         ]);
         Voucher::updateOrCreate(['code' => 'HEMAT20K'], [
             'description' => 'Potongan Rp 20.000 untuk belanja min. Rp 200.000',
-            'type' => VoucherType::FIXED, 'value' => 20000,
+            'type' => VoucherType::Fixed, 'value' => 20000,
             'min_subtotal' => 200000, 'quota' => 50, 'is_active' => true,
         ]);
 

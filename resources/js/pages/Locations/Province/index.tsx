@@ -75,7 +75,7 @@ export default function provinceList() {
         <div className="flex items-center justify-end gap-2">
           <button
             type="button"
-            onClick={() => navigate(`location/province/${p.uuid}/edit`)}
+            onClick={() => navigate(`/admin/location/province/${p.uuid}/edit`)}
             title="Edit Provinsi"
             aria-label={`Edit ${p.name}`}
             className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 transition-colors hover:bg-brand-50 dark:hover:bg-brand-500/15"
@@ -117,7 +117,7 @@ export default function provinceList() {
         onPerPageChange={table.setPerPage}
         toolbar={
           <Link
-            to="/location/province/create"
+            to="/admin/location/province/create"
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-600"
           >
             <PlusIcon className="size-4" />

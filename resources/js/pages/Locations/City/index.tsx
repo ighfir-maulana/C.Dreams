@@ -122,7 +122,7 @@ export default function CityList() {
         <div className="flex items-center justify-end gap-2">
           <button
             type="button"
-            onClick={() => navigate(`/location/city/${c.uuid}/edit`)}
+            onClick={() => navigate(`/admin/location/city/${c.uuid}/edit`)}
             title="Edit Kota/Kabupaten"
             aria-label={`Edit ${c.name}`}
             className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 transition-colors hover:bg-brand-50 dark:hover:bg-brand-500/15"
@@ -188,7 +188,7 @@ export default function CityList() {
             </select>
 
             <Link
-              to="/Location/City/create"
+              to="/admin/location/city/create"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-600"
             >
               <PlusIcon className="size-4" />

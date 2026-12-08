@@ -44,7 +44,11 @@
     "priceMax50": "≤ 50.000",
     "price50150": "50.000 - 150.000",
     "price150350": "150.000 - 350.000",
-    "price350": "350.000 +"
+    "price350": "350.000 +",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "sortName": "Name A–Z"
   },
   "product": {
     "details": "Details",
@@ -58,7 +62,9 @@
     "mayAlsoLike": "You May Also Like",
     "soldOut": "Sold out",
     "like": "Like",
-    "saveForLater": "Save to Wishlist"
+    "saveForLater": "Save to Wishlist",
+    "addedToCart": "Added to your cart.",
+    "savedToWishlist": "Saved to your wishlist."
   },
   "cart": {
     "title": "Your Cart",
@@ -75,7 +81,9 @@
     "moveToWishlist": "Move to Wishlist",
     "empty": "Your cart is empty.",
     "voucher": "Voucher code",
-    "apply": "Apply"
+    "apply": "Apply",
+    "delete": "Delete",
+    "atCheckout": "Calculated at checkout"
   },
   "payment": {
     "title": "Payment With A Virtual Account",
@@ -89,7 +97,13 @@
     "billAmount": "Bill Amount",
     "limit": "Payment Limit",
     "success": "Payment Successful",
-    "failed": "Payment Failed"
+    "failed": "Payment Failed",
+    "failedText": "This order was not paid.",
+    "successText": "Thank you! We have received your payment and will process your order.",
+    "demoTitle": "Demo payment",
+    "demoText": "No real payment gateway is connected. Use these buttons to simulate the bank transfer.",
+    "simulatePaid": "Simulate paid",
+    "simulateFailed": "Simulate failed"
   },
   "auth": {
     "existingMember": "Existing Member",
@@ -100,6 +114,104 @@
     "password": "Password",
     "passwordConfirm": "Password Confirm",
     "noAccount": "Don't have an account?",
-    "registerNow": "Register Now"
+    "registerNow": "Register Now",
+    "name": "Name",
+    "haveAccount": "Already have an account?",
+    "genericError": "Something went wrong, please try again."
+  },
+  "common": {
+    "comingSoon": "Coming soon",
+    "comingSoonText": "This page is being built.",
+    "loadError": "Failed to load data.",
+    "backToShop": "Back to Shop",
+    "soldOutLong": "Sold out",
+    "pickSize": "Select a size",
+    "cartSoon": "Cart is coming in the next phase."
+  },
+  "account": {
+    "profile": "Profile",
+    "password": "Password",
+    "addresses": "Addresses",
+    "logout": "Log out",
+    "phone": "Phone",
+    "language": "Language",
+    "save": "Save",
+    "saved": "Changes saved.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordChanged": "Password changed.",
+    "orders": "Orders"
+  },
+  "address": {
+    "add": "Add address",
+    "edit": "Edit",
+    "label": "Label",
+    "recipient": "Recipient",
+    "postalCode": "Postal code",
+    "province": "Province",
+    "city": "City",
+    "district": "District",
+    "street": "Street address",
+    "makeDefault": "Set as default",
+    "default": "Default",
+    "cancel": "Cancel",
+    "empty": "You have no saved addresses yet.",
+    "confirmDelete": "Delete this address?"
+  },
+  "likes": {
+    "empty": "You haven't liked any product yet."
+  },
+  "wishlist": {
+    "empty": "Your wishlist is empty. Use \"Save to Wishlist\" on a product page.",
+    "addToCart": "Add to cart",
+    "movedToCart": "Moved to your cart."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "address": "Shipping address",
+    "noAddress": "You have no saved address yet.",
+    "addAddress": "Add address",
+    "manageAddresses": "Manage addresses",
+    "items": "Order items",
+    "backToCart": "Back to cart",
+    "voucherApplied": "Voucher {code} applied.",
+    "pay": "Pay now"
+  },
+  "order": {
+    "status": {
+      "pending_payment": "Awaiting payment",
+      "paid": "Paid",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "free": "Free",
+    "myOrders": "My Orders",
+    "empty": "You have no orders yet.",
+    "itemsCount": "item(s)",
+    "tracking": "Tracking number",
+    "timeline": "Order timeline",
+    "copy": "Copy",
+    "copied": "Copied",
+    "cancel": "Cancel order",
+    "confirmCancel": "Cancel this order?"
+  },
+  "track": {
+    "title": "Track Orders",
+    "text": "Enter your invoice number to see the order status.",
+    "search": "Track"
+  },
+  "voucher": {
+    "title": "Voucher",
+    "empty": "No active vouchers right now.",
+    "min": "Min. spend {amount}",
+    "max": "Max. discount {amount}",
+    "until": "Valid until {date}",
+    "copy": "Copy code"
+  },
+  "faq": {
+    "more": "Still have questions? Contact us via the footer."
   }
 }

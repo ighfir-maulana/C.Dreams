@@ -4,7 +4,7 @@
 
 ## 1. Ringkasan satu paragraf
 
-C.Dreams (kelompok **Napping**) adalah website katalog + e-commerce fashion lokal untuk Gen Z, dengan peran Pembeli dan Admin. **Fondasi teknis sudah berdiri** (Laravel 13 + React/TypeScript + JWT, seluruh 25 migrasi dan 20-an model Eloquent), tetapi **fitur toko yang dilihat pembeli hampir belum ada**. Yang benar-benar berjalan end-to-end baru: login, CRUD User, CRUD Provinsi, CRUD Kota. Kode UI-nya masih berupa template admin **TailAdmin** (kalender, chart, UI elements demo) yang belum diganti dengan halaman C.Dreams. Perkiraan progres total: **±20–25%**.
+C.Dreams (kelompok **Napping**) adalah website katalog + e-commerce fashion lokal untuk Gen Z, dengan peran Pembeli dan Admin. **Fondasi teknis sudah berdiri** (Laravel 13 + React/TypeScript + JWT, seluruh 25 migrasi dan 20-an model Eloquent), tetapi **fitur toko yang dilihat pembeli hampir belum ada**. Yang benar-benar berjalan end-to-end baru: login, CRUD User, CRUD Provinsi, CRUD Kota. Kode UI-nya masih berupa template admin **TailAdmin** (kalender, chart, UI elements demo) yang belum diganti dengan halaman C.Dreams. Perkiraan progres total: **±35–40%** (Fase 0 dan Fase 1 selesai).
 
 ## 2. Tech stack aktual (di kode)
 
@@ -24,13 +24,13 @@ Legenda: ✅ jalan · 🟡 sebagian · ⬜ belum · ❌ tidak ada
 | # | Modul Step 1 | DB (migrasi) | Model | API/Controller | UI | Status |
 |---|---|:-:|:-:|:-:|:-:|---|
 | 1 | Autentikasi (register, login, logout) | ✅ | ✅ | 🟡 login/me/logout/refresh ada; **register tidak ada** | 🟡 SignIn jalan; SignUp hanya template | 🟡 |
-| 2 | Katalog produk (filter, search, sort) | ✅ | ✅ scope `search/filter/sort/active` sudah ada | ⬜ `ProductController` kosong, tidak ada route | ❌ | ⬜ |
-| 3 | Detail produk (foto, deskripsi, harga, ukuran) | ✅ | ✅ | ⬜ | ❌ | ⬜ |
-| 4 | Rekomendasi produk | — | ✅ `Product::related()` (per kategori) | ⬜ | ❌ | ⬜ |
+| 2 | Katalog produk (filter, search, sort) | ✅ | ✅ | ✅ `GET /api/products`, `/categories` | ✅ `/shop` (filter, sort, paginasi, mobile) | ✅ |
+| 3 | Detail produk (foto, deskripsi, harga, ukuran) | ✅ | ✅ | ✅ `GET /api/products/{slug}` | ✅ `/product/:slug` (swatch warna, ukuran, size chart). Foto produk masih placeholder | ✅ |
+| 4 | Rekomendasi produk | — | ✅ | 🟡 *You may also like* (per kategori) ada di detail; "sering dibeli" menunggu data pesanan | ✅ blok related di detail | 🟡 |
 | 5 | Admin dashboard (penjualan per item, laporan untung) | — | — | ⬜ | 🟡 hanya template `Dashboard/Ecommerce` (data dummy); **belum ada desain di Figma** | ⬜ |
-| – | Wishlist | ✅ | ✅ | ⬜ stub | ❌ | ⬜ |
-| – | Keranjang | ✅ | ✅ `Cart`, `CartItem` | ⬜ stub | ❌ | ⬜ |
-| – | Checkout & pesanan | ✅ | ✅ `Order` (state machine), `Voucher`, `Payment` | ⬜ stub | ❌ | ⬜ |
+| – | Wishlist & My Likes | ✅ | ✅ | ✅ `/api/wishlist`, `/api/likes` | ✅ `/account/wishlist`, `/account/likes` | ✅ |
+| – | Keranjang | ✅ | ✅ `Cart`, `CartItem` | ✅ `/api/cart` | ✅ `/cart` (checkout menunggu Fase 3) | ✅ |
+| – | Checkout & pesanan | ✅ | ✅ `Order` (state machine), `Voucher`, `Payment` | ✅ `/api/checkout`, `/api/orders`, `/api/payments`, `/api/track-order`, `orders:expire` | ✅ `/checkout`, `/payment/:invoice`, `/account/orders`, `/track-order`, `/vouchers`, `/faq` | ✅ |
 | – | Profil, alamat, riwayat pesanan | ✅ | ✅ | ⬜ stub (Address) | 🟡 template `UserProfiles`; desain Account/Change Name/Password/Addresses ada | ⬜ |
 | – | Size chart per jenis produk (ada di Figma) | ❌ | ❌ | ⬜ | ❌ | ⬜ |
 | – | Halaman statis & bantuan (About, Privacy, FAQ, Voucher, Track Orders, Collections) | ✅ (faqs, collections, vouchers) | ✅ | ⬜ | ❌ | ⬜ |
@@ -38,6 +38,7 @@ Legenda: ✅ jalan · 🟡 sebagian · ⬜ belum · ❌ tidak ada
 
 ### Yang sudah jalan end-to-end (terverifikasi dari kode)
 
+- **Storefront publik (Fase 1):** `/` Home, `/shop`, `/product/:slug` + API katalog publik. Admin kini di `/admin`.
 - `POST /api/login`, `GET /api/me`, `POST /api/logout`, `POST /api/refresh` — [AuthController.php](../app/Http/Controllers/AuthController.php)
 - Frontend: `ProtectedRoute` (cek expiry JWT, auto-logout), `useTokenRefresh`, interceptor Axios, halaman `/signin`
 - CRUD User (`/api/users`, halaman `/users` dengan modal) — [UserController.php](../app/Http/Controllers/UserController.php)
@@ -79,7 +80,7 @@ Urut dari yang paling perlu diputuskan/diperbaiki.
 Timeline laporan: W1–2 persiapan & DB, W3–6 UI/Figma + form, W5–10 kode, W11–14 integrasi/testing, W15–16 perbaikan & presentasi.
 
 - ✅ **Selesai/hampir:** 1 (persiapan), 2 (DB: ERD + migrasi + model), UI Figma (POV Customer lengkap dan sudah diuji ke 23 responden menurut laporan; file ada di Figma, ditautkan di [05-DESAIN-FIGMA.md](05-DESAIN-FIGMA.md)).
-- 🟡 **Tertinggal:** 3b–3d (halaman Home, Katalog, Detail, Wishlist, Keranjang, Checkout, Login/Register, Profil, Riwayat) belum dibuat dalam React; 4b–4f (kode backend) baru sebagian kecil login saja; seeder produk & kategori (2d) belum ada.
+- 🟡 **Tertinggal:** Fase 0–3 selesai (katalog, akun, keranjang, likes, wishlist, checkout + voucher + ongkir, pembayaran VA simulasi, riwayat & Track Orders). Masih kurang: admin produk/pesanan/dashboard, upload gambar, halaman statis (About, Collections, Privacy); 4b–4f (kode backend) baru sebagian kecil login saja; seeder produk & kategori (2d) belum ada.
 - ⬜ **Belum dimulai:** 5a–5c (integrasi, testing, dokumentasi).
 
 > Catatan: tanggal sistem hari ini 8 Des 2026; jika minggu 15–16 sudah dekat, gunakan **jalur MVP** di [02-ROADMAP.md](02-ROADMAP.md) §Prioritas.

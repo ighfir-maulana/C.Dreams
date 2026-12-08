@@ -9,7 +9,7 @@ Tujuan MVP = pembeli bisa **daftar → lihat katalog → lihat detail → keranj
 ```
 Fase 0  Bersih-bersih & fondasi        (±2 hari)
 Fase 1  Katalog publik                 (±1 minggu)   ← modul 2,3,4 laporan
-Fase 2  Akun pembeli + keranjang       (±1 minggu)   ← modul 1 + wishlist/cart
+Fase 2  Akun pembeli + keranjang  ✅ selesai   ← modul 1 + wishlist/cart
 Fase 3  Checkout & pesanan             (±1 minggu)
 Fase 4  Admin: produk, pesanan, dashboard (paralel dgn 1–3)  ← modul 5
 Fase 5  Integrasi, testing, dokumentasi (minggu 11–16 timeline)
@@ -55,10 +55,10 @@ Fase 6  Nilai tambah (setelah MVP)
 
 | ID | Tugas | Ukuran | PIC |
 |---|---|:-:|---|
-| 1.1 | `CategorySeeder` (hierarki) + `ProductSeeder` (±20 produk dengan varian size/warna, gambar contoh) — *item 2d timeline* | M | Andy |
-| 1.2 | `GET /api/products` — pakai scope `active/search/filter/sort`, paginasi; Resource JSON (harga tampil, gambar utama, stok) | M | Andy |
-| 1.3 | `GET /api/products/{slug}` — detail + varian + gambar + `related()` ("You may also like") | M | Andy |
-| 1.4 | `GET /api/categories` (tree) | S | Andy |
+| 1.1 ✅ | `CategorySeeder` (hierarki) + `ProductSeeder` (±20 produk dengan varian size/warna, gambar contoh) — *item 2d timeline* — 10 produk dari Figma (`ProductSeeder`), kategori, size chart | M | Andy |
+| 1.2 ✅ | `GET /api/products` — pakai scope `active/search/filter/sort`, paginasi; Resource JSON (harga tampil, gambar utama, stok) — `GET /api/products`: q, category, min/max_price (harga efektif), **in_stock**, size, color, sort, paginasi + `facets` | M | Andy |
+| 1.3 ✅ | `GET /api/products/{slug}` — detail + varian + gambar + `related()` ("You may also like") — `GET /api/products/{slug}` + varian, size chart, related | M | Andy |
+| 1.4 ✅ | `GET /api/categories` (tree) — `GET /api/categories` | S | Andy |
 | 1.5 | Rekomendasi sesuai laporan: "produk yang sering dibeli" — mulai dari `featured`/`related`, lalu agregasi `order_items` (`SUM(quantity)` per produk) setelah ada data pesanan | M | Liel |
 | 1.6 | `storage:link` + upload gambar produk (bagian dari 4.x) | S | Andy |
 
@@ -66,38 +66,42 @@ Fase 6  Nilai tambah (setelah MVP)
 
 | ID | Tugas | Ukuran | PIC |
 |---|---|:-:|---|
-| 1.7 | `StoreLayout`: `Navbar` (SHOP · ABOUT · COLLECTIONS · EN · CART · user, search overlay) + `Footer` hitam (HELP/CUSTOMER/PRODUK/kontak) sesuai Figma + routing publik di `App.tsx` | M | Ighfir |
-| 1.8 | Komponen reusable (node Figma ada di §3 dokumen 05): `ProductCard` (+ varian diskon, ikon hati), `FilterSidebar`, `SortSelect`, `Pagination`, `QuantityInput`, `SizeSelector`, `Button`, `Alert`, `Modal` | M | Niko |
-| 1.9 | Halaman Home: hero, marquee "Trends are fleeting but culture is timeless", grid *Products* + *View All* | M | Ighfir |
-| 1.10 | Halaman Shop (`/shop`): Availability (in/out of stock), Category (Apparel/Accessories), Price (4 rentang tetap), search, sort, paginasi, state di URL query | L | Ighfir |
-| 1.12 | Backend: tambah filter `in_stock` ke `Product::scopeFilter` + hitungan stok per filter | S | Andy |
-| 1.13 | Size chart: simpan per jenis (hoodie, pants, tee, ring, necklace) lalu tampilkan lewat modal di Detail | M | Andy / Niko |
-| 1.11 | Halaman Detail (`/product/:slug`): thumbnail galeri, Details, ukuran + *Size Chart*, qty, **Add To Cart** / **Buy It Now**, deskripsi, *You May Also Like* (4 produk). Ada 3 varian layout: apparel, pants, accessories | L | Niko |
+| 1.7 ✅ | `StoreLayout`: `Navbar` (SHOP · ABOUT · COLLECTIONS · EN · CART · user, search overlay) + `Footer` hitam (HELP/CUSTOMER/PRODUK/kontak) sesuai Figma + routing publik di `App.tsx` — `StoreLayout`, `Navbar` (EN/ID, burger mobile), `Footer` | M | Ighfir |
+| 1.8 ✅ | Komponen reusable (node Figma ada di §3 dokumen 05): `ProductCard` (+ varian diskon, ikon hati), `FilterSidebar`, `SortSelect`, `Pagination`, `QuantityInput`, `SizeSelector`, `Button`, `Alert`, `Modal` — `ProductCard`, `Pagination`, `SizeChartModal`, filter di Shop | M | Niko |
+| 1.9 ✅ | Halaman Home: hero, marquee "Trends are fleeting but culture is timeless", grid *Products* + *View All* — hero + marquee + produk unggulan (foto hero belum ada) | M | Ighfir |
+| 1.10 ✅ | Halaman Shop (`/shop`): Availability (in/out of stock), Category (Apparel/Accessories), Price (4 rentang tetap), search, sort, paginasi, state di URL query — filter Availability/Category/Price/search/sort/paginasi di URL; drawer filter di mobile | L | Ighfir |
+| 1.12 ✅ | Backend: tambah filter `in_stock` ke `Product::scopeFilter` + hitungan stok per filter — filter `in_stock` + facet count | S | Andy |
+| 1.13 ✅ | Size chart: simpan per jenis (hoodie, pants, tee, ring, necklace) lalu tampilkan lewat modal di Detail — `size_charts` + endpoint `/api/size-charts/{slug}` + modal | M | Andy / Niko |
+| 1.11 ✅ | Halaman Detail (`/product/:slug`): thumbnail galeri, Details, ukuran + *Size Chart*, qty, **Add To Cart** / **Buy It Now**, deskripsi, *You May Also Like* (4 produk). Ada 3 varian layout: apparel, pants, accessories — galeri, swatch warna, ukuran per warna, stok, qty, Size Chart modal, related. Tombol Add to Cart/Buy Now baru memvalidasi ukuran (aksi sebenarnya di Fase 2) | L | Niko |
 
-## Fase 2 — Akun pembeli, keranjang, wishlist (Modul 1 + F-04/F-15)
+## Fase 2 — Akun pembeli, keranjang, wishlist (Modul 1 + F-04/F-15) ✅ SELESAI
 
-| ID | Tugas | Ukuran | PIC |
-|---|---|:-:|---|
-| 2.1 | `POST /api/register` (role `pembeli`, auto-login → token) + throttle | S | Liel |
-| 2.2 | UI Sign In / Sign Up versi C.Dreams (ganti template); redirect: admin → `/admin`, pembeli → `/` | M | Niko |
-| 2.3 | `AuthContext` global (user, token, role) menggantikan pembacaan `localStorage` tersebar | M | Ighfir |
-| 2.4 | API Cart: `GET /cart`, `POST /cart/items`, `PATCH /cart/items/{uuid}` (qty, selected), `DELETE`; validasi stok via `ProductVariant::hasStock()` | M | Andy |
-| 2.5 | `CartContext` + halaman Cart: tabel item, qty, hapus, *Delete All*, *Move to My Likes*, total, *You May Also Like*, badge counter | L | Ighfir |
-| 2.6 | API Wishlist (disebut **My Likes** di desain): toggle ikon hati di `ProductCard`, daftar, pindah dari/ke keranjang | M | Andy / Niko |
-| 2.7 | API & halaman Account: Change Name, Change Password | M | Liel / Niko |
-| 2.8 | API & halaman Change Addresses / Edit-add Addresses (butuh data wilayah, lihat 3.1) | M | Andy / Niko |
-
-## Fase 3 — Checkout & pesanan (F-05…F-09, F-12)
+> Selesai 8 Des 2026: register/login storefront, `AuthContext`, Cart, My Likes vs Wishlist (berbasis varian), Account (profil, password, alamat). 32 tes lulus. Checkout masih dinonaktifkan di Cart sampai Fase 3.
 
 | ID | Tugas | Ukuran | PIC |
 |---|---|:-:|---|
-| 3.1 | Data wilayah: pilih sumber (seed dari dataset wilayah Indonesia, atau cukup provinsi+kota+kecamatan untuk MVP); CRUD `District`/`Village` + endpoint publik berantai `provinces → cities → districts` | M | Andy |
-| 3.2 | `CheckoutService`: `preview()` (subtotal, ongkir dari `Setting`, voucher) dan `placeOrder()` dalam **satu transaksi DB**: kunci baris varian, `decrementStock`, snapshot ke `order_items`/alamat, buat `Payment`, log status awal | L | Liel |
-| 3.3 | "Buy It Now" (checkout satu produk tanpa cart) memakai service yang sama | S | Liel |
-| 3.4 | Pembayaran simulasi: `PaymentGateway` interface + `SimulatedVirtualAccountGateway` (buat nomor VA, endpoint "simulasikan bayar" untuk demo) | M | Liel |
-| 3.5 | Job/command terjadwal `orders:expire` (pesanan lewat `expires_at` → `expired`, stok & kuota voucher dikembalikan) + daftarkan di `routes/console.php` | M | Liel |
-| 3.6 | UI: tombol *Check Out* di Cart → halaman **Payment With A Virtual Account** (invoice, data pembeli, rincian, kode VA, nominal, batas waktu merah) → **Payment-Success / Failed**. Letak pilih alamat/voucher menunggu keputusan 0.10 | L | Ighfir |
-| 3.7 | Riwayat pesanan & **Track Orders** (status, timeline dari `OrderStatusLog`, resi); layar belum didesain | M | Niko |
+| 2.1 ✅ | `POST /api/register` (role `pembeli`, auto-login → token) + throttle | S | Liel |
+| 2.2 ✅ | UI Sign In / Sign Up versi C.Dreams (ganti template); redirect: admin → `/admin`, pembeli → `/` | M | Niko |
+| 2.3 ✅ | `AuthContext` global (user, token, role) menggantikan pembacaan `localStorage` tersebar | M | Ighfir |
+| 2.4 ✅ | API Cart: `GET /cart`, `POST /cart/items`, `PATCH /cart/items/{uuid}` (qty, selected), `DELETE`; validasi stok via `ProductVariant::hasStock()` | M | Andy |
+| 2.5 ✅ | `CartContext` + halaman Cart: tabel item, qty, hapus, *Delete All*, *Move to My Likes*, total, *You May Also Like*, badge counter | L | Ighfir |
+| 2.6 ✅ | API Wishlist (disebut **My Likes** di desain): toggle ikon hati di `ProductCard`, daftar, pindah dari/ke keranjang | M | Andy / Niko |
+| 2.7 ✅ | API & halaman Account: Change Name, Change Password | M | Liel / Niko |
+| 2.8 ✅ | API & halaman Change Addresses / Edit-add Addresses (butuh data wilayah, lihat 3.1) | M | Andy / Niko |
+
+## Fase 3 — Checkout & pesanan (F-05…F-09, F-12) ✅ SELESAI
+
+> Selesai 8 Des 2026. Catatan: 3.4 dibuat sederhana (simulasi VA langsung di `CheckoutService`, tanpa interface `PaymentGateway`; pisahkan bila nanti memakai gateway sungguhan). 3.1 memakai data wilayah contoh (3 provinsi); CRUD District/Village admin masuk Fase 4. 41 tes lulus.
+
+| ID | Tugas | Ukuran | PIC |
+|---|---|:-:|---|
+| 3.1 ✅ | Data wilayah: pilih sumber (seed dari dataset wilayah Indonesia, atau cukup provinsi+kota+kecamatan untuk MVP); CRUD `District`/`Village` + endpoint publik berantai `provinces → cities → districts` | M | Andy |
+| 3.2 ✅ | `CheckoutService`: `preview()` (subtotal, ongkir dari `Setting`, voucher) dan `placeOrder()` dalam **satu transaksi DB**: kunci baris varian, `decrementStock`, snapshot ke `order_items`/alamat, buat `Payment`, log status awal | L | Liel |
+| 3.3 ✅ | "Buy It Now" (checkout satu produk tanpa cart) memakai service yang sama | S | Liel |
+| 3.4 ✅ | Pembayaran simulasi: `PaymentGateway` interface + `SimulatedVirtualAccountGateway` (buat nomor VA, endpoint "simulasikan bayar" untuk demo) | M | Liel |
+| 3.5 ✅ | Job/command terjadwal `orders:expire` (pesanan lewat `expires_at` → `expired`, stok & kuota voucher dikembalikan) + daftarkan di `routes/console.php` | M | Liel |
+| 3.6 ✅ | UI: tombol *Check Out* di Cart → halaman **Payment With A Virtual Account** (invoice, data pembeli, rincian, kode VA, nominal, batas waktu merah) → **Payment-Success / Failed**. Letak pilih alamat/voucher menunggu keputusan 0.10 | L | Ighfir |
+| 3.7 ✅ | Riwayat pesanan & **Track Orders** (status, timeline dari `OrderStatusLog`, resi); layar belum didesain | M | Niko |
 
 ## Fase 4 — Admin (Modul 5 + F-13/F-14/F-20)
 

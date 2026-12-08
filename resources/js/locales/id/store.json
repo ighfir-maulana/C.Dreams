@@ -44,7 +44,11 @@
     "priceMax50": "≤ 50.000",
     "price50150": "50.000 - 150.000",
     "price150350": "150.000 - 350.000",
-    "price350": "350.000 +"
+    "price350": "350.000 +",
+    "sortNewest": "Terbaru",
+    "sortPriceAsc": "Harga: rendah ke tinggi",
+    "sortPriceDesc": "Harga: tinggi ke rendah",
+    "sortName": "Nama A–Z"
   },
   "product": {
     "details": "Detail",
@@ -58,7 +62,9 @@
     "mayAlsoLike": "Mungkin Anda Suka",
     "soldOut": "Stok habis",
     "like": "Suka",
-    "saveForLater": "Simpan ke Wishlist"
+    "saveForLater": "Simpan ke Wishlist",
+    "addedToCart": "Ditambahkan ke keranjang.",
+    "savedToWishlist": "Disimpan ke wishlist."
   },
   "cart": {
     "title": "Keranjang Anda",
@@ -75,7 +81,9 @@
     "moveToWishlist": "Pindah ke Wishlist",
     "empty": "Keranjang Anda kosong.",
     "voucher": "Kode voucher",
-    "apply": "Pakai"
+    "apply": "Pakai",
+    "delete": "Hapus",
+    "atCheckout": "Dihitung saat checkout"
   },
   "payment": {
     "title": "Pembayaran dengan Virtual Account",
@@ -89,7 +97,13 @@
     "billAmount": "Jumlah Tagihan",
     "limit": "Batas Pembayaran",
     "success": "Pembayaran Berhasil",
-    "failed": "Pembayaran Gagal"
+    "failed": "Pembayaran Gagal",
+    "failedText": "Pesanan ini tidak dibayar.",
+    "successText": "Terima kasih! Pembayaran Anda sudah kami terima dan pesanan akan diproses.",
+    "demoTitle": "Pembayaran demo",
+    "demoText": "Belum ada payment gateway sungguhan. Pakai tombol ini untuk mensimulasikan transfer bank.",
+    "simulatePaid": "Simulasi berhasil bayar",
+    "simulateFailed": "Simulasi gagal bayar"
   },
   "auth": {
     "existingMember": "Sudah Jadi Member",
@@ -100,6 +114,104 @@
     "password": "Kata Sandi",
     "passwordConfirm": "Konfirmasi Kata Sandi",
     "noAccount": "Belum punya akun?",
-    "registerNow": "Daftar Sekarang"
+    "registerNow": "Daftar Sekarang",
+    "name": "Nama",
+    "haveAccount": "Sudah punya akun?",
+    "genericError": "Terjadi kesalahan, silakan coba lagi."
+  },
+  "common": {
+    "comingSoon": "Segera hadir",
+    "comingSoonText": "Halaman ini sedang dibuat.",
+    "loadError": "Gagal memuat data.",
+    "backToShop": "Kembali ke Shop",
+    "soldOutLong": "Stok habis",
+    "pickSize": "Pilih ukuran",
+    "cartSoon": "Keranjang akan hadir di fase berikutnya."
+  },
+  "account": {
+    "profile": "Profil",
+    "password": "Kata Sandi",
+    "addresses": "Alamat",
+    "logout": "Keluar",
+    "phone": "Telepon",
+    "language": "Bahasa",
+    "save": "Simpan",
+    "saved": "Perubahan disimpan.",
+    "currentPassword": "Kata sandi saat ini",
+    "newPassword": "Kata sandi baru",
+    "passwordChanged": "Kata sandi diubah.",
+    "orders": "Pesanan"
+  },
+  "address": {
+    "add": "Tambah alamat",
+    "edit": "Ubah",
+    "label": "Label",
+    "recipient": "Penerima",
+    "postalCode": "Kode pos",
+    "province": "Provinsi",
+    "city": "Kota/Kabupaten",
+    "district": "Kecamatan",
+    "street": "Alamat lengkap",
+    "makeDefault": "Jadikan utama",
+    "default": "Utama",
+    "cancel": "Batal",
+    "empty": "Belum ada alamat tersimpan.",
+    "confirmDelete": "Hapus alamat ini?"
+  },
+  "likes": {
+    "empty": "Belum ada produk yang Anda sukai."
+  },
+  "wishlist": {
+    "empty": "Wishlist kosong. Gunakan \"Simpan ke Wishlist\" di halaman produk.",
+    "addToCart": "Masukkan keranjang",
+    "movedToCart": "Dipindah ke keranjang."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "address": "Alamat pengiriman",
+    "noAddress": "Anda belum punya alamat tersimpan.",
+    "addAddress": "Tambah alamat",
+    "manageAddresses": "Kelola alamat",
+    "items": "Item pesanan",
+    "backToCart": "Kembali ke keranjang",
+    "voucherApplied": "Voucher {code} dipakai.",
+    "pay": "Bayar sekarang"
+  },
+  "order": {
+    "status": {
+      "pending_payment": "Menunggu pembayaran",
+      "paid": "Dibayar",
+      "processing": "Diproses",
+      "shipped": "Dikirim",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan",
+      "expired": "Kedaluwarsa"
+    },
+    "free": "Gratis",
+    "myOrders": "Pesanan Saya",
+    "empty": "Anda belum punya pesanan.",
+    "itemsCount": "item",
+    "tracking": "Nomor resi",
+    "timeline": "Riwayat pesanan",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "cancel": "Batalkan pesanan",
+    "confirmCancel": "Batalkan pesanan ini?"
+  },
+  "track": {
+    "title": "Lacak Pesanan",
+    "text": "Masukkan nomor invoice untuk melihat status pesanan.",
+    "search": "Lacak"
+  },
+  "voucher": {
+    "title": "Voucher",
+    "empty": "Belum ada voucher aktif.",
+    "min": "Min. belanja {amount}",
+    "max": "Maks. diskon {amount}",
+    "until": "Berlaku hingga {date}",
+    "copy": "Salin kode"
+  },
+  "faq": {
+    "more": "Masih ada pertanyaan? Hubungi kami lewat footer."
   }
 }

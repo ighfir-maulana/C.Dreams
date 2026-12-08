@@ -3,32 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Voucher;
-use Illuminate\Http\Request;
 
 class VoucherController extends Controller
 {
-    public function index(Request $request)
+    /** Daftar voucher aktif untuk halaman Voucher di footer. */
+    public function publicIndex()
     {
-        //
-    }
+        $now = now();
+        $rows = Voucher::where('is_active', true)
+            ->where(fn ($q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', $now))
+            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>=', $now))
+            ->get()->filter(fn ($v) => $v->remainingQuota() > 0)->values();
 
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show(Voucher $voucher)
-    {
-        //
-    }
-
-    public function update(Request $request, Voucher $voucher)
-    {
-        //
-    }
-
-    public function destroy(Voucher $voucher)
-    {
-        //
+        return response()->json(['data' => $rows->map(fn ($v) => [
+            'code' => $v->code,
+            'description' => $v->description,
+            'type' => $v->type->value,
+            'value' => $v->value,
+            'min_subtotal' => $v->min_subtotal,
+            'max_discount' => $v->max_discount,
+            'ends_at' => $v->ends_at?->toIso8601String(),
+        ])]);
     }
 }

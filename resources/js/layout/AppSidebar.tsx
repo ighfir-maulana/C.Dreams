@@ -34,13 +34,13 @@ const navItems: NavItem[] = [
     icon: <GridIcon fontSize={24} />,
     name: "Dashboard",
     key: "dashboard",
-    subItems: [{ name: "Ecommerce", key: "ecommerceHome", path: "/" }],
+    subItems: [{ name: "Ecommerce", key: "ecommerceHome", path: "/admin" }],
   },
     {
     icon: <UserCircleIcon fontSize={24} />,
     name: "Users",
     // key: "users",
-    path: "/users",
+    path: "/admin/users",
   },
   {
     name: "Locations",
@@ -49,20 +49,20 @@ const navItems: NavItem[] = [
     subItems: [
       { name: "Province", 
         // key: "province",
-        path: "/location/province", pro: false },
+        path: "/admin/location/province", pro: false },
       { name: "City",
         // key: "regency", 
-        path: "/location/city", pro: false },
+        path: "/admin/location/city", pro: false },
       { name: "District", 
         // key: "district", 
-        path: "/location/district", pro: false },
+        path: "/admin/location/district", pro: false },
     ],
   },
   {
     icon: <UserCircleIcon fontSize={24} />,
     name: "User Profile",
     key: "userProfile",
-    path: "/profile",
+    path: "/admin/profile",
   },
 ];
 
@@ -309,7 +309,7 @@ const AppSidebar: React.FC = () => {
           !isExpanded && !isHovered ? "xl:justify-center" : "justify-start",
         )}
       >
-        <Link to="/">
+        <Link to="/admin">
           {isExpanded || isHovered || isMobileOpen ? (
             <>
               <img

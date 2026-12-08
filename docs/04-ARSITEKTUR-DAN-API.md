@@ -49,6 +49,42 @@ Status pesanan (`OrderStatus`): `pending_payment → paid → processing → shi
 | apiResource | `/api/cities` | JWT + role admin | |
 | ~~GET~~ | ~~`/api/user`~~ | – | sisa template Sanctum, **sudah dihapus** |
 
+### Katalog publik (sudah ada, Fase 1)
+
+| Method | Path | Catatan |
+|---|---|---|
+| GET | `/api/products` | `q`, `category`, `min_price`, `max_price` (harga efektif = diskon bila ada), `in_stock` (0/1), `size`, `color`, `on_sale`, `is_new`, `is_featured`, `sort` (`newest`\|`price_asc`\|`price_desc`\|`name`), `page`, `per_page` (maks 48). Respons: `data[]`, `meta`, `links`, `facets{in_stock,out_of_stock}` |
+| GET | `/api/products/{slug}` | `data` + `variants[]`, `images[]`, `size_chart`, `related[]` (hanya produk aktif, selain itu 404) |
+| GET | `/api/categories` | pohon + `products_count` |
+| GET | `/api/size-charts/{slug}` | tabel ukuran |
+
+
+### Akun pembeli (sudah ada, Fase 2)
+
+| Method | Path | Catatan |
+|---|---|---|
+| POST | `/api/register` | role `pembeli`, mengembalikan token + user (throttle) |
+| GET | `/api/regions/provinces` · `/cities?province=` · `/districts?city=` | publik, uuid |
+| GET/PATCH | `/api/account` · POST `/api/account/password` | nama, telepon, locale; ganti password cek `current_password` |
+| apiResource | `/api/addresses` · POST `/api/addresses/{uuid}/default` | alamat pertama otomatis default; wilayah divalidasi konsisten |
+| GET/POST/PATCH/DELETE | `/api/cart` · `/api/cart/items[/{uuid}]` · POST `/api/cart/items/{uuid}/move-to-wishlist` | respons `{data, summary{count,selected_count,subtotal}}`, validasi stok |
+| GET/POST/DELETE | `/api/likes` (toggle per slug) · `/api/wishlist` (per varian uuid) | My Likes vs Wishlist |
+
+### Checkout & pesanan (sudah ada, Fase 3)
+
+| Method | Path | Catatan |
+|---|---|---|
+| POST | `/api/checkout/preview` | `{voucher_code?, buy_now?{variant_uuid,quantity}}` → item, subtotal, diskon, ongkir, total. Voucher salah → 422 `voucher_code` |
+| POST | `/api/checkout` | + `address_uuid`. Membuat Order+Payment dalam satu transaksi, mengurangi stok, memakai voucher, mengosongkan item cart terpilih. Invoice `INV-YYMMDD-NNNNN`, VA 13 digit |
+| GET | `/api/orders` · `/api/orders/{uuid}` · `/api/payments/{invoice}` | milik sendiri; pesanan lewat batas bayar otomatis `expired` saat dibuka |
+| POST | `/api/orders/{uuid}/pay-simulate` `{outcome: paid\|failed}` · `/cancel` | simulasi demo; gagal/batal mengembalikan stok & kuota voucher |
+| GET | `/api/track-order?invoice=` | publik, tanpa alamat/telepon/VA |
+| GET | `/api/faqs` · `/api/vouchers/public` | halaman footer |
+
+Perintah terjadwal: `php artisan orders:expire` (tiap 5 menit via scheduler; di lokal jalankan `php artisan schedule:work`).
+
+Rute frontend: storefront `/`, `/shop`, `/product/:slug`, `/cart`, …; admin `/admin/*` (Dashboard, users, location, profile).
+
 ## 4. Endpoint yang perlu dibuat (usulan kontrak)
 
 Respons list memakai format paginasi Laravel (`data`, `current_page`, `last_page`, `total`), konsisten dengan yang sudah dipakai. Semua ID di URL = `uuid`, kecuali produk (`slug`). Jumlah uang = integer rupiah.

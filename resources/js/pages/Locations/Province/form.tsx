@@ -45,7 +45,7 @@ export default function ProvinceForm() {
       })
       .catch((err: any) => {
         alert(err.response?.data?.message ?? "Gagal memuat data provinsi");
-        navigate("/location/province");
+        navigate("/admin/location/province");
       })
       .finally(() => setLoading(false));
   }, [uuid, navigate]);
@@ -64,7 +64,7 @@ export default function ProvinceForm() {
       } else {
         await api.post("/provinces", form);
       }
-      navigate("/location/province");
+      navigate("/admin/location/province");
     } catch (err: any) {
       if (err.response?.status === 422) {
         setErrors(err.response.data.errors);
@@ -128,7 +128,7 @@ export default function ProvinceForm() {
 
             <div className="flex justify-end gap-3 pt-2">
               <Link
-                to="/Location/Province"
+                to="/admin/location/province"
                 className="inline-flex h-11 items-center rounded-lg border border-gray-300 px-5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/[0.05]"
               >
                 Batal

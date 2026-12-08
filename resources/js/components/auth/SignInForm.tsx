@@ -27,7 +27,7 @@ export default function SignInForm() {
       const { data } = await api.post("/login", { email, password });
       localStorage.setItem("token", data.access_token);
       setToken(data.access_token);
-      navigate("/");
+      navigate("/admin");
     } catch (err: any) {
       setError(err.response?.data?.message ?? "Terjadi kesalahan, coba lagi");
     } finally {

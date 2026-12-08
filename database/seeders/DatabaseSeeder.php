@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             SettingSeeder::class,
+            RegionSeeder::class,
             SizeChartSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,

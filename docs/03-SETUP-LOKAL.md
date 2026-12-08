@@ -55,6 +55,8 @@ php artisan migrate --seed
 
 Seeder juga mengisi **data contoh dari Figma**: 2 kategori, 10 produk beserta varian, 5 size chart, pengaturan toko, 2 voucher, dan 3 FAQ (detail di [06-KEPUTUSAN-DESAIN.md §9](06-KEPUTUSAN-DESAIN.md)). Gambar produk belum ada.
 
+Seeder juga mengisi data wilayah contoh (`RegionSeeder`: Jawa Timur, DKI Jakarta, Jawa Barat) untuk form alamat. Pembeli baru didaftarkan lewat `/register`.
+
 Seeder membuat 3 role (`superadmin`, `admin`, `pembeli`), menu awal, akun **superadmin@example.com** (password ada di `database/seeders/UserSeeder.php`, hanya untuk pengembangan — **ganti sebelum deploy**), dan 40 user dummy bila `APP_ENV=local`.
 
 ### Menjalankan

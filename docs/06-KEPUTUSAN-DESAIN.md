@@ -4,12 +4,12 @@ Jawaban pemilik proyek atas 10 selisih di [05-DESAIN-FIGMA.md §6](05-DESAIN-FIG
 
 | # | Topik | Keputusan | Status |
 |---|---|---|---|
-| 1 | Ongkir & voucher di Cart/Payment | Ditambahkan di UI sesuai desain sistem (lihat §1) | Putus · Skema siap · UI backlog |
-| 2 | Checkout | Layar checkout dibuat sendiri antara Cart dan Payment (§2) | Putus · Backlog |
+| 1 | Ongkir & voucher di Cart/Payment | Ditambahkan di UI sesuai desain sistem (lihat §1) | Putus · Selesai (Fase 3) |
+| 2 | Checkout | Layar checkout dibuat sendiri antara Cart dan Payment (§2) | Putus · Selesai (Fase 3) |
 | 3 | Wishlist vs My Likes | Dibedakan jadi dua fitur (§3) | Putus · Skema siap |
 | 4 | Size chart | Tabel `size_charts` bersama, ditautkan ke produk (§4) | Putus · Skema siap · seed siap |
 | 5 | Warna produk | Pemilih warna berbasis varian + kode warna (§5) | Putus · Skema siap |
-| 6 | Track Orders & Voucher | Halaman baru sesuai gaya sistem (§6) | Putus · Backlog |
+| 6 | Track Orders & Voucher | Halaman baru sesuai gaya sistem (§6) | Putus · Selesai (Fase 3) |
 | 7 | Bahasa | EN + ID, default ID (§7) | Dasar siap |
 | 8 | Mobile | Storefront responsif mobile-first (§8) | Putus · Aturan siap |
 | 9 | Data contoh | Seeder dari data Figma (§9) | Siap |
