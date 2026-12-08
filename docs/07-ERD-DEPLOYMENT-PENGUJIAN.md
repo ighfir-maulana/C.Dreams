@@ -116,6 +116,6 @@ Enum case tidak cocok dengan model; Sanctum sisa template; SKU seeder bentrok; U
 ### Keterbatasan yang diketahui
 - Foto produk masih placeholder SVG; angka size chart selain hoodie masih sementara.
 - Admin sudah punya CRUD Voucher, Size Chart, FAQ, District/Village, Collections, Style Hits, dan Settings (56 tes hijau).
-- Teks admin kini memakai namespace i18n `admin` (EN/ID). Yang belum diterjemahkan: form produk (`Catalog/Products/form.tsx`, `index.tsx`), detail pesanan, `UserProfiles`, dan `UserDropdown`.
+- Teks admin kini memakai namespace i18n `admin` (EN/ID). Semua halaman admin sudah diterjemahkan, kecuali kartu bawaan template di `components/UserProfile/*` (Meta/Address, masih placeholder TailAdmin berbahasa Inggris).
 - Belum ada reset password, email notifikasi, dan payment gateway sungguhan.
 - Respons API belum dites untuk beban banyak pengguna; dashboard menghitung di memori (cukup untuk skala tugas).

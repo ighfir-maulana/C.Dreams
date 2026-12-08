@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
@@ -22,6 +23,7 @@ interface ProductRow {
 }
 
 export default function Products() {
+  const { t } = useTranslation("admin");
   const navigate = useNavigate();
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
@@ -33,19 +35,19 @@ export default function Products() {
   }, []);
 
   const remove = async (p: ProductRow) => {
-    if (!confirm(`Delete product "${p.name}"? Order history is kept.`)) return;
+    if (!confirm(t("products.confirmDelete", { name: p.name }))) return;
     try {
       await api.delete(`/admin/products/${p.uuid}`);
       table.refresh();
     } catch (err) {
-      alert(apiError(err));
+      alert(apiError(err, t("common.error")));
     }
   };
 
   const columns: Column<ProductRow>[] = [
     {
       key: "name",
-      header: "Product",
+      header: t("products.product"),
       sortable: true,
       render: (p) => (
         <div className="flex items-center gap-3">
@@ -61,7 +63,7 @@ export default function Products() {
     },
     {
       key: "price",
-      header: "Price",
+      header: t("products.price"),
       sortable: true,
       render: (p) => (
         <div>
@@ -70,31 +72,31 @@ export default function Products() {
         </div>
       ),
     },
-    { key: "cost", header: "Cost", render: (p) => rupiah(p.cost_price) },
+    { key: "cost", header: t("products.cost"), render: (p) => rupiah(p.cost_price) },
     {
       key: "stock",
-      header: "Stock",
+      header: t("products.stock"),
       render: (p) => <span className={p.total_stock === 0 ? "font-semibold text-error-500" : ""}>{p.total_stock}</span>,
     },
     {
       key: "status",
-      header: "Status",
+      header: t("common.status"),
       render: (p) => (
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${p.is_active ? "bg-success-50 text-success-600" : "bg-gray-100 text-gray-600"}`}>
-          {p.is_active ? "Active" : "Hidden"}
+          {p.is_active ? t("common.active") : t("products.hidden")}
         </span>
       ),
     },
     {
       key: "actions",
-      header: "Actions",
+      header: t("common.actions"),
       className: "w-28 text-right",
       render: (p) => (
         <div className="flex justify-end gap-2">
-          <button type="button" aria-label={`Edit ${p.name}`} onClick={() => navigate(`/admin/products/${p.uuid}/edit`)} className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 hover:bg-brand-50 dark:hover:bg-brand-500/15">
+          <button type="button" aria-label={`${t("common.edit")} ${p.name}`} onClick={() => navigate(`/admin/products/${p.uuid}/edit`)} className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 hover:bg-brand-50 dark:hover:bg-brand-500/15">
             <PencilIcon className="size-4" />
           </button>
-          <button type="button" aria-label={`Delete ${p.name}`} onClick={() => remove(p)} className="inline-flex size-8 items-center justify-center rounded-lg text-error-500 hover:bg-error-50 dark:hover:bg-error-500/15">
+          <button type="button" aria-label={`${t("common.delete")} ${p.name}`} onClick={() => remove(p)} className="inline-flex size-8 items-center justify-center rounded-lg text-error-500 hover:bg-error-50 dark:hover:bg-error-500/15">
             <TrashBinIcon className="size-4" />
           </button>
         </div>
@@ -104,8 +106,8 @@ export default function Products() {
 
   return (
     <>
-      <PageMeta title="Products | Dashboard" description="Manage products" />
-      <PageBreadCrumb pageTitle="Products" />
+      <PageMeta title={`${t("products.title")} | Dashboard`} description={t("products.title")} />
+      <PageBreadCrumb pageTitle={t("products.title")} />
       <DataTable<ProductRow>
         columns={columns}
         rows={table.rows}
@@ -114,7 +116,7 @@ export default function Products() {
         meta={table.meta}
         searchValue={table.searchInput}
         onSearchChange={table.setSearchInput}
-        searchPlaceholder="Search product..."
+        searchPlaceholder={t("products.search")}
         sortBy={table.sortBy}
         sortDir={table.sortDir}
         onSort={table.toggleSort}
@@ -122,21 +124,21 @@ export default function Products() {
         onPerPageChange={table.setPerPage}
         toolbar={
           <div className="flex flex-wrap gap-2">
-            <select aria-label="Category" className={`${inputClass} !h-10 w-40`} value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="">All categories</option>
+            <select aria-label={t("products.category")} className={`${inputClass} !h-10 w-40`} value={category} onChange={(e) => setCategory(e.target.value)}>
+              <option value="">{t("products.allCategories")}</option>
               {categories.map((c) => (
                 <option key={c.uuid} value={c.uuid}>
                   {c.name}
                 </option>
               ))}
             </select>
-            <select aria-label="Status" className={`${inputClass} !h-10 w-32`} value={status} onChange={(e) => setStatus(e.target.value)}>
-              <option value="">All status</option>
-              <option value="active">Active</option>
-              <option value="inactive">Hidden</option>
+            <select aria-label={t("common.status")} className={`${inputClass} !h-10 w-32`} value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="">{t("orders.allStatus")}</option>
+              <option value="active">{t("common.active")}</option>
+              <option value="inactive">{t("products.hidden")}</option>
             </select>
             <Link to="/admin/products/create" className={primaryBtn}>
-              <PlusIcon className="size-4" /> Add Product
+              <PlusIcon className="size-4" /> {t("products.add")}
             </Link>
           </div>
         }
