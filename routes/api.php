@@ -37,6 +37,8 @@ Route::get('/regions/districts', [RegionController::class, 'districts']);
 
 // Halaman footer publik
 Route::get('/faqs', [FaqController::class, 'index']);
+Route::get('/collections', [\App\Http\Controllers\CollectionController::class, 'index']);
+Route::get('/collections/{slug}', [\App\Http\Controllers\CollectionController::class, 'show']);
 Route::get('/vouchers/public', [VoucherController::class, 'publicIndex']);
 Route::get('/track-order', [TrackOrderController::class, 'show'])->middleware('throttle:30,1');
 
@@ -94,6 +96,45 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/products/{product}/images', [\App\Http\Controllers\Admin\ProductController::class, 'uploadImages']);
             Route::post('/products/{product}/images/{image}/primary', [\App\Http\Controllers\Admin\ProductController::class, 'setPrimaryImage']);
             Route::delete('/products/{product}/images/{image}', [\App\Http\Controllers\Admin\ProductController::class, 'deleteImage']);
+
+            $c = \App\Http\Controllers\Admin\ContentController::class;
+            Route::get('/vouchers', [$c, 'vouchers']);
+            Route::post('/vouchers', [$c, 'storeVoucher']);
+            Route::put('/vouchers/{voucher}', [$c, 'updateVoucher']);
+            Route::delete('/vouchers/{voucher}', [$c, 'destroyVoucher']);
+            Route::get('/size-charts', [$c, 'sizeCharts']);
+            Route::post('/size-charts', [$c, 'storeSizeChart']);
+            Route::put('/size-charts/{sizeChart}', [$c, 'updateSizeChart']);
+            Route::delete('/size-charts/{sizeChart}', [$c, 'destroySizeChart']);
+            Route::get('/faqs', [$c, 'faqs']);
+            Route::post('/faqs', [$c, 'storeFaq']);
+            Route::put('/faqs/{faq}', [$c, 'updateFaq']);
+            Route::delete('/faqs/{faq}', [$c, 'destroyFaq']);
+            Route::get('/settings', [$c, 'settings']);
+            Route::put('/settings', [$c, 'updateSettings']);
+
+            $r = \App\Http\Controllers\Admin\RegionController::class;
+            Route::get('/districts', [$r, 'districts']);
+            Route::post('/districts', [$r, 'storeDistrict']);
+            Route::put('/districts/{district}', [$r, 'updateDistrict']);
+            Route::delete('/districts/{district}', [$r, 'destroyDistrict']);
+            Route::get('/villages', [$r, 'villages']);
+            Route::post('/villages', [$r, 'storeVillage']);
+            Route::put('/villages/{village}', [$r, 'updateVillage']);
+            Route::delete('/villages/{village}', [$r, 'destroyVillage']);
+
+            $k = \App\Http\Controllers\Admin\CollectionAdminController::class;
+            Route::get('/collections/options', [$k, 'options']);
+            Route::get('/collections', [$k, 'index']);
+            Route::post('/collections', [$k, 'store']);
+            Route::put('/collections/{collection}', [$k, 'update']);
+            Route::delete('/collections/{collection}', [$k, 'destroy']);
+            Route::post('/collections/{collection}/cover', [$k, 'cover']);
+            Route::get('/style-hints', [$k, 'hints']);
+            Route::post('/style-hints', [$k, 'storeHint']);
+            Route::put('/style-hints/{styleHint}', [$k, 'updateHint']);
+            Route::delete('/style-hints/{styleHint}', [$k, 'destroyHint']);
+            Route::post('/style-hints/{styleHint}/cover', [$k, 'hintCover']);
 
             Route::get('/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index']);
             Route::get('/orders/{uuid}', [\App\Http\Controllers\Admin\OrderController::class, 'show']);

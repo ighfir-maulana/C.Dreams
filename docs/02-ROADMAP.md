@@ -135,6 +135,8 @@ Bisa dikerjakan paralel sejak Fase 0 selesai; pola halaman sudah ada (lihat CRUD
 
 ## Fase 6 — Setelah MVP
 
+> Update: admin Voucher/Size Chart/FAQ/District/Village/Collections/Style Hits/Settings, halaman storefront Collections + Style Hits, dan i18n admin (sebagian) sudah selesai.
+
 Voucher (admin + pakai di checkout; halaman *Voucher* di footer), Collections & *Styles Hits* (outfit items), About, Privacy Policy, FAQ, tampilan **mobile/responsif** (belum didesain), i18n EN/ID penuh (toggle EN sudah di navbar), reset password & email notifikasi, size chart, ekspor CSV, grafik analitik tambahan.
 
 ## Definition of Done (usulan)

@@ -277,5 +277,18 @@
         }
       ]
     }
+  },
+  "collections": {
+    "title": "Collections",
+    "intro": "Curated edits and outfit ideas from C.Dreams.",
+    "empty": "No collections yet.",
+    "view": "{count} style hits →",
+    "styleHits": "Style Hits",
+    "styleHitsText": "Outfit ideas you can shop in one go.",
+    "outfit": "{count} pieces in this look",
+    "noItems": "No items yet.",
+    "notFound": "Collection not found.",
+    "featured": "Featured piece",
+    "noHits": "No style hits in this collection yet."
   }
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import type { PaginationMeta } from "@/hooks/useDataTable";
 
@@ -70,8 +71,9 @@ export default function DataTable<T>({
   searchValue, onSearchChange, searchPlaceholder = "Cari...",
   sortBy, sortDir, onSort,
   onPageChange, onPerPageChange, perPageOptions = [10, 25, 50, 100],
-  toolbar, emptyText = "Tidak ada data",
+  toolbar, emptyText,
 }: DataTableProps<T>) {
+  const { t } = useTranslation("admin");
   const pages = getPages(meta.page, meta.lastPage);
   const firstLoad = loading && rows.length === 0;
 
@@ -80,7 +82,7 @@ export default function DataTable<T>({
       {/* Bar atas: jumlah per halaman, pencarian, aksi */}
       <div className="flex flex-col gap-3 border-b border-gray-200 px-5 py-4 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-          <span>Tampilkan</span>
+          <span>{t("table.show")}</span>
           <select
             className={selectClass}
             value={meta.perPage}
@@ -90,7 +92,7 @@ export default function DataTable<T>({
               <option key={n} value={n}>{n}</option>
             ))}
           </select>
-          <span>data</span>
+          <span>{t("table.entries")}</span>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -156,7 +158,7 @@ export default function DataTable<T>({
             {!firstLoad && rows.length === 0 && (
               <tr>
                 <td colSpan={columns.length} className="px-5 py-12 text-center text-gray-500 dark:text-gray-400">
-                  {emptyText}
+                  {emptyText ?? t("table.empty")}
                 </td>
               </tr>
             )}
@@ -177,7 +179,7 @@ export default function DataTable<T>({
       {/* Bar bawah: info + pagination */}
       <div className="flex flex-col gap-3 border-t border-gray-200 px-5 py-4 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-gray-500 dark:text-gray-400">
-          Menampilkan {meta.from} sampai {meta.to} dari {meta.total} data
+          {t("table.showing", { from: meta.from, to: meta.to, total: meta.total })}
         </p>
 
         <nav className="flex items-center gap-1" aria-label="Pagination">
@@ -187,7 +189,7 @@ export default function DataTable<T>({
             onClick={() => onPageChange(meta.page - 1)}
             className="h-9 rounded-lg border border-gray-300 px-3 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/[0.05]"
           >
-            Sebelumnya
+            {t("table.prev")}
           </button>
 
           {pages.map((p, i) =>
@@ -216,7 +218,7 @@ export default function DataTable<T>({
             onClick={() => onPageChange(meta.page + 1)}
             className="h-9 rounded-lg border border-gray-300 px-3 text-sm text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/[0.05]"
           >
-            Berikutnya
+            {t("table.next")}
           </button>
         </nav>
       </div>

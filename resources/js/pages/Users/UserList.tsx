@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import PageMeta from "@/components/common/PageMeta";
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
@@ -14,6 +15,7 @@ const roleBadge: Record<string, string> = {
 };
 
 export default function UserList() {
+  const { t } = useTranslation("admin");
   const [roles, setRoles] = useState<Role[]>([]);
   const [roleFilter, setRoleFilter] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
@@ -31,12 +33,12 @@ export default function UserList() {
   const openEdit = (u: User) => { setEditing(u); setModalOpen(true); };
 
   const handleDelete = async (u: User) => {
-    if (!confirm(`Hapus user "${u.name}"?`)) return;
+    if (!confirm(t("common.confirmDelete", { name: u.name }))) return;
     try {
       await api.delete(`/users/${u.uuid}`);
       table.refresh();
     } catch (err: any) {
-      alert(err.response?.data?.message ?? "Gagal menghapus user");
+      alert(err.response?.data?.message ?? t("common.error"));
     }
   };
 
@@ -49,7 +51,7 @@ export default function UserList() {
     },
     {
       key: "name",
-      header: "Nama",
+      header: t("common.name"),
       sortable: true,
       render: (u) => (
         <div className="flex items-center gap-3">
@@ -63,7 +65,7 @@ export default function UserList() {
     { key: "email", header: "Email", sortable: true },
     {
       key: "role",
-      header: "Role",
+      header: t("users.role"),
       render: (u) =>
         u.role ? (
           <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${roleBadge[u.role.slug] ?? "bg-gray-100 text-gray-700 dark:bg-white/5 dark:text-gray-400"}`}>
@@ -73,13 +75,13 @@ export default function UserList() {
     },
     {
       key: "created_at",
-      header: "Dibuat",
+      header: t("common.created"),
       sortable: true,
       render: (u) => new Date(u.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
     },
     {
       key: "actions",
-      header: "Aksi",
+      header: t("common.actions"),
       className: "text-right",
       render: (u) => (
         <div className="flex justify-end gap-3">
@@ -92,8 +94,8 @@ export default function UserList() {
 
   return (
     <>
-      <PageMeta title="Users | Dashboard" description="Manajemen user" />
-      <PageBreadCrumb pageTitle="Users" />
+      <PageMeta title={`${t("users.title")} | Dashboard`} description={t("users.title")} />
+      <PageBreadCrumb pageTitle={t("users.title")} />
 
       <DataTable<User>
         columns={columns}
@@ -103,7 +105,7 @@ export default function UserList() {
         meta={table.meta}
         searchValue={table.searchInput}
         onSearchChange={table.setSearchInput}
-        searchPlaceholder="Cari nama atau email..."
+        searchPlaceholder={t("users.search")}
         sortBy={table.sortBy}
         sortDir={table.sortDir}
         onSort={table.toggleSort}
@@ -116,7 +118,7 @@ export default function UserList() {
               onChange={(e) => setRoleFilter(e.target.value)}
               className="h-10 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 focus:border-brand-300 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
             >
-              <option value="">Semua role</option>
+              <option value="">{t("users.allRoles")}</option>
               {roles.map((r) => (
                 <option key={r.id} value={r.slug}>{r.name}</option>
               ))}
@@ -125,7 +127,7 @@ export default function UserList() {
               onClick={openCreate}
               className="inline-flex h-10 items-center rounded-lg bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-600"
             >
-              Tambah user
+              {t("users.add")}
             </button>
           </div>
         }

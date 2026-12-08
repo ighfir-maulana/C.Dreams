@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
@@ -20,6 +21,7 @@ const inputClass =
 const labelClass = "mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400";
 
 export default function ProvinceForm() {
+  const { t } = useTranslation("admin");
   const { uuid } = useParams<{ uuid: string }>();
   const navigate = useNavigate();
   const isEdit = Boolean(uuid);
@@ -44,7 +46,7 @@ export default function ProvinceForm() {
         setForm({ code: data.code, name: data.name });
       })
       .catch((err: any) => {
-        alert(err.response?.data?.message ?? "Gagal memuat data provinsi");
+        alert(err.response?.data?.message ?? t("common.error"));
         navigate("/admin/location/province");
       })
       .finally(() => setLoading(false));
@@ -69,7 +71,7 @@ export default function ProvinceForm() {
       if (err.response?.status === 422) {
         setErrors(err.response.data.errors);
       } else {
-        alert(err.response?.data?.message ?? "Terjadi kesalahan, coba lagi");
+        alert(err.response?.data?.message ?? t("common.error"));
       }
     } finally {
       setSaving(false);
@@ -79,7 +81,7 @@ export default function ProvinceForm() {
   const err = (name: string) =>
     errors[name] && <p className="mt-1 text-xs text-error-500">{errors[name][0]}</p>;
 
-  const pageTitle = isEdit ? "Edit Provinsi" : "Tambah Provinsi";
+  const pageTitle = isEdit ? t("provinces.edit") : t("provinces.add");
 
   return (
     <>
@@ -93,12 +95,12 @@ export default function ProvinceForm() {
 
         {loading ? (
           <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400">
-            Memuat data...
+            {t("common.loading")}
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="max-w-lg space-y-4">
             <div>
-              <label className={labelClass}>Kode Provinsi</label>
+              <label className={labelClass}>{t("provinces.code")}</label>
               <input
                 type="text"
                 inputMode="numeric"
@@ -108,20 +110,20 @@ export default function ProvinceForm() {
                 onChange={(e) =>
                   setForm({ ...form, code: e.target.value.replace(/\D/g, "") })
                 }
-                placeholder="Contoh: 35"
+                placeholder={t("provinces.codeExample")}
                 maxLength={10}
               />
               {err("code")}
             </div>
 
             <div>
-              <label className={labelClass}>Nama Provinsi</label>
+              <label className={labelClass}>{t("provinces.name")}</label>
               <input
                 type="text"
                 className={inputClass}
                 value={form.name}
                 onChange={set("name")}
-                placeholder="Contoh: Jawa Timur"
+                placeholder={t("provinces.nameExample")}
               />
               {err("name")}
             </div>
@@ -131,14 +133,14 @@ export default function ProvinceForm() {
                 to="/admin/location/province"
                 className="inline-flex h-11 items-center rounded-lg border border-gray-300 px-5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/[0.05]"
               >
-                Batal
+                {t("common.cancel")}
               </Link>
               <button
                 type="submit"
                 disabled={saving}
                 className="h-11 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-60"
               >
-                {saving ? "Menyimpan..." : "Simpan"}
+                {saving ? t("common.saving") : t("common.save")}
               </button>
             </div>
           </form>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 export const inputClass =
   "h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 text-sm text-gray-800 " +
   "placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 " +
@@ -36,14 +37,15 @@ const STATUS_TONE: Record<string, string> = {
 };
 
 export function StatusPill({ status }: { status: string }) {
+  const { t } = useTranslation("admin");
   return (
     <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_TONE[status] ?? STATUS_TONE.expired}`}>
-      {status.replace("_", " ")}
+      {t(`status.${status}`, { defaultValue: status.replace("_", " ") })}
     </span>
   );
 }
 
-export function apiError(err: unknown, fallback = "Something went wrong"): string {
+export function apiError(err: unknown, fallback = "Error"): string {
   return (err as { response?: { data?: { message?: string } } })?.response?.data?.message ?? fallback;
 }
 

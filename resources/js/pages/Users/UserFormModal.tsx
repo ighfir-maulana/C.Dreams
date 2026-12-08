@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState, type FormEvent } from "react";
 import api from "@/lib/api";
 import type { Role, User } from "./types";
@@ -27,6 +28,7 @@ const inputClass =
 const labelClass = "mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400";
 
 export default function UserFormModal({ open, user, roles, onClose, onSaved }: Props) {
+  const { t } = useTranslation("admin");
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [saving, setSaving] = useState(false);
@@ -69,7 +71,7 @@ export default function UserFormModal({ open, user, roles, onClose, onSaved }: P
       if (err.response?.status === 422) {
         setErrors(err.response.data.errors);
       } else {
-        alert(err.response?.data?.message ?? "Terjadi kesalahan, coba lagi");
+        alert(err.response?.data?.message ?? t("common.error"));
       }
     } finally {
       setSaving(false);
@@ -86,13 +88,13 @@ export default function UserFormModal({ open, user, roles, onClose, onSaved }: P
     >
       <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl bg-white p-6 dark:bg-gray-900">
         <h3 className="mb-5 text-lg font-semibold text-gray-800 dark:text-white/90">
-          {user ? "Edit user" : "Tambah user"}
+          {user ? t("users.edit") : t("users.add")}
         </h3>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className={labelClass}>Nama</label>
-            <input className={inputClass} value={form.name} onChange={set("name")} placeholder="Nama lengkap" />
+            <label className={labelClass}>{t("common.name")}</label>
+            <input className={inputClass} value={form.name} onChange={set("name")} placeholder={t("users.fullName")} />
             {err("name")}
           </div>
 
@@ -103,9 +105,9 @@ export default function UserFormModal({ open, user, roles, onClose, onSaved }: P
           </div>
 
           <div>
-            <label className={labelClass}>Role</label>
+            <label className={labelClass}>{t("users.role")}</label>
             <select className={inputClass} value={form.role_id} onChange={set("role_id")}>
-              <option value="">Pilih role</option>
+              <option value="">{t("users.selectRole")}</option>
               {roles.map((r) => (
                 <option key={r.id} value={r.id}>{r.name}</option>
               ))}
@@ -115,9 +117,9 @@ export default function UserFormModal({ open, user, roles, onClose, onSaved }: P
 
           <div>
             <label className={labelClass}>
-              Password {user && <span className="text-xs font-normal">(kosongkan jika tidak diubah)</span>}
+              {t("users.password")} {user && <span className="text-xs font-normal">({t("users.passwordKeep")})</span>}
             </label>
-            <input type="password" className={inputClass} value={form.password} onChange={set("password")} placeholder="Minimal 8 karakter" />
+            <input type="password" className={inputClass} value={form.password} onChange={set("password")} placeholder={t("users.passwordHint")} />
             {err("password")}
           </div>
 
@@ -127,14 +129,14 @@ export default function UserFormModal({ open, user, roles, onClose, onSaved }: P
               onClick={onClose}
               className="h-11 rounded-lg border border-gray-300 px-5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/[0.05]"
             >
-              Batal
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
               disabled={saving}
               className="h-11 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-60"
             >
-              {saving ? "Menyimpan..." : "Simpan"}
+              {saving ? t("common.saving") : t("common.save")}
             </button>
           </div>
         </form>

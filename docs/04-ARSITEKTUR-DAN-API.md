@@ -79,6 +79,7 @@ Status pesanan (`OrderStatus`): `pending_payment → paid → processing → shi
 | GET | `/api/orders` · `/api/orders/{uuid}` · `/api/payments/{invoice}` | milik sendiri; pesanan lewat batas bayar otomatis `expired` saat dibuka |
 | POST | `/api/orders/{uuid}/pay-simulate` `{outcome: paid\|failed}` · `/cancel` | simulasi demo; gagal/batal mengembalikan stok & kuota voucher |
 | GET | `/api/track-order?invoice=` | publik, tanpa alamat/telepon/VA |
+| CRUD | `/api/admin/{vouchers,size-charts,faqs,districts,villages,collections,style-hints}` (+ `/collections/{c}/cover`, `/style-hints/{h}/cover`), `GET/PUT /api/admin/settings` | admin konten (role admin/superadmin) |
 | GET | `/api/faqs` · `/api/vouchers/public` | halaman footer |
 
 Perintah terjadwal: `php artisan orders:expire` (tiap 5 menit via scheduler; di lokal jalankan `php artisan schedule:work`).

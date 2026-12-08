@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
@@ -29,6 +30,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 }
 
 export default function SalesDashboard() {
+  const { t } = useTranslation("admin");
   const [days, setDays] = useState(30);
   const [data, setData] = useState<Summary | null>(null);
 
@@ -42,14 +44,14 @@ export default function SalesDashboard() {
 
   return (
     <>
-      <PageMeta title="Dashboard | C.Dreams" description="Sales overview" />
+      <PageMeta title={`${t("nav.dashboard")} | C.Dreams`} description={t("dashboard.title")} />
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">Sales Overview</h1>
-        <select aria-label="Period" className={`${inputClass} !h-10 w-40`} value={days} onChange={(e) => setDays(Number(e.target.value))}>
-          <option value={7}>Last 7 days</option>
-          <option value={30}>Last 30 days</option>
-          <option value={90}>Last 90 days</option>
-          <option value={365}>Last 12 months</option>
+        <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">{t("dashboard.title")}</h1>
+        <select aria-label={t("dashboard.period")} className={`${inputClass} !h-10 w-40`} value={days} onChange={(e) => setDays(Number(e.target.value))}>
+          <option value={7}>{t("dashboard.days7")}</option>
+          <option value={30}>{t("dashboard.days30")}</option>
+          <option value={90}>{t("dashboard.days90")}</option>
+          <option value={365}>{t("dashboard.months12")}</option>
         </select>
       </div>
 
@@ -58,16 +60,16 @@ export default function SalesDashboard() {
       ) : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <Stat label="Revenue" value={rupiah(data.revenue)} hint="Items after discount, excl. shipping" />
-            <Stat label="Profit" value={rupiah(data.profit)} hint={`${margin}% margin`} />
-            <Stat label="Orders" value={String(data.orders)} hint="Paid orders in period" />
-            <Stat label="Units sold" value={String(data.units_sold)} />
+            <Stat label={t("dashboard.revenue")} value={rupiah(data.revenue)} hint={t("dashboard.revenueHint")} />
+            <Stat label={t("dashboard.profit")} value={rupiah(data.profit)} hint={t("dashboard.margin", { value: margin })} />
+            <Stat label={t("orders.title")} value={String(data.orders)} hint={t("dashboard.ordersHint")} />
+            <Stat label={t("dashboard.unitsSold")} value={String(data.units_sold)} />
           </div>
 
-          <Card title="Daily revenue">
-            <div className="flex h-44 items-end gap-[2px]" role="img" aria-label="Daily revenue bar chart">
+          <Card title={t("dashboard.daily")}>
+            <div className="flex h-44 items-end gap-[2px]" role="img" aria-label={t("dashboard.daily")}>
               {data.daily.map((d) => (
-                <div key={d.date} title={`${d.date}: ${rupiah(d.revenue)} (${d.orders} orders)`} className="flex-1 rounded-t bg-brand-500/80 hover:bg-brand-500" style={{ height: `${Math.max((d.revenue / max) * 100, d.revenue ? 3 : 0.5)}%` }} />
+                <div key={d.date} title={`${d.date}: ${rupiah(d.revenue)} (${d.orders})`} className="flex-1 rounded-t bg-brand-500/80 hover:bg-brand-500" style={{ height: `${Math.max((d.revenue / max) * 100, d.revenue ? 3 : 0.5)}%` }} />
               ))}
             </div>
             <div className="mt-2 flex justify-between text-xs text-gray-500">
@@ -77,18 +79,18 @@ export default function SalesDashboard() {
           </Card>
 
           <div className="grid gap-6 xl:grid-cols-2">
-            <Card title="Top products (units sold)">
+            <Card title={t("dashboard.top")}>
               {data.top_products.length === 0 ? (
-                <p className="text-sm text-gray-500">No sales in this period.</p>
+                <p className="text-sm text-gray-500">{t("dashboard.noSales")}</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="text-left text-xs text-gray-500">
-                        <th className="pb-2">Product</th>
-                        <th className="pb-2 text-right">Units</th>
-                        <th className="pb-2 text-right">Revenue</th>
-                        <th className="pb-2 text-right">Profit</th>
+                        <th className="pb-2">{t("dashboard.product")}</th>
+                        <th className="pb-2 text-right">{t("dashboard.units")}</th>
+                        <th className="pb-2 text-right">{t("dashboard.revenue")}</th>
+                        <th className="pb-2 text-right">{t("dashboard.profit")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -106,7 +108,7 @@ export default function SalesDashboard() {
               )}
             </Card>
 
-            <Card title="Orders by status">
+            <Card title={t("dashboard.byStatus")}>
               <ul className="space-y-2 text-sm">
                 {Object.entries(data.status_counts).map(([s, c]) => (
                   <li key={s} className="flex items-center justify-between">
@@ -117,9 +119,9 @@ export default function SalesDashboard() {
               </ul>
             </Card>
 
-            <Card title="Recent orders">
+            <Card title={t("dashboard.recent")}>
               {data.recent_orders.length === 0 ? (
-                <p className="text-sm text-gray-500">No orders yet.</p>
+                <p className="text-sm text-gray-500">{t("dashboard.noOrders")}</p>
               ) : (
                 <ul className="divide-y divide-gray-100 text-sm dark:divide-gray-800">
                   {data.recent_orders.map((o) => (
@@ -134,9 +136,9 @@ export default function SalesDashboard() {
               )}
             </Card>
 
-            <Card title="Low stock (≤ 5)">
+            <Card title={t("dashboard.lowStock")}>
               {data.low_stock.length === 0 ? (
-                <p className="text-sm text-gray-500">All variants are well stocked.</p>
+                <p className="text-sm text-gray-500">{t("dashboard.stockOk")}</p>
               ) : (
                 <ul className="divide-y divide-gray-100 text-sm dark:divide-gray-800">
                   {data.low_stock.map((v, i) => (

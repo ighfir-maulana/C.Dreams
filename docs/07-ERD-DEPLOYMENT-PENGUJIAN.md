@@ -115,7 +115,7 @@ Enum case tidak cocok dengan model; Sanctum sisa template; SKU seeder bentrok; U
 
 ### Keterbatasan yang diketahui
 - Foto produk masih placeholder SVG; angka size chart selain hoodie masih sementara.
-- Admin belum punya CRUD Voucher, Size Chart, FAQ, District/Village, Settings.
-- Halaman Collections dan *Style Hits* belum dibuat; teks admin lama belum i18n.
+- Admin sudah punya CRUD Voucher, Size Chart, FAQ, District/Village, Collections, Style Hits, dan Settings (56 tes hijau).
+- Teks admin kini memakai namespace i18n `admin` (EN/ID). Yang belum diterjemahkan: form produk (`Catalog/Products/form.tsx`, `index.tsx`), detail pesanan, `UserProfiles`, dan `UserDropdown`.
 - Belum ada reset password, email notifikasi, dan payment gateway sungguhan.
 - Respons API belum dites untuk beban banyak pengguna; dashboard menghitung di memori (cukup untuk skala tugas).

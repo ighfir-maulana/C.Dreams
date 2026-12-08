@@ -8,6 +8,7 @@ import {
   GridIcon,
   HorizontaLDots,
   ListIcon,
+  PieChartIcon,
   UserCircleIcon,
 } from "../icons";
 import { cn } from "../utils";
@@ -31,43 +32,43 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
+  { icon: <GridIcon fontSize={24} />, name: "Dashboard", key: "dashboard", path: "/admin" },
+  { icon: <BoxCubeIcon fontSize={24} />, name: "Orders", key: "orders", path: "/admin/orders" },
   {
-    icon: <GridIcon fontSize={24} />,
-    name: "Dashboard",
-    key: "dashboard",
-    subItems: [{ name: "Sales Overview", key: "ecommerceHome", path: "/admin" }],
-  },
-  { icon: <BoxCubeIcon fontSize={24} />, name: "Orders", path: "/admin/orders" },
-  { icon: <ListIcon fontSize={24} />, name: "Products", path: "/admin/products" },
-  { icon: <ListIcon fontSize={24} />, name: "Categories", path: "/admin/categories" },
-    {
-    icon: <UserCircleIcon fontSize={24} />,
-    name: "Users",
-    // key: "users",
-    path: "/admin/users",
-  },
-  {
-    name: "Locations",
-    // key: "locations",
     icon: <ListIcon fontSize={24} />,
+    name: "Catalog",
+    key: "catalog",
     subItems: [
-      { name: "Province", 
-        // key: "province",
-        path: "/admin/location/province", pro: false },
-      { name: "City",
-        // key: "regency", 
-        path: "/admin/location/city", pro: false },
-      { name: "District", 
-        // key: "district", 
-        path: "/admin/location/district", pro: false },
+      { name: "Products", key: "products", path: "/admin/products" },
+      { name: "Categories", key: "categories", path: "/admin/categories" },
+      { name: "Size Charts", key: "sizeCharts", path: "/admin/size-charts" },
     ],
   },
   {
-    icon: <UserCircleIcon fontSize={24} />,
-    name: "User Profile",
-    key: "userProfile",
-    path: "/admin/profile",
+    icon: <PieChartIcon fontSize={24} />,
+    name: "Marketing",
+    key: "marketing",
+    subItems: [
+      { name: "Vouchers", key: "vouchers", path: "/admin/vouchers" },
+      { name: "Collections", key: "collections", path: "/admin/collections" },
+      { name: "Style Hits", key: "styleHits", path: "/admin/style-hits" },
+      { name: "FAQ", key: "faqs", path: "/admin/faqs" },
+    ],
   },
+  { icon: <UserCircleIcon fontSize={24} />, name: "Users", key: "users", path: "/admin/users" },
+  {
+    icon: <ListIcon fontSize={24} />,
+    name: "Locations",
+    key: "locations",
+    subItems: [
+      { name: "Province", key: "province", path: "/admin/location/province" },
+      { name: "City", key: "city", path: "/admin/location/city" },
+      { name: "District", key: "district", path: "/admin/location/district" },
+      { name: "Village", key: "village", path: "/admin/location/village" },
+    ],
+  },
+  { icon: <GridIcon fontSize={24} />, name: "Settings", key: "settings", path: "/admin/settings" },
+  { icon: <UserCircleIcon fontSize={24} />, name: "User Profile", key: "userProfile", path: "/admin/profile" },
 ];
 
 const othersItems: NavItem[] = [];
@@ -180,7 +181,7 @@ const AppSidebar: React.FC = () => {
 
               {(isExpanded || isHovered || isMobileOpen) && (
                 <span className="menu-item-text">
-                  {nav.key ? t(`sidebar.items.${nav.key}`) : nav.name}
+                  {nav.key ? t(`admin:nav.${nav.key}`) : nav.name}
                 </span>
               )}
               {nav.new && (isExpanded || isHovered || isMobileOpen) && (
@@ -226,7 +227,7 @@ const AppSidebar: React.FC = () => {
                 </span>
                 {(isExpanded || isHovered || isMobileOpen) && (
                   <span className="menu-item-text">
-                    {nav.key ? t(`sidebar.items.${nav.key}`) : nav.name}
+                    {nav.key ? t(`admin:nav.${nav.key}`) : nav.name}
                   </span>
                 )}
               </Link>
@@ -258,7 +259,7 @@ const AppSidebar: React.FC = () => {
                       }`}
                     >
                       {subItem.key
-                        ? t(`sidebar.items.${subItem.key}`)
+                        ? t(`admin:nav.${subItem.key}`)
                         : subItem.name}
                       <span className="ms-auto flex items-center gap-1">
                         {subItem.new && (

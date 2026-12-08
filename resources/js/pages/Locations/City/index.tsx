@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
@@ -25,6 +26,7 @@ const typeBadge: Record<CityType, string> = {
 };
 
 export default function CityList() {
+  const { t } = useTranslation("admin");
   const navigate = useNavigate();
   const [provinces, setProvinces] = useState<province[]>([]);
   const [provinceFilter, setProvinceFilter] = useState("");
@@ -44,14 +46,14 @@ export default function CityList() {
   }, []);
 
   const handleDelete = async (city: City) => {
-    const label = `${city.type === "kota" ? "Kota" : "Kabupaten"} ${city.name}`;
-    if (!confirm(`Hapus "${label}"?`)) return;
+    const label = `${city.type === "kota" ? t("cities.kota") : t("cities.kabupaten")} ${city.name}`;
+    if (!confirm(t("common.confirmDelete", { name: label }))) return;
 
     try {
       await api.delete(`/cities/${city.uuid}`);
       table.refresh();
     } catch (err: any) {
-      alert(err.response?.data?.message ?? "Gagal menghapus data kota/kabupaten");
+      alert(err.response?.data?.message ?? t("common.error"));
     }
   };
 
@@ -64,7 +66,7 @@ export default function CityList() {
     },
     {
       key: "code",
-      header: "Kode",
+      header: t("common.code"),
       sortable: true,
       className: "w-28",
       render: (c) => (
@@ -75,7 +77,7 @@ export default function CityList() {
     },
     {
       key: "type",
-      header: "Tipe",
+      header: t("cities.type"),
       sortable: true,
       className: "w-32",
       render: (c) => (
@@ -90,7 +92,7 @@ export default function CityList() {
     },
     {
       key: "name",
-      header: "Nama Kota / Kabupaten",
+      header: t("cities.name"),
       sortable: true,
       render: (c) => (
         <span className="font-medium text-gray-800 dark:text-white/90">
@@ -100,12 +102,12 @@ export default function CityList() {
     },
     {
       key: "province",
-      header: "Provinsi",
+      header: t("districts.province"),
       render: (c) => c.province?.name ?? "-",
     },
     {
       key: "created_at",
-      header: "Dibuat",
+      header: t("common.created"),
       sortable: true,
       render: (c) =>
         new Date(c.created_at).toLocaleDateString("id-ID", {
@@ -116,15 +118,15 @@ export default function CityList() {
     },
     {
       key: "actions",
-      header: "Aksi",
+      header: t("common.actions"),
       className: "w-28 text-right",
       render: (c) => (
         <div className="flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={() => navigate(`/admin/location/city/${c.uuid}/edit`)}
-            title="Edit Kota/Kabupaten"
-            aria-label={`Edit ${c.name}`}
+            title={t("common.edit")}
+            aria-label={`${t("common.edit")} ${c.name}`}
             className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 transition-colors hover:bg-brand-50 dark:hover:bg-brand-500/15"
           >
             <PencilIcon className="size-4" />
@@ -132,8 +134,8 @@ export default function CityList() {
           <button
             type="button"
             onClick={() => handleDelete(c)}
-            title="Hapus Kota/Kabupaten"
-            aria-label={`Hapus ${c.name}`}
+            title={t("common.delete")}
+            aria-label={`${t("common.delete")} ${c.name}`}
             className="inline-flex size-8 items-center justify-center rounded-lg text-error-500 transition-colors hover:bg-error-50 dark:hover:bg-error-500/15"
           >
             <TrashBinIcon className="size-4" />
@@ -145,8 +147,8 @@ export default function CityList() {
 
   return (
     <>
-      <PageMeta title="Kota / Kabupaten | Dashboard" description="Manajemen data kota dan kabupaten" />
-      <PageBreadCrumb pageTitle="Kota / Kabupaten" />
+      <PageMeta title={`${t("cities.title")} | Dashboard`} description={t("cities.title")} />
+      <PageBreadCrumb pageTitle={t("cities.title")} />
 
       <DataTable<City>
         columns={columns}
@@ -156,7 +158,7 @@ export default function CityList() {
         meta={table.meta}
         searchValue={table.searchInput}
         onSearchChange={table.setSearchInput}
-        searchPlaceholder="Cari kode, nama kota/kabupaten, atau provinsi..."
+        searchPlaceholder={t("cities.search")}
         sortBy={table.sortBy}
         sortDir={table.sortDir}
         onSort={table.toggleSort}
@@ -169,7 +171,7 @@ export default function CityList() {
               onChange={(e) => setProvinceFilter(e.target.value)}
               className="h-10 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 focus:border-brand-300 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
             >
-              <option value="">Semua Provinsi</option>
+              <option value="">{t("cities.allProvinces")}</option>
               {provinces.map((p) => (
                 <option key={p.uuid} value={p.uuid}>
                   {p.name}
@@ -182,9 +184,9 @@ export default function CityList() {
               onChange={(e) => setTypeFilter(e.target.value)}
               className="h-10 rounded-lg border border-gray-300 bg-transparent px-3 text-sm text-gray-800 focus:border-brand-300 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90"
             >
-              <option value="">Semua Tipe</option>
-              <option value="kota">Kota</option>
-              <option value="kabupaten">Kabupaten</option>
+              <option value="">{t("cities.allTypes")}</option>
+              <option value="kota">{t("cities.kota")}</option>
+              <option value="kabupaten">{t("cities.kabupaten")}</option>
             </select>
 
             <Link

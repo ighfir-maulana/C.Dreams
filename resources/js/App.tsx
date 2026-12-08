@@ -10,6 +10,14 @@ const ProtectedRoute = lazy(() => import("./components/auth/ProtectedRoute"));
 const SignIn = lazy(() => import("./pages/AuthPages/SignIn"));
 const SignUp = lazy(() => import("./pages/AuthPages/SignUp"));
 const Home = lazy(() => import("./pages/Dashboard/SalesDashboard"));
+const SizeCharts = lazy(() => import("./pages/Catalog/SizeCharts"));
+const AdminVouchers = lazy(() => import("./pages/Marketing/Vouchers"));
+const AdminCollections = lazy(() => import("./pages/Marketing/Collections"));
+const StyleHits = lazy(() => import("./pages/Marketing/StyleHits"));
+const Faqs = lazy(() => import("./pages/Content/Faqs"));
+const StoreSettings = lazy(() => import("./pages/Settings/StoreSettings"));
+const District = lazy(() => import("./pages/Locations/District"));
+const Village = lazy(() => import("./pages/Locations/Village"));
 const Categories = lazy(() => import("./pages/Catalog/Categories"));
 const Products = lazy(() => import("./pages/Catalog/Products"));
 const ProductFormPage = lazy(() => import("./pages/Catalog/Products/form"));
@@ -29,6 +37,8 @@ const Checkout = lazy(() => import("./pages/store/Checkout"));
 const Payment = lazy(() => import("./pages/store/Payment"));
 const TrackOrder = lazy(() => import("./pages/store/TrackOrder"));
 const Vouchers = lazy(() => import("./pages/store/Vouchers"));
+const CollectionsPage = lazy(() => import("./pages/store/Collections"));
+const CollectionDetail = lazy(() => import("./pages/store/CollectionDetail"));
 const StaticPage = lazy(() => import("./pages/store/StaticPage"));
 const Faq = lazy(() => import("./pages/store/Faq"));
 const AccountOrders = lazy(() => import("./pages/store/account/Orders"));
@@ -39,7 +49,6 @@ const AccountPassword = lazy(() => import("./pages/store/account/Password"));
 const AccountAddresses = lazy(() => import("./pages/store/account/Addresses"));
 const AccountLikes = lazy(() => import("./pages/store/account/Likes"));
 const AccountWishlist = lazy(() => import("./pages/store/account/Wishlist"));
-const ComingSoon = lazy(() => import("./pages/store/ComingSoon"));
 const NotFound = lazy(() => import("./pages/OtherPage/NotFound"));
 const Users = lazy(() => import("./pages/Users/UserList"));
 const UserProfiles = lazy(() => import("./pages/UserProfiles"));
@@ -63,7 +72,8 @@ export default function App() {
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
             <Route path="/about" element={<StaticPage page="about" />} />
-            <Route path="/collections" element={<ComingSoon title="Collections" />} />
+            <Route path="/collections" element={<CollectionsPage />} />
+            <Route path="/collections/:slug" element={<CollectionDetail />} />
             <Route path="/login" element={<AuthPage mode="login" />} />
             <Route path="/register" element={<AuthPage mode="register" />} />
             <Route element={<RequireAuth />}>
@@ -95,6 +105,14 @@ export default function App() {
               <Route path="products" element={<Products />} />
               <Route path="products/create" element={<ProductFormPage />} />
               <Route path="products/:uuid/edit" element={<ProductFormPage />} />
+              <Route path="size-charts" element={<SizeCharts />} />
+              <Route path="vouchers" element={<AdminVouchers />} />
+              <Route path="collections" element={<AdminCollections />} />
+              <Route path="style-hits" element={<StyleHits />} />
+              <Route path="faqs" element={<Faqs />} />
+              <Route path="settings" element={<StoreSettings />} />
+              <Route path="location/district" element={<District />} />
+              <Route path="location/village" element={<Village />} />
               <Route path="orders" element={<Orders />} />
               <Route path="orders/:uuid" element={<OrderDetail />} />
               <Route path="profile" element={<UserProfiles />} />

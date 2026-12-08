@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
@@ -20,15 +21,16 @@ interface OrderRow {
 const STATUSES = ["pending_payment", "paid", "processing", "shipped", "completed", "cancelled", "expired"];
 
 export default function Orders() {
+  const { t } = useTranslation("admin");
   const navigate = useNavigate();
   const [status, setStatus] = useState("");
   const table = useDataTable<OrderRow>("/admin/orders", { params: { status: status || undefined } });
 
   const columns: Column<OrderRow>[] = [
-    { key: "order_number", header: "Invoice", sortable: true, render: (o) => <span className="font-mono text-xs font-semibold">{o.invoice}</span> },
+    { key: "order_number", header: t("orders.invoice"), sortable: true, render: (o) => <span className="font-mono text-xs font-semibold">{o.invoice}</span> },
     {
       key: "customer",
-      header: "Customer",
+      header: t("orders.customer"),
       render: (o) => (
         <div>
           <p className="font-medium text-gray-800 dark:text-white/90">{o.customer}</p>
@@ -36,11 +38,11 @@ export default function Orders() {
         </div>
       ),
     },
-    { key: "status", header: "Status", render: (o) => <StatusPill status={o.status} /> },
-    { key: "grand_total", header: "Total", sortable: true, render: (o) => rupiah(o.grand_total) },
+    { key: "status", header: t("common.status"), render: (o) => <StatusPill status={o.status} /> },
+    { key: "grand_total", header: t("orders.total"), sortable: true, render: (o) => rupiah(o.grand_total) },
     {
       key: "created_at",
-      header: "Date",
+      header: t("orders.date"),
       sortable: true,
       render: (o) => new Date(o.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
     },
@@ -50,7 +52,7 @@ export default function Orders() {
       className: "w-24 text-right",
       render: (o) => (
         <button type="button" className="text-sm font-medium text-brand-500 hover:underline" onClick={() => navigate(`/admin/orders/${o.uuid}`)}>
-          View
+          {t("orders.view")}
         </button>
       ),
     },
@@ -58,8 +60,8 @@ export default function Orders() {
 
   return (
     <>
-      <PageMeta title="Orders | Dashboard" description="Manage orders" />
-      <PageBreadCrumb pageTitle="Orders" />
+      <PageMeta title={`${t("orders.title")} | Dashboard`} description={t("orders.title")} />
+      <PageBreadCrumb pageTitle={t("orders.title")} />
       <DataTable<OrderRow>
         columns={columns}
         rows={table.rows}
@@ -75,11 +77,11 @@ export default function Orders() {
         onPageChange={table.setPage}
         onPerPageChange={table.setPerPage}
         toolbar={
-          <select aria-label="Status" className={`${inputClass} !h-10 w-44`} value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">All status</option>
+          <select aria-label={t("common.status")} className={`${inputClass} !h-10 w-44`} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="">{t("orders.allStatus")}</option>
             {STATUSES.map((s) => (
               <option key={s} value={s}>
-                {s.replace("_", " ")}
+                {t(`status.${s}`)}
               </option>
             ))}
           </select>

@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             ProductImageSeeder::class,
             VoucherFaqSeeder::class,
+            CollectionSeeder::class,
         ]);
 
         // Data dummy agar datatable (search, sort, pagination) bisa dicoba

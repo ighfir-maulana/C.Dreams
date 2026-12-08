@@ -9,5 +9,5 @@ class StyleHint extends Model {
     use HasPublicUuid;
     protected $fillable = ['collection_id', 'title', 'description', 'cover_image', 'is_active'];
     public function collection() { return $this->belongsTo(Collection::class); }
-    public function outfitItems() { return $this->belongsToMany(Product::class, 'style_hint_product'); }
+    public function outfitItems() { return $this->belongsToMany(Product::class, 'style_hint_products'); }
 }

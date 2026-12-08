@@ -277,5 +277,18 @@
         }
       ]
     }
+  },
+  "collections": {
+    "title": "Koleksi",
+    "intro": "Pilihan edit dan ide outfit dari C.Dreams.",
+    "empty": "Belum ada koleksi.",
+    "view": "{count} style hits →",
+    "styleHits": "Style Hits",
+    "styleHitsText": "Ide outfit yang bisa langsung kamu belanja.",
+    "outfit": "{count} item dalam tampilan ini",
+    "noItems": "Belum ada item.",
+    "notFound": "Koleksi tidak ditemukan.",
+    "featured": "Produk unggulan",
+    "noHits": "Belum ada style hits di koleksi ini."
   }
 }
