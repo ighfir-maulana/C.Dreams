@@ -42,7 +42,7 @@ export default function SignIn() {
       <PageMeta title={`${t("auth.title")} | C.Dreams`} description={t("auth.subtitle")} />
       <div className="grid min-h-screen bg-white text-black lg:grid-cols-2">
         <div className="relative hidden overflow-hidden bg-black lg:block">
-          <img src="/images/hero.jpg" alt="" className="absolute inset-0 size-full object-cover object-[60%_center] opacity-90" />
+          <img src="/images/hero.webp" alt="" className="absolute inset-0 size-full object-cover object-[60%_center] opacity-90" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
           <div className="relative flex h-full flex-col justify-between p-10 text-white">
             <span className="text-2xl font-bold italic tracking-tight">C.Dreams</span>

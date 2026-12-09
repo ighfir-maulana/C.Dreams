@@ -7,6 +7,7 @@ use App\Models\Collection;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\StyleHint;
+use App\Support\ImageStore;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -146,6 +147,54 @@ class CollectionAdminController extends Controller
         return response()->json($this->hintRow($styleHint->load(['collection', 'outfitItems'])));
     }
 
+    /** Terima video mentah (maks 100 MB), simpan di disk private, kompres lewat queue. Tidak membebani request. */
+    public function hintVideo(Request $request, StyleHint $styleHint)
+    {
+        $request->validate(['video' => 'required|file|mimetypes:video/mp4,video/quicktime,video/webm,video/x-matroska|max:'.config('shop.video.max_upload_kb')]);
+
+        if (in_array($styleHint->video_status, ['pending', 'processing'], true)) {
+            return response()->json(['message' => 'Video sebelumnya masih diproses.'], 409);
+        }
+
+        $source = $request->file('video')->store('incoming-videos', 'local');
+        $styleHint->update(['video_status' => 'pending', 'video_error' => null]);
+        try {
+            \App\Jobs\TranscodeStyleHintVideo::dispatch($styleHint->id, $source);
+        } catch (\Throwable $e) {
+            // Antrean tidak tersedia: jangan biarkan status menggantung dan file mentah menumpuk.
+            report($e);
+            \Illuminate\Support\Facades\Storage::disk('local')->delete($source);
+            $styleHint->update(['video_status' => 'failed', 'video_error' => 'Antrean tidak tersedia.']);
+
+            return response()->json(['message' => 'Antrean kompres video tidak tersedia. Hubungi pengelola server.'], 503);
+        }
+
+        return response()->json($this->videoState($styleHint->fresh()), 202);
+    }
+
+    public function hintVideoStatus(StyleHint $styleHint)
+    {
+        return response()->json($this->videoState($styleHint));
+    }
+
+    public function hintVideoDelete(StyleHint $styleHint)
+    {
+        foreach ([$styleHint->video_path, $styleHint->video_poster] as $f) {
+            $this->deleteFile($f);
+        }
+        $styleHint->update(['video_path' => null, 'video_poster' => null, 'video_status' => null, 'video_error' => null]);
+
+        return response()->json($this->videoState($styleHint));
+    }
+
+    private function videoState(StyleHint $h): array
+    {
+        return [
+            'status' => $h->video_status, 'error' => $h->video_error,
+            'video_url' => $h->video_status === 'ready' && $h->video_path ? ProductImage::publicUrl($h->video_path) : null,
+        ];
+    }
+
     private function hintData(Request $request): array
     {
         $data = $request->validate([
@@ -172,6 +221,8 @@ class CollectionAdminController extends Controller
             'collection' => $h->collection ? ['uuid' => $h->collection->uuid, 'name' => $h->collection->name] : null,
             'products' => $h->outfitItems->map(fn ($p) => ['uuid' => $p->uuid, 'name' => $p->name])->values(),
             'is_active' => $h->is_active,
+            'video_status' => $h->video_status, 'video_error' => $h->video_error,
+            'video_url' => $h->video_status === 'ready' && $h->video_path ? ProductImage::publicUrl($h->video_path) : null,
         ];
     }
 
@@ -179,10 +230,10 @@ class CollectionAdminController extends Controller
 
     private function storeCover(Request $request, ?string $old): string
     {
-        $request->validate(['cover' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048']);
+        $request->validate(['cover' => 'required|image|mimes:jpg,jpeg,png,webp|max:8192|dimensions:max_width=8000,max_height=8000']);
         $this->deleteFile($old);
 
-        return $request->file('cover')->store('covers', 'public');
+        return ImageStore::storeUploaded($request->file('cover'), 'covers');
     }
 
     private function deleteFile(?string $path): void

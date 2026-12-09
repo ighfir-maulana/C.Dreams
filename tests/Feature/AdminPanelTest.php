@@ -99,6 +99,14 @@ class AdminPanelTest extends TestCase
         ], ['Accept' => 'application/json'])->assertCreated()->assertJsonCount(2, 'data.images');
         $this->assertTrue($res->json('data.images.0.is_primary'));
 
+        // Semua unggahan (jpg & png) harus tersimpan sebagai webp sungguhan.
+        foreach ($product = \App\Models\Product::where('uuid', $uuid)->first()->images as $img) {
+            $this->assertStringEndsWith('.webp', $img->path);
+            $head = Storage::disk('public')->get($img->path);
+            $this->assertSame('RIFF', substr($head, 0, 4));
+            $this->assertSame('WEBP', substr($head, 8, 4));
+        }
+
         $second = $res->json('data.images.1.uuid');
         $this->actingAs($this->admin, 'api')->postJson("/api/admin/products/{$uuid}/images/{$second}/primary")
             ->assertJsonPath('data.images.1.is_primary', true);

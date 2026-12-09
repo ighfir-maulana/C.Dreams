@@ -137,6 +137,9 @@ Route::middleware('auth:api')->group(function () {
             Route::put('/style-hints/{styleHint}', [$k, 'updateHint']);
             Route::delete('/style-hints/{styleHint}', [$k, 'destroyHint']);
             Route::post('/style-hints/{styleHint}/cover', [$k, 'hintCover']);
+            Route::post('/style-hints/{styleHint}/video', [$k, 'hintVideo']);
+            Route::get('/style-hints/{styleHint}/video', [$k, 'hintVideoStatus']);
+            Route::delete('/style-hints/{styleHint}/video', [$k, 'hintVideoDelete']);
 
             Route::get('/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index']);
             Route::get('/orders/export', [\App\Http\Controllers\Admin\OrderController::class, 'export']);

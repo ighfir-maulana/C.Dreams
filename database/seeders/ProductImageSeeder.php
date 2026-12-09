@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Foto produk dari desain Figma (database/seeders/images/{slug}-{n}.jpg). Produk tanpa foto mendapat placeholder SVG.
+ * Foto produk dari desain Figma (database/seeders/images/{slug}-{n}.webp). Produk tanpa foto mendapat placeholder SVG.
  * Placeholder lama diganti otomatis bila fotonya tersedia; foto yang diunggah admin tidak ditimpa.
  */
 class ProductImageSeeder extends Seeder
@@ -15,7 +15,7 @@ class ProductImageSeeder extends Seeder
     public function run(): void
     {
         foreach (Product::with(['variants', 'images'])->get() as $product) {
-            $photos = glob(database_path("seeders/images/{$product->slug}-*.jpg")) ?: [];
+            $photos = glob(database_path("seeders/images/{$product->slug}-*.webp")) ?: [];
             sort($photos);
             $onlyPlaceholders = $product->images->every(fn ($i) => str_ends_with($i->path, '.svg'));
 

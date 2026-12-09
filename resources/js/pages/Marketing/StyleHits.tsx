@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CrudPage, { type Option } from "@/components/admin/CrudPage";
+import VideoField from "@/components/admin/VideoField";
 import api from "@/lib/api";
 
 interface Row {
@@ -11,6 +12,9 @@ interface Row {
   collection: { uuid: string; name: string } | null;
   products: { uuid: string; name: string }[];
   is_active: boolean;
+  video_status: "pending" | "processing" | "ready" | "failed" | null;
+  video_error: string | null;
+  video_url: string | null;
 }
 
 export default function StyleHits() {
@@ -34,7 +38,7 @@ export default function StyleHits() {
       uploadPath="cover"
       deleteLabel={(r) => r.title}
       blank={{ title: "", description: "", collection_uuid: "", product_uuids: [], is_active: true, cover: null }}
-      toForm={(r) => ({ title: r.title, description: r.description ?? "", collection_uuid: r.collection?.uuid ?? "", product_uuids: r.products.map((p) => p.uuid), is_active: r.is_active, cover: null })}
+      toForm={(r) => ({ title: r.title, description: r.description ?? "", collection_uuid: r.collection?.uuid ?? "", product_uuids: r.products.map((p) => p.uuid), is_active: r.is_active, cover: null, _uuid: r.uuid, _video: { status: r.video_status, error: r.video_error, video_url: r.video_url } })}
       toBody={(f) => ({ title: f.title, description: f.description || null, collection_uuid: f.collection_uuid || null, product_uuids: f.product_uuids, is_active: f.is_active })}
       columns={[
         {
@@ -49,6 +53,7 @@ export default function StyleHits() {
         },
         { key: "collection", header: t("collections.title"), render: (r) => r.collection?.name ?? "—" },
         { key: "items", header: t("styleHits.items"), render: (r) => r.products.map((p) => p.name).join(", ") || "—" },
+        { key: "video", header: t("video.label"), className: "w-32", render: (r) => (r.video_status ? t(`video.status.${r.video_status}`) : "—") },
         { key: "status", header: t("common.status"), className: "w-28", render: (r) => (r.is_active ? t("common.active") : t("common.inactive")) },
       ]}
       fields={[
@@ -57,6 +62,7 @@ export default function StyleHits() {
         { name: "collection_uuid", label: t("collections.title"), type: "select", options: collections },
         { name: "product_uuids", label: t("styleHits.items"), type: "multicheck", options: products, hint: t("styleHits.itemsHint") },
         { name: "cover", label: t("common.cover"), type: "file", hint: t("common.imageHint") },
+        { name: "video", label: t("video.label"), type: "custom", render: (f) => <VideoField key={f._uuid ?? "new"} uuid={f._uuid ?? null} initial={f._video} /> },
         { name: "is_active", label: t("common.active"), type: "checkbox" },
       ]}
     />

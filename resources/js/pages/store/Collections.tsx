@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import PageMeta from "@/components/common/PageMeta";
+import HoverVideo from "@/components/store/HoverVideo";
 import StyleHitCard from "@/components/store/StyleHitCard";
 import api from "@/lib/api";
 import type { CollectionData, StyleHitData } from "@/store/collections";
@@ -33,9 +34,7 @@ export default function Collections() {
           <div className="grid gap-6 sm:grid-cols-2">
             {collections.map((c) => (
               <Link key={c.uuid} to={`/collections/${c.slug}`} className="group block">
-                <div className="aspect-[3/2] overflow-hidden bg-cd-bg">
-                  {c.cover_url && <img src={c.cover_url} alt={c.name} className="h-full w-full object-cover transition-transform group-hover:scale-[1.02]" loading="lazy" />}
-                </div>
+                <HoverVideo src={c.preview_video_url} poster={c.preview_video_poster} image={c.cover_url} alt={c.name} className="aspect-[3/2]" />
                 <h2 className="mt-3 text-lg font-bold uppercase">{c.name}</h2>
                 {c.description && <p className="text-sm text-cd-gray">{c.description}</p>}
                 <p className="mt-1 text-xs font-semibold uppercase underline">{t("collections.view", { count: c.style_hints_count })}</p>

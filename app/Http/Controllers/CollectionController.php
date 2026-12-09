@@ -17,6 +17,13 @@ class CollectionController extends Controller
             ->with(['featuredProduct.images', 'featuredProduct.variants', 'featuredProduct.category'])
             ->orderBy('sort_order')->orderByDesc('id')->get();
 
+        // Video pratinjau koleksi = video Style Hit pertama yang sudah siap.
+        foreach ($collections as $c) {
+            $v = StyleHint::where('collection_id', $c->id)->where('is_active', true)->where('video_status', 'ready')->whereNotNull('video_path')->orderBy('id')->first();
+            $c->preview_video_url = $v ? ProductImage::publicUrl($v->video_path) : null;
+            $c->preview_video_poster = $v?->video_poster ? ProductImage::publicUrl($v->video_poster) : null;
+        }
+
         return response()->json([
             'data' => $collections->map(fn ($c) => $this->collection($c))->values(),
             'style_hints' => $this->hints(StyleHint::where('is_active', true)->latest('id')->limit(12)),
@@ -41,6 +48,8 @@ class CollectionController extends Controller
             'uuid' => $c->uuid, 'slug' => $c->slug, 'name' => $c->name, 'description' => $c->description,
             'cover_url' => $c->cover_image ? ProductImage::publicUrl($c->cover_image) : null,
             'style_hints_count' => $c->style_hints_count ?? 0,
+            'preview_video_url' => $c->preview_video_url ?? null,
+            'preview_video_poster' => $c->preview_video_poster ?? null,
         ];
     }
 
@@ -50,6 +59,8 @@ class CollectionController extends Controller
             'outfitItems.images', 'outfitItems.variants', 'outfitItems.category'])->get()->map(fn ($h) => [
             'uuid' => $h->uuid, 'title' => $h->title, 'description' => $h->description,
             'cover_url' => $h->cover_image ? ProductImage::publicUrl($h->cover_image) : null,
+            'video_url' => $h->video_status === 'ready' && $h->video_path ? ProductImage::publicUrl($h->video_path) : null,
+            'video_poster' => $h->video_status === 'ready' && $h->video_poster ? ProductImage::publicUrl($h->video_poster) : null,
             'collection' => $h->collection ? ['slug' => $h->collection->slug, 'name' => $h->collection->name] : null,
             'items' => $h->outfitItems->map(fn ($p) => (new ProductListResource($p))->toArray(request()))->values(),
         ])->values()->all();

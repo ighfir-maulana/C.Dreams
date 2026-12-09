@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import ProductCard from "@/components/store/ProductCard";
+import HoverVideo from "@/components/store/HoverVideo";
 import type { StyleHitData } from "@/store/collections";
 
 /** Satu "Style Hit": foto look + daftar item outfit yang bisa dibeli. */
@@ -10,9 +11,7 @@ export default function StyleHitCard({ hit }: { hit: StyleHitData }) {
     <article className="border-t border-black/20 py-8">
       <div className="grid gap-6 md:grid-cols-[320px_1fr]">
         <div>
-          <div className="aspect-[4/3] overflow-hidden bg-cd-bg">
-            {hit.cover_url && <img src={hit.cover_url} alt={hit.title} className="h-full w-full object-cover" loading="lazy" />}
-          </div>
+          <HoverVideo src={hit.video_url} poster={hit.video_poster} image={hit.cover_url} alt={hit.title} className="aspect-[4/3]" />
           <h3 className="mt-3 text-lg font-bold uppercase">{hit.title}</h3>
           {hit.collection && (
             <Link to={`/collections/${hit.collection.slug}`} className="text-xs underline">

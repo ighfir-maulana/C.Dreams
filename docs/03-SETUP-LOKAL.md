@@ -102,3 +102,11 @@ Buka `http://localhost:8000` → diarahkan ke `/signin`.
 | `SQLSTATE ... Unknown database` | Database belum dibuat / `DB_DATABASE` salah |
 | 401 setelah beberapa waktu | TTL JWT 60 menit (`JWT_TTL`); frontend auto-refresh via `useTokenRefresh` |
 | 403 "Anda tidak memiliki akses" di API | Route admin kini hanya untuk role `superadmin`/`admin` (middleware `role:`) |
+
+## Gambar webp dan video Style Hits
+
+- Semua gambar yang diunggah admin otomatis diubah ke **.webp** (kualitas 90, sisi terpanjang maks 2000 px) oleh `App\Support\ImageStore` (GD). Gambar lama di database: `php artisan media:convert-webp`.
+- Video Style Hits dikompres di belakang layar oleh **ffmpeg** (mp4 H.264, maks 720 px, tanpa suara, maks 15 detik, + poster webp). Butuh:
+  1. `ffmpeg` terpasang dan ada di PATH (atau isi `FFMPEG_BIN` di `.env`),
+  2. worker antrean berjalan: `php artisan queue:work` (tabel `jobs` dibuat oleh `php artisan migrate`).
+- File mentah disimpan sementara di disk private lalu dihapus; database hanya menyimpan path dan status (`pending|processing|ready|failed`).

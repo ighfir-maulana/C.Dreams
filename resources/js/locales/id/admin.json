@@ -316,5 +316,22 @@
     "title": "Halaman tidak ditemukan",
     "text": "Halaman yang kamu cari tidak ada.",
     "back": "Kembali ke toko"
+  },
+  "video": {
+    "label": "Video model",
+    "none": "Belum ada video.",
+    "saveFirst": "Simpan style hit dulu, lalu unggah video.",
+    "upload": "Unggah video",
+    "replace": "Ganti video",
+    "uploading": "Mengunggah… {p}%",
+    "confirmDelete": "Hapus video ini?",
+    "tooBig": "Ukuran file lebih dari {mb} MB.",
+    "hint": "mp4, mov, atau webm, maks {mb} MB. Server mengompresnya di belakang layar menjadi klip pendek 720p tanpa suara.",
+    "status": {
+      "pending": "Menunggu antrean kompres…",
+      "processing": "Sedang dikompres…",
+      "ready": "Siap",
+      "failed": "Gagal"
+    }
   }
 }

@@ -139,4 +139,38 @@ class AdminContentTest extends TestCase
         $this->a()->deleteJson('/api/admin/style-hints/'.$h->json('uuid'))->assertOk();
         $this->a()->deleteJson('/api/admin/collections/'.$c->json('uuid'))->assertOk();
     }
+
+    public function test_style_hint_video_is_compressed_in_background(): void
+    {
+        $ff = config('shop.video.ffmpeg');
+        if (! \Illuminate\Support\Facades\Process::run([$ff, '-version'])->successful()) {
+            $this->markTestSkipped('ffmpeg tidak tersedia.');
+        }
+
+        Storage::fake('public');
+        Storage::fake('local');
+        $src = sys_get_temp_dir().'/cd-test-'.uniqid().'.mp4';
+        \Illuminate\Support\Facades\Process::run([$ff, '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=duration=3:size=1280x720:rate=25', '-pix_fmt', 'yuv420p', $src])->throw();
+
+        $hint = \App\Models\StyleHint::first();
+        $res = $this->a()->post("/api/admin/style-hints/{$hint->uuid}/video", ['video' => new UploadedFile($src, 'v.mp4', 'video/mp4', null, true)], ['Accept' => 'application/json'])
+            ->assertStatus(202);
+        @unlink($src);
+
+        // Queue "sync" di tes: job sudah selesai.
+        $hint->refresh();
+        $this->assertSame('ready', $hint->video_status, (string) $hint->video_error);
+        $this->assertStringEndsWith('.mp4', $hint->video_path);
+        $this->assertStringEndsWith('.webp', $hint->video_poster);
+        Storage::disk('public')->assertExists($hint->video_path);
+        $this->assertSame([], Storage::disk('local')->files('incoming-videos')); // file mentah dibuang
+
+        $this->getJson('/api/collections')->assertOk()->assertJsonPath('style_hints.0.video_url', fn ($v) => $v === null || str_ends_with($v, '.mp4'));
+        $this->a()->getJson("/api/admin/style-hints/{$hint->uuid}/video")->assertOk()->assertJsonPath('status', 'ready');
+
+        $this->a()->deleteJson("/api/admin/style-hints/{$hint->uuid}/video")->assertOk()->assertJsonPath('status', null);
+        Storage::disk('public')->assertMissing($hint->video_path);
+
+        $this->a()->post("/api/admin/style-hints/{$hint->uuid}/video", ['video' => UploadedFile::fake()->create('x.pdf', 10, 'application/pdf')], ['Accept' => 'application/json'])->assertUnprocessable();
+    }
 }

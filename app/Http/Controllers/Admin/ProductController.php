@@ -11,6 +11,7 @@ use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\SizeChart;
 use App\Models\Wishlist;
+use App\Support\ImageStore;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -100,7 +101,7 @@ class ProductController extends Controller
     {
         $request->validate([
             'images' => 'required|array|min:1|max:10',
-            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:8192|dimensions:max_width=8000,max_height=8000',
         ]);
 
         $hasPrimary = $product->images()->where('is_primary', true)->exists();
@@ -108,7 +109,7 @@ class ProductController extends Controller
 
         foreach ($request->file('images') as $file) {
             $product->images()->create([
-                'path' => $file->store('products', 'public'),
+                'path' => ImageStore::storeUploaded($file, 'products'),
                 'alt' => $product->name,
                 'sort_order' => ++$order,
                 'is_primary' => ! $hasPrimary,

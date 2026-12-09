@@ -316,5 +316,22 @@
     "title": "Page not found",
     "text": "We can't find the page you are looking for.",
     "back": "Back to store"
+  },
+  "video": {
+    "label": "Model video",
+    "none": "No video yet.",
+    "saveFirst": "Save the style hit first, then upload a video.",
+    "upload": "Upload video",
+    "replace": "Replace video",
+    "uploading": "Uploading… {p}%",
+    "confirmDelete": "Delete this video?",
+    "tooBig": "File is larger than {mb} MB.",
+    "hint": "mp4, mov or webm, max {mb} MB. The server compresses it to a short silent 720p clip in the background.",
+    "status": {
+      "pending": "Waiting in queue to be compressed…",
+      "processing": "Compressing…",
+      "ready": "Ready",
+      "failed": "Failed"
+    }
   }
 }
