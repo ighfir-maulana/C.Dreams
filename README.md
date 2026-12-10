@@ -22,7 +22,7 @@ npm run build        # atau: npm run dev
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`. Panduan lengkap + troubleshooting Windows/Laragon: [docs/03-SETUP-LOKAL.md](docs/03-SETUP-LOKAL.md).
+Buka `http://127.0.0.1:8000`. Panduan lengkap + troubleshooting Windows/Laragon: [docs/03-SETUP-LOKAL.md](docs/03-SETUP-LOKAL.md). Deploy publik gratis: [docs/08-DEPLOY-ORACLE.md](docs/08-DEPLOY-ORACLE.md).
 
 ## Akun demo (hanya lokal)
 

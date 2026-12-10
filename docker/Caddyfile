@@ -1,0 +1,21 @@
+{
+	frankenphp
+}
+
+# SERVER_NAME berisi domain (mis. cdreams.duckdns.org) -> HTTPS Let's Encrypt otomatis.
+# Isi ":80" untuk HTTP saja (uji coba lokal).
+{$SERVER_NAME::80} {
+	root * /app/public
+	encode zstd br gzip
+
+	# Upload video admin sampai 100 MB
+	request_body {
+		max_size 110MB
+	}
+
+	# Aset Vite (nama ber-hash) dan file upload (nama acak) aman di-cache lama
+	@immutable path /build/* /storage/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	php_server
+}
