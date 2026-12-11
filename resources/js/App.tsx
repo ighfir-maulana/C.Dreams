@@ -1,6 +1,6 @@
 import PasswordReset from "./pages/store/PasswordReset";
 import { lazy, Suspense } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router";
+import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router";
 import { ScrollToTop } from "./components/common/ScrollToTop";
 // import AppLayout from "./layout/AppLayout";
 // import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -8,7 +8,6 @@ import { ScrollToTop } from "./components/common/ScrollToTop";
 const AppLayout = lazy(() => import("./layout/AppLayout"));
 const ProtectedRoute = lazy(() => import("./components/auth/ProtectedRoute"));
 // Dynamic Imports (Lazy Loading) - Mengunduh halaman hanya saat rute diakses
-const SignIn = lazy(() => import("./pages/AuthPages/SignIn"));
 const Home = lazy(() => import("./pages/Dashboard/SalesDashboard"));
 const SizeCharts = lazy(() => import("./pages/Catalog/SizeCharts"));
 const AdminVouchers = lazy(() => import("./pages/Marketing/Vouchers"));
@@ -40,6 +39,8 @@ const Vouchers = lazy(() => import("./pages/store/Vouchers"));
 const CollectionsPage = lazy(() => import("./pages/store/Collections"));
 const CollectionDetail = lazy(() => import("./pages/store/CollectionDetail"));
 const StaticPage = lazy(() => import("./pages/store/StaticPage"));
+const About = lazy(() => import("./pages/store/About"));
+const PrivacyPolicy = lazy(() => import("./pages/store/PrivacyPolicy"));
 const Faq = lazy(() => import("./pages/store/Faq"));
 const AccountOrders = lazy(() => import("./pages/store/account/Orders"));
 const RequireAuth = lazy(() => import("./components/store/RequireAuth"));
@@ -71,7 +72,7 @@ export default function App() {
             <Route path="/" element={<StoreHome />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/about" element={<StaticPage page="about" />} />
+            <Route path="/about" element={<About />} />
             <Route path="/collections" element={<CollectionsPage />} />
             <Route path="/collections/:slug" element={<CollectionDetail />} />
             <Route path="/login" element={<AuthPage mode="login" />} />
@@ -93,7 +94,7 @@ export default function App() {
             </Route>
             <Route path="/faq" element={<Faq />} />
             <Route path="/help/payment" element={<StaticPage page="payment" />} />
-            <Route path="/privacy-policy" element={<StaticPage page="privacy" />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/vouchers" element={<Vouchers />} />
             <Route path="/track-order" element={<TrackOrder />} />
           </Route>
@@ -132,7 +133,7 @@ export default function App() {
           </Route>
 
           {/* Auth Layout */}
-          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signin" element={<Navigate to="/login" replace />} />
 
           {/* Fallback Route */}
           <Route path="*" element={<NotFound />} />

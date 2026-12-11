@@ -128,24 +128,47 @@ export default function ProductDetail() {
       <div className="mx-auto max-w-[1440px] px-4 py-6 md:px-8 md:py-10">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           {/* Galeri */}
-          <div className="flex flex-col-reverse gap-3 md:flex-row">
+          <div className="flex flex-col-reverse gap-3 md:flex-row md:items-start md:gap-4">
             {product.images.length > 1 && (
-              <div className="flex gap-2 md:flex-col">
+              <div
+                role="tablist"
+                aria-label={product.name}
+                className="flex gap-3 overflow-x-auto p-1 md:max-h-[80vh] md:flex-col md:overflow-y-auto md:overflow-x-visible"
+              >
                 {product.images.map((img, i) => (
                   <button
                     key={img.url}
+                    role="tab"
+                    aria-selected={i === imageIdx}
+                    aria-label={`${product.name} ${i + 1}`}
                     onClick={() => setImageIdx(i)}
-                    className={cn("h-20 w-16 shrink-0 border bg-cd-bg", i === imageIdx ? "border-black" : "border-transparent")}
-                    aria-label={`Image ${i + 1}`}
+                    onMouseEnter={() => setImageIdx(i)}
+                    onKeyDown={(e) => {
+                      const n = product.images.length;
+                      if (["ArrowDown", "ArrowRight"].includes(e.key)) setImageIdx((i + 1) % n);
+                      else if (["ArrowUp", "ArrowLeft"].includes(e.key)) setImageIdx((i - 1 + n) % n);
+                      else return;
+                      e.preventDefault();
+                      (e.currentTarget.parentElement?.children[["ArrowDown", "ArrowRight"].includes(e.key) ? (i + 1) % n : (i - 1 + n) % n] as HTMLElement)?.focus();
+                    }}
+                    className={cn(
+                      "aspect-[4/5] w-20 shrink-0 overflow-hidden bg-cd-bg shadow-md transition md:w-24",
+                      i === imageIdx ? "ring-2 ring-black ring-offset-2" : "opacity-80 hover:opacity-100",
+                    )}
                   >
-                    <img src={img.url} alt={img.alt ?? product.name} className="h-full w-full object-cover" />
+                    <img src={img.url} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
             )}
-            <div className="aspect-[3/4] flex-1 overflow-hidden bg-cd-bg">
+            <div className="aspect-[3/4] w-full flex-1 overflow-hidden bg-cd-bg">
               {product.images[imageIdx] ? (
-                <img src={product.images[imageIdx].url} alt={product.images[imageIdx].alt ?? product.name} className="h-full w-full object-cover" />
+                <img
+                  key={product.images[imageIdx].url}
+                  src={product.images[imageIdx].url}
+                  alt={product.images[imageIdx].alt ?? product.name}
+                  className="h-full w-full animate-[fadeIn_.25s_ease-out] object-cover"
+                />
               ) : (
                 <ImagePlaceholder name={product.name} />
               )}
@@ -155,10 +178,10 @@ export default function ProductDetail() {
           {/* Info */}
           <div>
             <div className="flex items-start justify-between gap-4">
-              <h1 className="text-lg font-bold md:text-xl">{product.name}</h1>
-              <p className="whitespace-nowrap text-lg font-bold md:text-xl">
+              <h1 className="text-2xl font-bold leading-tight md:text-3xl">{product.name}</h1>
+              <p className="whitespace-nowrap text-2xl font-bold leading-tight md:text-3xl">
                 {onSale && !variant && (
-                  <span className="mr-2 text-sm font-normal text-cd-gray line-through">{rupiah(product.price)}</span>
+                  <span className="mr-2 text-base font-normal text-cd-gray line-through">{rupiah(product.price)}</span>
                 )}
                 <span className={onSale ? "text-cd-accent" : ""}>{rupiah(price)}</span>
               </p>

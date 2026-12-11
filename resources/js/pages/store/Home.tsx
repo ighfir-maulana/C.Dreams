@@ -24,7 +24,7 @@ export default function Home() {
 
       {/* Hero: foto dari Figma */}
       <section className="relative flex h-[60vh] min-h-[360px] items-end overflow-hidden bg-black text-white md:h-[70vh]">
-        <img src="/images/hero.webp" alt="" className="absolute inset-0 size-full object-cover object-[60%_center]" />
+        <img src="/images/hero-studio.webp" alt="" className="absolute inset-0 size-full object-cover object-[55%_30%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <div className="relative mx-auto w-full max-w-[1440px] px-4 pb-12 md:px-8">
           <h1 className="text-3xl font-bold uppercase leading-tight md:text-6xl">

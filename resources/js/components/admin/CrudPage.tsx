@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import FilePicker from "@/components/admin/FilePicker";
 import { useTranslation } from "react-i18next";
 import PageMeta from "@/components/common/PageMeta";
 import PageBreadCrumb from "@/components/common/PageBreadCrumb";
@@ -120,6 +121,7 @@ export default function CrudPage<Row extends { uuid: string }>(p: Props<Row>) {
     setErrors({});
     const base = p.toBody ? p.toBody(form) : { ...form };
     for (const f of p.fields) if (f.type === "file") delete base[f.name];
+    for (const k of Object.keys(base)) if (k.startsWith("_")) delete base[k]; // field bantu UI, bukan data
     try {
       const res = editing === "new" ? await api.post(p.endpoint, base) : await api.put(`${p.endpoint}/${editing}`, base);
       const file = p.fields.find((f) => f.type === "file");
@@ -213,7 +215,7 @@ export default function CrudPage<Row extends { uuid: string }>(p: Props<Row>) {
           </div>,
         );
       case "file":
-        return wrap(<input type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm" onChange={(e) => merge({ [f.name]: e.target.files?.[0] ?? null })} />);
+        return wrap(<FilePicker file={form[f.name] ?? null} currentUrl={form[`_${f.name}_url`]} onChange={(file) => merge({ [f.name]: file })} />);
       case "datetime":
         return wrap(<input type="datetime-local" className={inputClass} value={form[f.name] ?? ""} onChange={(e) => merge({ [f.name]: e.target.value })} />);
       case "number":

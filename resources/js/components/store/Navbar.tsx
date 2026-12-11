@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/store/auth";
 import { useCart } from "@/store/cart";
+import { useLikes } from "@/store/likes";
 import { cn } from "@/utils";
 
 export function Logo({ className }: { className?: string }) {
@@ -22,13 +23,36 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
+  const { likedSlugs } = useLikes();
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const [bagOpen, setBagOpen] = useState(false);
+  const bagRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpen(false);
     setLangOpen(false);
+    setBagOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!bagOpen) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !bagRef.current?.contains(e.target as Node)) setBagOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [bagOpen]);
+
+  const bagItems = [
+    { to: "/cart", label: t("nav.cart"), count: summary.count },
+    { to: "/account/wishlist", label: t("nav.wishlist"), count: 0 },
+    { to: "/account/likes", label: t("nav.likes"), count: likedSlugs.size },
+  ];
 
   useEffect(() => {
     if (!langOpen) return;
@@ -106,17 +130,42 @@ export default function Navbar() {
               </ul>
             )}
           </div>
-          <Link
-            to="/cart"
-            className="flex min-h-11 items-center text-xs font-semibold uppercase"
-          >
-            {t("nav.cart")}
-            {summary.count > 0 && (
-              <span className="ml-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[10px] text-white">
-                {summary.count}
-              </span>
+          <div ref={bagRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setBagOpen((v) => !v)}
+              className="flex min-h-11 items-center gap-1 text-xs font-semibold uppercase"
+              aria-haspopup="menu"
+              aria-expanded={bagOpen}
+            >
+              {t("nav.cart")}
+              {summary.count > 0 && (
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[10px] text-white">
+                  {summary.count}
+                </span>
+              )}
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            {bagOpen && (
+              <ul role="menu" className="absolute right-0 top-full z-50 mt-1 w-44 border border-black/10 bg-white py-1 shadow-lg">
+                {bagItems.map((it) => (
+                  <li key={it.to} role="none">
+                    <Link
+                      role="menuitem"
+                      to={it.to}
+                      onClick={() => setBagOpen(false)}
+                      className={cn("flex min-h-11 items-center justify-between px-4 text-xs font-semibold uppercase hover:bg-black/5", pathname === it.to && "bg-black/5")}
+                    >
+                      {it.label}
+                      {it.count > 0 && <span className="text-[11px] font-normal text-cd-gray">{it.count}</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
-          </Link>
+          </div>
           <Link
             to={user ? "/account" : "/login"}
             aria-label={t("nav.account")}

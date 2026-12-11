@@ -41,10 +41,14 @@
     "order": "Order",
     "description": "Description",
     "cover": "Cover image",
-    "imageHint": "JPG, PNG or WebP, max 2 MB",
+    "imageHint": "JPG, PNG or WebP, max 8 MB. Saved as WebP.",
     "created": "Created",
     "loading": "Loading…",
-    "exportCsv": "Export CSV"
+    "exportCsv": "Export CSV",
+    "chooseImage": "Choose image",
+    "changeImage": "Change image",
+    "dropImage": "Click or drag an image here",
+    "cancelImage": "Cancel selection"
   },
   "table": {
     "show": "Show",
@@ -247,7 +251,16 @@
     "stockOk": "All variants are well stocked.",
     "aov": "Average order",
     "newCustomers": "New customers",
-    "byCategory": "Sales by category"
+    "byCategory": "Sales by category",
+    "avgLine": "Avg {value}/day",
+    "bestDay": "Best day",
+    "statusWaiting": "Awaiting payment",
+    "statusProgress": "In progress",
+    "statusDone": "Completed",
+    "statusExpired": "Expired",
+    "statusCancelled": "Cancelled",
+    "ordersN": "{count} orders",
+    "share": "{value}% of revenue"
   },
   "products": {
     "title": "Products",
@@ -294,9 +307,13 @@
     "setPrimary": "Set primary",
     "deleteImage": "Delete image?",
     "upload": "Upload images",
-    "uploadHint": "jpg, png or webp, max 2 MB each.",
+    "uploadHint": "jpg, png or webp, min 500×500 px (ideally 1200 px+), max 8 MB each. Saved automatically as webp.",
     "save": "Save product",
-    "back": "Back"
+    "back": "Back",
+    "colourCode": "Colour code",
+    "colourHex": "Colour (hex)",
+    "colourPicker": "Pick colour",
+    "colourCodeHint": "Colour code: a short label for the colour, e.g. 01 or BLK. Shown next to the colour name in the store (\"01 Black\") and used in the SKU (CD-001-M-01). Hex: type a code like #DADADA or use the picker."
   },
   "auth": {
     "title": "Admin sign in",

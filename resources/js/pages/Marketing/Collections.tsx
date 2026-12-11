@@ -33,7 +33,7 @@ export default function Collections() {
       uploadPath="cover"
       deleteLabel={(r) => r.name}
       blank={{ name: "", description: "", featured_product_uuid: "", sort_order: 0, is_active: true, cover: null }}
-      toForm={(r) => ({ name: r.name, description: r.description ?? "", featured_product_uuid: r.featured_product?.uuid ?? "", sort_order: r.sort_order, is_active: r.is_active, cover: null })}
+      toForm={(r) => ({ name: r.name, description: r.description ?? "", featured_product_uuid: r.featured_product?.uuid ?? "", sort_order: r.sort_order, is_active: r.is_active, cover: null, _cover_url: r.cover_url })}
       toBody={(f) => ({ name: f.name, description: f.description || null, featured_product_uuid: f.featured_product_uuid || null, sort_order: f.sort_order === "" ? 0 : f.sort_order, is_active: f.is_active })}
       columns={[
         {

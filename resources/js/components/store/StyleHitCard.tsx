@@ -9,9 +9,9 @@ export default function StyleHitCard({ hit }: { hit: StyleHitData }) {
   const { t } = useTranslation("store");
   return (
     <article className="border-t border-black/20 py-8">
-      <div className="grid gap-6 md:grid-cols-[320px_1fr]">
+      <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         <div>
-          <HoverVideo src={hit.video_url} poster={hit.video_poster} image={hit.cover_url} alt={hit.title} className="aspect-[4/3]" />
+          <HoverVideo src={hit.video_url} poster={hit.video_poster} image={hit.cover_url} alt={hit.title} fit="contain" className="aspect-[3/4] max-h-[560px] w-full" />
           <h3 className="mt-3 text-lg font-bold uppercase">{hit.title}</h3>
           {hit.collection && (
             <Link to={`/collections/${hit.collection.slug}`} className="text-xs underline">

@@ -41,10 +41,14 @@
     "order": "Urutan",
     "description": "Deskripsi",
     "cover": "Gambar sampul",
-    "imageHint": "JPG, PNG atau WebP, maks 2 MB",
+    "imageHint": "JPG, PNG, atau WebP, maks 8 MB. Disimpan sebagai WebP.",
     "created": "Dibuat",
     "loading": "Memuat data…",
-    "exportCsv": "Ekspor CSV"
+    "exportCsv": "Ekspor CSV",
+    "chooseImage": "Pilih gambar",
+    "changeImage": "Ganti gambar",
+    "dropImage": "Klik atau seret gambar ke sini",
+    "cancelImage": "Batalkan pilihan"
   },
   "table": {
     "show": "Tampilkan",
@@ -247,7 +251,16 @@
     "stockOk": "Semua varian stoknya aman.",
     "aov": "Rata-rata pesanan",
     "newCustomers": "Pelanggan baru",
-    "byCategory": "Penjualan per kategori"
+    "byCategory": "Penjualan per kategori",
+    "avgLine": "Rata-rata {value}/hari",
+    "bestDay": "Hari terbaik",
+    "statusWaiting": "Menunggu bayar",
+    "statusProgress": "Sedang diproses",
+    "statusDone": "Selesai",
+    "statusExpired": "Kedaluwarsa",
+    "statusCancelled": "Dibatalkan",
+    "ordersN": "{count} pesanan",
+    "share": "{value}% pendapatan"
   },
   "products": {
     "title": "Produk",
@@ -294,9 +307,13 @@
     "setPrimary": "Jadikan utama",
     "deleteImage": "Hapus gambar?",
     "upload": "Unggah gambar",
-    "uploadHint": "jpg, png atau webp, maks 2 MB per file.",
+    "uploadHint": "jpg, png, atau webp, minimal 500×500 px (ideal 1200 px ke atas), maks 8 MB per file. Otomatis disimpan sebagai webp.",
     "save": "Simpan produk",
-    "back": "Kembali"
+    "back": "Kembali",
+    "colourCode": "Kode warna",
+    "colourHex": "Warna (hex)",
+    "colourPicker": "Pilih warna",
+    "colourCodeHint": "Kode warna: label singkat untuk warna, misalnya 01 atau BLK. Tampil di depan nama warna di toko (\"01 Black\") dan dipakai di SKU (CD-001-M-01). Hex: ketik kode seperti #DADADA atau pakai pemilih warna."
   },
   "auth": {
     "title": "Masuk admin",

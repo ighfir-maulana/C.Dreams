@@ -1159,3 +1159,8 @@ pre[class*="language-"].line-numbers {
 @media (prefers-reduced-motion: reduce) {
   .cd-marquee { animation: none; }
 }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

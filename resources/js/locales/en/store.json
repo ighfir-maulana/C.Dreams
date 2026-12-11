@@ -129,7 +129,10 @@
     "resetText": "Choose a new password for your account.",
     "resetDone": "Password changed. You can log in now.",
     "resetSubmit": "Change password",
-    "newPassword": "New password"
+    "newPassword": "New password",
+    "loginNow": "Login Now",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "common": {
     "comingSoon": "Coming soon",
@@ -302,5 +305,69 @@
     "notFound": "Collection not found.",
     "featured": "Featured piece",
     "noHits": "No style hits in this collection yet."
+  },
+  "aboutPage": {
+    "title": "About",
+    "headline": "Born Rough, Dressed Sharp",
+    "manifesto": "Street culture runs in our veins. We don't follow trends — we outlast them. Worn by the bold. Made for the real.",
+    "meta": "Est. 2026 / Surabaya / C.Dreams / IFZA",
+    "imageAlt": "Streetwear on a busy street",
+    "ethos": "The Ethos",
+    "items": [
+      {
+        "label": "01 / Born from the street",
+        "text": "We don't design for the runway. We design for the sidewalk, the crowd, and the chaos of everyday urban life."
+      },
+      {
+        "label": "02 / Function over fashion",
+        "text": "Every detail has a purpose. Every cut is intentional. We build clothes that move with you, not against you."
+      },
+      {
+        "label": "03 / Local, loud, unapologetic",
+        "text": "Surabaya raised us. The street shaped us. We wear our roots with pride, and we're not toning it down for anyone."
+      }
+    ]
+  },
+  "privacyPage": {
+    "title": "Privacy Policy",
+    "intro": "This Privacy Policy describes how C.Dreams collects, uses, and discloses your personal information when you visit or make a purchase from the site.",
+    "sections": [
+      {
+        "title": "Contact",
+        "body": "After reviewing this policy, if you have additional questions, want more information about our privacy practices, or would like to make a complaint, please contact us by e-mail at partnership@c.dreams.co.id."
+      },
+      {
+        "title": "Collecting Personal Information",
+        "body": "When you visit the site, we collect certain information about your device, your interaction with the site, and information necessary to process your purchases. We may also collect additional information if you contact us for customer support. In this Privacy Policy, we refer to any information about an identifiable individual (including the information below) as “Personal Information”. See the list below for more information about what personal information we collect and why.",
+        "groups": [
+          {
+            "title": "Device information",
+            "items": [
+              "Purpose of collection: to load the site accurately for you, and to perform analytics on site usage to optimize our site.",
+              "Source of collection: collected automatically when you access our site using cookies, log files, web beacons, tags, or pixels.",
+              "Personal information collected: version of web browser, IP address, time zone, cookie information, what sites or products you view, search terms, and how you interact with the site."
+            ]
+          },
+          {
+            "title": "Order information",
+            "items": [
+              "Purpose of collection: to provide products or services to you to fulfill our contract, to process your payment information, arrange for shipping, and provide you with invoices and/or order confirmations, communicate with you, screen our orders for potential risk or fraud, and when in line with the preferences you have shared with us, provide you with information or advertising relating to our products or services.",
+              "Source of collection: collected from you.",
+              "Disclosure for a business purpose: shared with our payment and shipping partners.",
+              "Personal information collected: name, billing address, shipping address, payment information, email address, and phone number."
+            ]
+          },
+          {
+            "title": "Customer support information",
+            "items": [
+              "Purpose of collection: to provide customer support.",
+              "Source of collection: collected from you.",
+              "Disclosure for a business purpose: not shared with third parties.",
+              "Personal information collected: the details you send us, such as your name, email address, order number, and messages."
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

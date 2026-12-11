@@ -95,7 +95,7 @@ class AdminPanelTest extends TestCase
         $uuid = $this->actingAs($this->admin, 'api')->postJson('/api/admin/products', $this->productPayload())->json('data.uuid');
 
         $res = $this->actingAs($this->admin, 'api')->post("/api/admin/products/{$uuid}/images", [
-            'images' => [UploadedFile::fake()->image('a.jpg'), UploadedFile::fake()->image('b.png')],
+            'images' => [UploadedFile::fake()->image('a.jpg', 800, 1000), UploadedFile::fake()->image('b.png', 600, 600)],
         ], ['Accept' => 'application/json'])->assertCreated()->assertJsonCount(2, 'data.images');
         $this->assertTrue($res->json('data.images.0.is_primary'));
 
@@ -116,6 +116,11 @@ class AdminPanelTest extends TestCase
         $this->actingAs($this->admin, 'api')->post("/api/admin/products/{$uuid}/images", [
             'images' => [UploadedFile::fake()->create('x.pdf', 10, 'application/pdf')],
         ], ['Accept' => 'application/json'])->assertUnprocessable();
+
+        // Foto beresolusi kecil ditolak agar tidak tampil pecah di halaman produk
+        $this->actingAs($this->admin, 'api')->post("/api/admin/products/{$uuid}/images", [
+            'images' => [UploadedFile::fake()->image('tiny.jpg', 120, 130)],
+        ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('images.0');
     }
 
     private function paidOrder(int $qty = 2): string

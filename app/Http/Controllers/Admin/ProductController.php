@@ -101,7 +101,10 @@ class ProductController extends Controller
     {
         $request->validate([
             'images' => 'required|array|min:1|max:10',
-            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:8192|dimensions:max_width=8000,max_height=8000',
+            // Minimal 500 px: foto lebih kecil akan terlihat pecah saat diperbesar di halaman produk
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:8192|dimensions:min_width=500,min_height=500,max_width=8000,max_height=8000',
+        ], [
+            'images.*.dimensions' => 'Resolusi foto harus antara 500 dan 8000 px per sisi. Foto yang lebih kecil akan terlihat pecah di halaman produk.',
         ]);
 
         $hasPrimary = $product->images()->where('is_primary', true)->exists();

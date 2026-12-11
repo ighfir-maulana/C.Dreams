@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import { getToken, isTokenValid } from "@/lib/auth";
 import { useAuth } from "@/store/auth";
 
@@ -6,10 +6,11 @@ import { useAuth } from "@/store/auth";
 export default function ProtectedRoute() {
   const { user, loading, isAdmin } = useAuth();
   const token = getToken();
+  const location = useLocation();
 
   if (!isTokenValid(token)) {
     localStorage.removeItem("token");
-    return <Navigate to="/signin" replace />;
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
   if (loading || !user) {

@@ -28,6 +28,8 @@ class DatabaseSeeder extends Seeder
             User::factory(40)->create([
                 'role_id' => Role::where('slug', 'pembeli')->value('id'),
             ]);
+            // Akun pembeli uji + pesanan contoh untuk grafik dashboard (tidak dijalankan di produksi)
+            $this->call(DemoOrderSeeder::class);
         }
     }
 }

@@ -26,5 +26,5 @@ export function setToken(token: string) {
 export function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("last-activity");
-  window.location.href = window.location.pathname.startsWith("/admin") ? "/signin" : "/login";
+  window.location.href = "/login";
 }

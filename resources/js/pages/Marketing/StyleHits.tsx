@@ -38,7 +38,7 @@ export default function StyleHits() {
       uploadPath="cover"
       deleteLabel={(r) => r.title}
       blank={{ title: "", description: "", collection_uuid: "", product_uuids: [], is_active: true, cover: null }}
-      toForm={(r) => ({ title: r.title, description: r.description ?? "", collection_uuid: r.collection?.uuid ?? "", product_uuids: r.products.map((p) => p.uuid), is_active: r.is_active, cover: null, _uuid: r.uuid, _video: { status: r.video_status, error: r.video_error, video_url: r.video_url } })}
+      toForm={(r) => ({ title: r.title, description: r.description ?? "", collection_uuid: r.collection?.uuid ?? "", product_uuids: r.products.map((p) => p.uuid), is_active: r.is_active, cover: null, _cover_url: r.cover_url, _uuid: r.uuid, _video: { status: r.video_status, error: r.video_error, video_url: r.video_url } })}
       toBody={(f) => ({ title: f.title, description: f.description || null, collection_uuid: f.collection_uuid || null, product_uuids: f.product_uuids, is_active: f.is_active })}
       columns={[
         {

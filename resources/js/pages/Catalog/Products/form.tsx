@@ -39,6 +39,8 @@ interface ProductForm {
   variants: Variant[];
 }
 
+const HEX = /^#[0-9A-F]{6}$/i;
+
 const blankVariant = (): Variant => ({ size: "", color_code: "", color_name: "", color_hex: "#000000", stock: 0, price_override: null, is_active: true });
 
 const blank: ProductForm = {
@@ -212,9 +214,9 @@ export default function ProductFormPage() {
                 <thead>
                   <tr className="text-left text-xs text-gray-500">
                     <th className="pb-2 pr-2">{t("pf.size")}</th>
-                    <th className="pb-2 pr-2">{t("common.code")}</th>
+                    <th className="pb-2 pr-2" title={t("pf.colourCodeHint")}>{t("pf.colourCode")} <span className="cursor-help text-gray-400">ⓘ</span></th>
                     <th className="pb-2 pr-2">{t("pf.colourName")}</th>
-                    <th className="pb-2 pr-2">Hex</th>
+                    <th className="pb-2 pr-2">{t("pf.colourHex")}</th>
                     <th className="pb-2 pr-2">{t("products.stock")}</th>
                     <th className="pb-2 pr-2">{t("common.active")}</th>
                     <th />
@@ -224,9 +226,25 @@ export default function ProductFormPage() {
                   {form.variants.map((v, i) => (
                     <tr key={v.uuid ?? `new-${i}`} className="align-top">
                       <td className="pr-2 pb-2"><input aria-label={t("pf.size")} className={`${inputClass} !h-10 w-20`} value={v.size} onChange={(e) => setVariant(i, { size: e.target.value })} /></td>
-                      <td className="pr-2 pb-2"><input aria-label={t("common.code")} className={`${inputClass} !h-10 w-16`} value={v.color_code} onChange={(e) => setVariant(i, { color_code: e.target.value })} /></td>
+                      <td className="pr-2 pb-2"><input aria-label={t("pf.colourCode")} placeholder="01" maxLength={10} className={`${inputClass} !h-10 w-16`} value={v.color_code} onChange={(e) => setVariant(i, { color_code: e.target.value })} /></td>
                       <td className="pr-2 pb-2"><input aria-label={t("pf.colourName")} className={`${inputClass} !h-10`} value={v.color_name} onChange={(e) => setVariant(i, { color_name: e.target.value })} /></td>
-                      <td className="pr-2 pb-2"><input aria-label="Hex" type="color" className="h-10 w-12 rounded border border-gray-300" value={v.color_hex || "#000000"} onChange={(e) => setVariant(i, { color_hex: e.target.value })} /></td>
+                      <td className="pr-2 pb-2">
+                        <div className="flex items-center gap-1.5">
+                          <input aria-label={t("pf.colourPicker")} type="color" className="h-10 w-10 shrink-0 cursor-pointer rounded border border-gray-300" value={HEX.test(v.color_hex) ? v.color_hex : "#000000"} onChange={(e) => setVariant(i, { color_hex: e.target.value.toUpperCase() })} />
+                          <input
+                            aria-label="Hex"
+                            placeholder="#DADADA"
+                            maxLength={7}
+                            spellCheck={false}
+                            className={`${inputClass} !h-10 w-24 font-mono uppercase ${v.color_hex && !HEX.test(v.color_hex) ? "!border-error-500" : ""}`}
+                            value={v.color_hex}
+                            onChange={(e) => {
+                              const raw = e.target.value.replace(/[^0-9a-fA-F]/g, "").slice(0, 6).toUpperCase();
+                              setVariant(i, { color_hex: raw ? `#${raw}` : "" });
+                            }}
+                          />
+                        </div>
+                      </td>
                       <td className="pr-2 pb-2"><input aria-label={t("products.stock")} type="number" min={0} className={`${inputClass} !h-10 w-24`} value={v.stock} onChange={(e) => setVariant(i, { stock: Number(e.target.value) })} /></td>
                       <td className="pr-2 pb-2"><input aria-label={t("common.active")} type="checkbox" className="size-5" checked={v.is_active} onChange={(e) => setVariant(i, { is_active: e.target.checked })} /></td>
                       <td className="pb-2">
@@ -237,6 +255,7 @@ export default function ProductFormPage() {
                 </tbody>
               </table>
             </div>
+            <p className="mt-2 text-xs text-gray-500">{t("pf.colourCodeHint")}</p>
             <FieldError errors={errors} name="variants" />
             <button type="button" className={`${ghostBtn} mt-2`} onClick={() => set("variants", [...form.variants, { ...blankVariant(), color_code: form.variants.at(-1)?.color_code ?? "", color_name: form.variants.at(-1)?.color_name ?? "", color_hex: form.variants.at(-1)?.color_hex ?? "#000000" }])}>
               + {t("pf.addVariant")}

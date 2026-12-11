@@ -42,17 +42,16 @@ export default function SalesDashboard() {
     api.get("/admin/dashboard/summary", { params: { days } }).then((r) => setData(r.data.data));
   }, [days]);
 
-  const max = Math.max(1, ...(data?.daily.map((d) => d.revenue) ?? [1]));
   const margin = data && data.revenue > 0 ? Math.round((data.profit / data.revenue) * 100) : 0;
 
   return (
     <>
       <PageMeta title={`${t("nav.dashboard")} | C.Dreams`} description={t("dashboard.title")} />
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-xl font-semibold text-gray-800 dark:text-white/90">{t("dashboard.title")}</h1>
-        <div className="flex flex-wrap gap-2">
-        <button type="button" className={ghostBtn} onClick={() => void downloadCsv("/admin/dashboard/export", `laporan-penjualan-${days}-hari.csv`, { days })}>{t("common.exportCsv")}</button>
-        <select aria-label={t("dashboard.period")} className={`${inputClass} !h-10 w-40`} value={days} onChange={(e) => setDays(Number(e.target.value))}>
+        <div className="flex items-center gap-2">
+        <button type="button" className={`${ghostBtn} shrink-0 whitespace-nowrap`} onClick={() => void downloadCsv("/admin/dashboard/export", `laporan-penjualan-${days}-hari.csv`, { days })}>{t("common.exportCsv")}</button>
+        <select aria-label={t("dashboard.period")} className={`${inputClass} !h-10 !w-auto min-w-0 pr-9`} value={days} onChange={(e) => setDays(Number(e.target.value))}>
           <option value={7}>{t("dashboard.days7")}</option>
           <option value={30}>{t("dashboard.days30")}</option>
           <option value={90}>{t("dashboard.days90")}</option>
@@ -75,15 +74,7 @@ export default function SalesDashboard() {
           </div>
 
           <Card title={t("dashboard.daily")}>
-            <div className="flex h-44 items-end gap-[2px]" role="img" aria-label={t("dashboard.daily")}>
-              {data.daily.map((d) => (
-                <div key={d.date} title={`${d.date}: ${rupiah(d.revenue)} (${d.orders})`} className="flex-1 rounded-t bg-brand-500/80 hover:bg-brand-500" style={{ height: `${Math.max((d.revenue / max) * 100, d.revenue ? 3 : 0.5)}%` }} />
-              ))}
-            </div>
-            <div className="mt-2 flex justify-between text-xs text-gray-500">
-              <span>{data.daily[0]?.date}</span>
-              <span>{data.daily.at(-1)?.date}</span>
-            </div>
+            <DailyChart daily={data.daily} />
           </Card>
 
           <div className="grid gap-6 xl:grid-cols-2">
@@ -106,8 +97,8 @@ export default function SalesDashboard() {
                         <tr key={p.name} className="border-t border-gray-100 dark:border-gray-800">
                           <td className="py-2 pr-2">{p.name}</td>
                           <td className="py-2 text-right">{p.units}</td>
-                          <td className="py-2 text-right">{rupiah(p.revenue)}</td>
-                          <td className="py-2 text-right">{rupiah(p.profit)}</td>
+                          <td className="whitespace-nowrap py-2 pl-3 text-right">{rupiah(p.revenue)}</td>
+                          <td className="whitespace-nowrap py-2 pl-3 text-right">{rupiah(p.profit)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -120,26 +111,12 @@ export default function SalesDashboard() {
               {data.by_category.length === 0 ? (
                 <p className="text-sm text-gray-500">{t("dashboard.noSales")}</p>
               ) : (
-                <ul className="space-y-3 text-sm">
-                  {data.by_category.map((c) => (
-                    <li key={c.name}>
-                      <div className="mb-1 flex justify-between"><span>{c.name} · {c.units}</span><span className="font-semibold">{rupiah(c.revenue)}</span></div>
-                      <div className="h-2 rounded bg-gray-100 dark:bg-white/10"><div className="h-2 rounded bg-brand-500" style={{ width: `${Math.max((c.revenue / Math.max(1, data.by_category[0].revenue)) * 100, 2)}%` }} /></div>
-                    </li>
-                  ))}
-                </ul>
+                <CategoryBars rows={data.by_category} total={data.revenue} />
               )}
             </Card>
 
             <Card title={t("dashboard.byStatus")}>
-              <ul className="space-y-2 text-sm">
-                {Object.entries(data.status_counts).map(([s, c]) => (
-                  <li key={s} className="flex items-center justify-between">
-                    <StatusPill status={s} />
-                    <span className="font-semibold">{c}</span>
-                  </li>
-                ))}
-              </ul>
+              <StatusChart counts={data.status_counts} />
             </Card>
 
             <Card title={t("dashboard.recent")}>
@@ -177,5 +154,160 @@ export default function SalesDashboard() {
         </div>
       )}
     </>
+  );
+}
+
+/* ---------- Grafik (warna dari palet tervalidasi: biru = pendapatan, kategori = urutan tetap) ---------- */
+
+const BLUE = "#257de0";
+const BLUE_DARK = "#1757ac";
+/** Warna kategori mengikuti nama (urut abjad), bukan peringkat, agar tidak berubah saat urutan berganti. */
+const CATEGORY_COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
+
+const compact = (n: number) =>
+  n >= 1_000_000 ? `Rp ${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1).replace(".", ",")} jt` : n >= 1000 ? `Rp ${Math.round(n / 1000)} rb` : `Rp ${n}`;
+
+function DailyChart({ daily }: { daily: Summary["daily"] }) {
+  const { t } = useTranslation("admin");
+  const [hover, setHover] = useState<number | null>(null);
+  const max = Math.max(1, ...daily.map((d) => d.revenue));
+  const avg = daily.reduce((s, d) => s + d.revenue, 0) / Math.max(1, daily.length);
+  const best = daily.reduce((bi, d, i) => (d.revenue > daily[bi].revenue ? i : bi), 0);
+  const h = (v: number) => `${(v / max) * 100}%`;
+  const active = hover ?? null;
+
+  return (
+    <div>
+      <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-gray-600">
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: BLUE }} />{t("dashboard.revenue")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: BLUE_DARK }} />{t("dashboard.bestDay")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-gray-500" />{t("dashboard.avgLine", { value: compact(Math.round(avg)) })}</span>
+      </div>
+      <div className="flex gap-2">
+        <div className="flex h-52 flex-col justify-between py-0 text-right text-[11px] text-gray-500">
+          <span>{compact(max)}</span>
+          <span>{compact(Math.round(max / 2))}</span>
+          <span>0</span>
+        </div>
+        <div className="relative h-52 flex-1" onMouseLeave={() => setHover(null)}>
+          {/* grid */}
+          <div className="pointer-events-none absolute inset-0 flex flex-col justify-between">
+            <div className="border-t border-gray-100" /><div className="border-t border-gray-100" /><div className="border-t border-gray-200" />
+          </div>
+          {/* rata-rata */}
+          {avg > 0 && <div className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-gray-500/70" style={{ bottom: h(avg) }} />}
+          <div className="absolute inset-0 flex items-end gap-[2px]" role="img" aria-label={t("dashboard.daily")}>
+            {daily.map((d, i) => (
+              <div key={d.date} className="flex h-full flex-1 items-end" onMouseEnter={() => setHover(i)}>
+                <div
+                  className="w-full rounded-t-[4px] transition-opacity"
+                  style={{
+                    height: d.revenue ? `max(${h(d.revenue)}, 3px)` : "1px",
+                    background: d.revenue ? (i === best ? BLUE_DARK : BLUE) : "#e5e7eb",
+                    opacity: active === null || active === i ? 1 : 0.45,
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          {active !== null && (
+            <div
+              className="pointer-events-none absolute z-20 -translate-x-1/2 whitespace-nowrap rounded-lg bg-gray-900 px-3 py-2 text-xs text-white shadow-lg"
+              style={{ left: `${((active + 0.5) / daily.length) * 100}%`, bottom: `calc(${h(daily[active].revenue)} + 8px)` }}
+            >
+              <p className="font-semibold">{rupiah(daily[active].revenue)}</p>
+              <p className="text-white/70">{daily[active].date} · {t("dashboard.ordersN", { count: daily[active].orders })}</p>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="mt-2 flex justify-between pl-14 text-xs text-gray-500">
+        <span>{daily[0]?.date}</span>
+        <span>{daily.at(-1)?.date}</span>
+      </div>
+    </div>
+  );
+}
+
+function CategoryBars({ rows, total }: { rows: Summary["by_category"]; total: number }) {
+  const { t } = useTranslation("admin");
+  const names = [...rows.map((r) => r.name)].sort();
+  const top = Math.max(1, ...rows.map((r) => r.revenue));
+  return (
+    <ul className="space-y-4 text-sm">
+      {rows.map((c) => {
+        const color = CATEGORY_COLORS[names.indexOf(c.name) % CATEGORY_COLORS.length];
+        const share = total > 0 ? Math.round((c.revenue / total) * 100) : 0;
+        return (
+          <li key={c.name}>
+            <div className="mb-1.5 flex items-baseline justify-between gap-3">
+              <span className="inline-flex items-center gap-2 font-medium text-gray-800">
+                <span className="size-2.5 rounded-sm" style={{ background: color }} />
+                {c.name}
+                <span className="font-normal text-gray-500">· {c.units} {t("dashboard.units").toLowerCase()}</span>
+              </span>
+              <span className="text-right">
+                <span className="font-semibold text-gray-800">{rupiah(c.revenue)}</span>
+                <span className="ml-2 text-xs text-gray-500">{t("dashboard.share", { value: share })}</span>
+              </span>
+            </div>
+            <div className="h-3 rounded bg-gray-100">
+              <div className="h-3 rounded" style={{ width: `${Math.max((c.revenue / top) * 100, 2)}%`, background: color }} />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Status dikelompokkan menurut arti: kuning = menunggu, biru = berjalan, hijau = selesai, abu = kedaluwarsa, merah = batal. */
+const STATUS_GROUPS = [
+  { key: "statusWaiting", color: "#fbb315", statuses: ["pending_payment"] },
+  { key: "statusProgress", color: "#257de0", statuses: ["paid", "processing", "shipped"] },
+  { key: "statusDone", color: "#0aac23", statuses: ["completed"] },
+  { key: "statusExpired", color: "#9c9c9c", statuses: ["expired"] },
+  { key: "statusCancelled", color: "#dc3c3d", statuses: ["cancelled"] },
+];
+
+function StatusChart({ counts }: { counts: Record<string, number> }) {
+  const { t } = useTranslation("admin");
+  const groups = STATUS_GROUPS.map((g) => ({ ...g, count: g.statuses.reduce((s, k) => s + (counts[k] ?? 0), 0) }));
+  const total = groups.reduce((s, g) => s + g.count, 0);
+  if (total === 0) return <p className="text-sm text-gray-500">{t("dashboard.noOrders")}</p>;
+
+  return (
+    <div>
+      <div className="flex h-4 gap-[2px] overflow-hidden rounded" role="img" aria-label={t("dashboard.byStatus")}>
+        {groups.filter((g) => g.count > 0).map((g) => (
+          <div key={g.key} title={`${t(`dashboard.${g.key}`)}: ${g.count}`} style={{ flexGrow: g.count, background: g.color }} />
+        ))}
+      </div>
+      <ul className="mt-4 space-y-2 text-sm">
+        {groups.map((g) => (
+          <li key={g.key}>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-gray-800">
+                <span className="size-2.5 rounded-sm" style={{ background: g.color }} />
+                {t(`dashboard.${g.key}`)}
+              </span>
+              <span>
+                <span className="font-semibold text-gray-800">{g.count}</span>
+                <span className="ml-2 inline-block w-10 text-right text-xs text-gray-500">{Math.round((g.count / total) * 100)}%</span>
+              </span>
+            </div>
+            {g.statuses.length > 1 && (
+              <div className="mt-1 flex flex-wrap gap-1.5 pl-[18px]">
+                {g.statuses.map((s) => (
+                  <span key={s} className="inline-flex items-center gap-1 text-xs text-gray-500">
+                    <StatusPill status={s} /> {counts[s] ?? 0}
+                  </span>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

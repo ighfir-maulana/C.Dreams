@@ -108,7 +108,7 @@
     "simulateFailed": "Simulasi gagal bayar"
   },
   "auth": {
-    "existingMember": "Sudah Jadi Member",
+    "existingMember": "Member Lama",
     "becomeMember": "Jadi Member",
     "welcomeBack": "Selamat Datang Kembali!",
     "welcome": "Selamat Datang!",
@@ -129,7 +129,10 @@
     "resetText": "Pilih password baru untuk akunmu.",
     "resetDone": "Password berhasil diubah. Silakan login.",
     "resetSubmit": "Ubah password",
-    "newPassword": "Password baru"
+    "newPassword": "Password baru",
+    "loginNow": "Masuk Sekarang",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi"
   },
   "common": {
     "comingSoon": "Segera hadir",
@@ -302,5 +305,69 @@
     "notFound": "Koleksi tidak ditemukan.",
     "featured": "Produk unggulan",
     "noHits": "Belum ada style hits di koleksi ini."
+  },
+  "aboutPage": {
+    "title": "Tentang Kami",
+    "headline": "Lahir Keras, Tampil Tajam",
+    "manifesto": "Budaya jalanan mengalir di nadi kami. Kami tidak mengikuti tren — kami bertahan lebih lama darinya. Dipakai yang berani. Dibuat untuk yang nyata.",
+    "meta": "Est. 2026 / Surabaya / C.Dreams / IFZA",
+    "imageAlt": "Streetwear di jalanan kota",
+    "ethos": "Prinsip Kami",
+    "items": [
+      {
+        "label": "01 / Lahir dari jalanan",
+        "text": "Kami tidak mendesain untuk runway. Kami mendesain untuk trotoar, keramaian, dan hiruk-pikuk kehidupan kota sehari-hari."
+      },
+      {
+        "label": "02 / Fungsi di atas gaya",
+        "text": "Setiap detail punya tujuan. Setiap potongan disengaja. Kami membuat pakaian yang bergerak bersamamu, bukan melawanmu."
+      },
+      {
+        "label": "03 / Lokal, lantang, tanpa kompromi",
+        "text": "Surabaya membesarkan kami. Jalanan membentuk kami. Kami memakai akar kami dengan bangga, dan tidak akan meredamnya untuk siapa pun."
+      }
+    ]
+  },
+  "privacyPage": {
+    "title": "Kebijakan Privasi",
+    "intro": "Kebijakan Privasi ini menjelaskan bagaimana C.Dreams mengumpulkan, menggunakan, dan membagikan informasi pribadi Anda saat Anda mengunjungi atau berbelanja di situs ini.",
+    "sections": [
+      {
+        "title": "Kontak",
+        "body": "Setelah membaca kebijakan ini, jika Anda memiliki pertanyaan, ingin tahu lebih banyak tentang praktik privasi kami, atau ingin menyampaikan keluhan, silakan hubungi kami melalui email di partnership@c.dreams.co.id."
+      },
+      {
+        "title": "Pengumpulan Informasi Pribadi",
+        "body": "Saat Anda mengunjungi situs, kami mengumpulkan informasi tertentu tentang perangkat Anda, interaksi Anda dengan situs, dan informasi yang diperlukan untuk memproses pembelian Anda. Kami juga dapat mengumpulkan informasi tambahan jika Anda menghubungi kami untuk bantuan pelanggan. Dalam Kebijakan Privasi ini, setiap informasi tentang individu yang dapat dikenali (termasuk informasi di bawah) kami sebut “Informasi Pribadi”. Lihat daftar berikut untuk mengetahui informasi pribadi apa yang kami kumpulkan dan alasannya.",
+        "groups": [
+          {
+            "title": "Informasi perangkat",
+            "items": [
+              "Tujuan pengumpulan: menampilkan situs dengan tepat untuk Anda dan menganalisis penggunaan situs untuk mengoptimalkannya.",
+              "Sumber pengumpulan: dikumpulkan otomatis saat Anda mengakses situs melalui cookie, file log, web beacon, tag, atau piksel.",
+              "Informasi pribadi yang dikumpulkan: versi browser, alamat IP, zona waktu, informasi cookie, halaman atau produk yang Anda lihat, kata kunci pencarian, dan cara Anda berinteraksi dengan situs."
+            ]
+          },
+          {
+            "title": "Informasi pesanan",
+            "items": [
+              "Tujuan pengumpulan: menyediakan produk atau layanan sesuai perjanjian, memproses informasi pembayaran, mengatur pengiriman, memberikan invoice dan/atau konfirmasi pesanan, berkomunikasi dengan Anda, memeriksa pesanan dari potensi risiko atau penipuan, serta—sesuai preferensi yang Anda berikan—mengirimkan informasi atau promosi tentang produk dan layanan kami.",
+              "Sumber pengumpulan: dikumpulkan dari Anda.",
+              "Pengungkapan untuk keperluan bisnis: dibagikan kepada mitra pembayaran dan pengiriman kami.",
+              "Informasi pribadi yang dikumpulkan: nama, alamat penagihan, alamat pengiriman, informasi pembayaran, alamat email, dan nomor telepon."
+            ]
+          },
+          {
+            "title": "Informasi bantuan pelanggan",
+            "items": [
+              "Tujuan pengumpulan: memberikan bantuan pelanggan.",
+              "Sumber pengumpulan: dikumpulkan dari Anda.",
+              "Pengungkapan untuk keperluan bisnis: tidak dibagikan kepada pihak ketiga.",
+              "Informasi pribadi yang dikumpulkan: data yang Anda kirimkan, seperti nama, alamat email, nomor pesanan, dan isi pesan."
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

@@ -9,6 +9,8 @@ interface Props {
   image?: string | null;
   alt: string;
   className?: string;
+  /** "contain" = tampilkan gambar utuh tanpa terpotong (mis. foto satu badan penuh). */
+  fit?: "cover" | "contain";
 }
 
 /**
@@ -16,7 +18,8 @@ interface Props {
  * Hemat beban: elemen <video> baru dibuat pada interaksi pertama, tanpa suara, dihentikan saat tidak aktif,
  * dan dimatikan untuk pengguna dengan "reduce motion".
  */
-export default function HoverVideo({ src, poster, image, alt, className }: Props) {
+export default function HoverVideo({ src, poster, image, alt, className, fit = "cover" }: Props) {
+  const fitClass = fit === "contain" ? "object-contain" : "object-cover";
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false); // <video> sudah dipasang
@@ -59,7 +62,7 @@ export default function HoverVideo({ src, poster, image, alt, className }: Props
 
   return (
     <div ref={box} className={cn("relative overflow-hidden bg-cd-bg", className)} onMouseEnter={touch ? undefined : play} onMouseLeave={touch ? undefined : stop}>
-      {still && <img src={still} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />}
+      {still && <img src={still} alt={alt} className={cn("absolute inset-0 h-full w-full", fitClass)} loading="lazy" />}
       {enabled && armed && (
         <video
           ref={video}
@@ -72,7 +75,7 @@ export default function HoverVideo({ src, poster, image, alt, className }: Props
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           aria-hidden="true"
-          className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-300", playing ? "opacity-100" : "opacity-0")}
+          className={cn("absolute inset-0 h-full w-full transition-opacity duration-300", fitClass, playing ? "opacity-100" : "opacity-0")}
         />
       )}
     </div>
